@@ -873,8 +873,9 @@ code {
   color: var(--primary-btn-ink);
 }
 
-[data-view-lane][hidden],
-[data-hero-panel][hidden] {
+/* [hidden] must win over author display rules (e.g. flex nav lists,
+   brief-links rows): otherwise inactive language/view blocks stack visibly. */
+[hidden] {
   display: none !important;
 }
 
