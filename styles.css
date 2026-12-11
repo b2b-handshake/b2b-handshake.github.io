@@ -234,7 +234,7 @@ body {
 
 /* Main Layout */
 main {
-  padding-block: 2.5rem 4.5rem;
+  padding-block: 1.5rem 4.5rem;
 }
 
 section {
@@ -313,7 +313,7 @@ code {
 
 /* Hero & Profile Split */
 .hero-section {
-  padding-block-start: 1.5rem;
+  padding-block: 1.5rem 3rem;
 }
 
 .hero-grid {
