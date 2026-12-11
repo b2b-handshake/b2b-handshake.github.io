@@ -313,7 +313,12 @@ code {
 
 /* Hero & Profile Split */
 .hero-section {
-  padding-block: 1.5rem 3rem;
+  padding-block: 1.5rem 2rem;
+}
+
+/* First section after the hero peeks into the initial viewport. */
+#why {
+  padding-block-start: 3rem;
 }
 
 .hero-grid {
