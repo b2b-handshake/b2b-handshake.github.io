@@ -993,6 +993,9 @@ code {
   font-size: 0.8125rem;
   line-height: 1.6;
   white-space: pre;
+  max-block-size: min(30rem, 62vh);
+  overflow: auto;
+  scrollbar-gutter: stable;
 }
 
 .hero-panel--json code {
