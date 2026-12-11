@@ -1594,3 +1594,50 @@ main.spec-layout > .hero-section {
     inset-block-start: 10.5rem;
   }
 }
+
+/* T-212 (fiel a Stitch): estados aria-pressed para switch/tabs/lang + copy inline */
+button.view-btn[aria-pressed="true"],
+[data-hero-tab][aria-pressed="true"] {
+  background-color: #FFFFFF;
+  color: #111827;
+  box-shadow: 0 1px 2px rgb(17 24 39 / 0.08);
+}
+button.view-btn[aria-pressed="false"],
+[data-hero-tab][aria-pressed="false"] {
+  background-color: transparent;
+  box-shadow: none;
+}
+.lang-btn[aria-pressed="true"] {
+  background-color: #F1F1EF;
+  color: #111827;
+}
+.lang-btn[aria-pressed="false"] {
+  background-color: transparent;
+}
+.copy-inline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.copy-inline--block {
+  display: flex;
+  width: 100%;
+}
+.copy-inline .tip {
+  position: static;
+}
+/* T-212: el code del dev-banner va transparente sobre el pill (legibilidad dark/light) */
+.dev-banner code {
+  background: transparent;
+}
+/* T-212: codigos inline del bundle sin pill global (transparente y legible en light/dark);
+   los bloques .code-block / .hero-panel--json conservan su fondo por especificidad. */
+code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+#dev-banner code {
+  background: transparent;
+}
