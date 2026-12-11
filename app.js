@@ -58,7 +58,7 @@ document.addEventListener('click', (e) => {
     if (btn.dataset.heroTab) return setHero(btn.dataset.heroTab);
     sTheme = btn.dataset.sealTheme || sTheme; sFormat = btn.dataset.sealFormat || sFormat; return setSeal();
   }
-  if ('CommandEvent' in window || e.defaultPrevented) return;
+  if (e.defaultPrevented) return;
   const c = e.target.closest('button[command="--copy"]');
   if (c) copyText(c, document.getElementById(c.getAttribute('commandfor')));
 });
@@ -84,5 +84,4 @@ async function copyText(btn, target) {
   if (!text) return;
   try { await navigator.clipboard.writeText(text); report(btn, true); } catch { report(btn, false); }
 }
-if ('CommandEvent' in window) document.addEventListener('command', (e) => { if (e.command === '--copy') copyText(e.source, e.target); }, true);
 })();
