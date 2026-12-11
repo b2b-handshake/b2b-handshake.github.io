@@ -6,6 +6,18 @@
   <meta name="color-scheme" content="light dark">
   <title>B2B Handshake Manifest (B2B-HM) — Honest B2B Collaboration</title>
   <meta name="description" content="An open, free standard so any business—regardless of size—can publish what it excels at, what it needs, and how it welcomes conversation on its own domain.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="B2B Handshake Manifest (B2B-HM) — Honest B2B Collaboration">
+  <meta property="og:description" content="An open, free standard so any business—regardless of size—can publish what it excels at, what it needs, and how it welcomes conversation on its own domain.">
+  <meta property="og:url" content="https://b2b-handshake.github.io/">
+  <meta property="og:image" content="https://b2b-handshake.github.io/assets/og-b2b-hm.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="B2B-HM v0.1 MIT — Handshake Manifest, published on your domain">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="B2B Handshake Manifest (B2B-HM) — Honest B2B Collaboration">
+  <meta name="twitter:description" content="An open, free standard so any business—regardless of size—can publish what it excels at, what it needs, and how it welcomes conversation on its own domain.">
+  <meta name="twitter:image" content="https://b2b-handshake.github.io/assets/og-b2b-hm.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,9 +27,27 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./" class="brand">
+        <img class="brand-icon" src="assets/seal/b2b-hm-mark.svg" alt="" width="32" height="32">
         <span class="brand-mark">B2B-HM</span>
         <span class="version-badge">v0.1 · MIT</span>
       </a>
+
+      <nav class="primary-nav" data-lang="en" aria-label="Primary">
+        <ul>
+          <li><a href="./?lang=en" aria-current="page">Home</a></li>
+          <li><a href="manifesto/?lang=en">Manifesto</a></li>
+          <li><a href="developers/?lang=en">For Agents &amp; Devs</a></li>
+          <li><a href="spec/?lang=en">Spec v0.1</a></li>
+        </ul>
+      </nav>
+      <nav class="primary-nav" data-lang="es" hidden aria-label="Principal">
+        <ul>
+          <li><a href="./?lang=es" aria-current="page">Inicio</a></li>
+          <li><a href="manifesto/?lang=es">Manifiesto</a></li>
+          <li><a href="developers/?lang=es">Para Agentes y Devs</a></li>
+          <li><a href="spec/?lang=es">Spec v0.1</a></li>
+        </ul>
+      </nav>
 
       <div class="view-switch" role="group" aria-label="Audience / Audiencia">
         <button type="button" class="view-btn" data-set-view="general" aria-pressed="true"><span data-lang="en">For Businesses</span><span data-lang="es" hidden>Para Empresas</span></button>
@@ -68,7 +98,7 @@
             <code>/.well-known/b2b-handshake.json</code>
             <div class="hero-tabs" role="group" aria-label="Format / Formato">
               <button type="button" class="hero-tab-btn" data-hero-tab="human" aria-pressed="true"><span data-lang="en">Human View</span><span data-lang="es" hidden>Vista Humana</span></button>
-              <button type="button" class="hero-tab-btn" data-hero-tab="json" aria-pressed="false"><span data-lang="en">View real JSON</span><span data-lang="es" hidden>Ver JSON real</span></button>
+              <button type="button" class="hero-tab-btn" data-hero-tab="json" aria-pressed="false"><span data-lang="en">See what an Agent reads (JSON)</span><span data-lang="es" hidden>Ver lo que lee un Agente (JSON)</span></button>
             </div>
           </div>
 
@@ -200,9 +230,9 @@
   }
 }</code></pre>
           </div>
+          <p class="hero-card-note" data-lang="en">Example fixture — your signed manifest replaces this card on your own domain.</p>
+          <p class="hero-card-note" data-lang="es" hidden>Ejemplo ilustrativo: tu manifiesto firmado reemplaza esta tarjeta en tu propio dominio.</p>
         </article>
-        <p class="diagram-caption" data-lang="en">Example fixture — your signed manifest replaces this card on your own domain.</p>
-        <p class="diagram-caption" data-lang="es" hidden>Ejemplo ilustrativo: tu manifiesto firmado reemplaza esta tarjeta en tu propio dominio.</p>
       </div>
 
     </section>
