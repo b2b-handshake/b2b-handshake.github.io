@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>For Developers &amp; AI Agents | B2B-HM v0.1</title>
+  <meta name="description" content="Technical implementation guide for B2B-HM/0.1: /.well-known/b2b-handshake.json, Ed25519 DNS TXT anchoring, hard equality caps, and JSON Schema validation.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="developers">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">B2B-HM</span>
+        <span class="brand-name">B2B Handshake Manifest</span>
+        <span class="version-badge">v0.1</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="primary-nav" aria-label="Primary">
+          <ul data-lang="en">
+            <li><a href="../">For Businesses</a></li>
+            <li><a href="./" aria-current="page">For Developers</a></li>
+            <li><a href="../manifesto/">Manifesto</a></li>
+            <li><a href="../spec/">Spec v0.1</a></li>
+            <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener">GitHub</a></li>
+          </ul>
+          <ul data-lang="es" hidden>
+            <li><a href="../#es">Para Empresas</a></li>
+            <li><a href="./#es" aria-current="page">Desarrolladores</a></li>
+            <li><a href="../manifesto/#es">Manifiesto</a></li>
+            <li><a href="../spec/#es">Spec v0.1</a></li>
+            <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="hero-section prose">
+      <div data-lang="en">
+        <p class="eyebrow">Path 2 · Technical Adherent</p>
+        <h1>Implement B2B-HM/0.1 in 3 Steps</h1>
+        <p class="subtitle">Publish a signed JSON manifest under your domain, anchor your Ed25519 public key in DNS TXT, and validate against the official Draft 2020-12 schema.</p>
+      </div>
+      <div data-lang="es" hidden>
+        <p class="eyebrow">Perfil 2 · Adherente Técnico</p>
+        <h1>Implementa B2B-HM/0.1 en 3 pasos</h1>
+        <p class="subtitle">Publica un manifiesto JSON firmado bajo tu dominio, ancla tu llave pública Ed25519 en DNS TXT y valida contra el JSON Schema oficial Draft 2020-12.</p>
+      </div>
+    </section>
+
+    <section id="steps">
+      <ol class="steps-list">
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 01</span>
+            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Publish <code>/.well-known/b2b-handshake.json</code></h2>
+            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Publica <code>/.well-known/b2b-handshake.json</code></h2>
+          </div>
+          <p data-lang="en">Serve as <code>application/json</code> at <code>https://&lt;your-domain&gt;/.well-known/b2b-handshake.json</code> (max 16 KB, max 5 capabilities, <code>status: "published"</code>).</p>
+          <p data-lang="es" hidden>Sirve el archivo como <code>application/json</code> en <code>https://&lt;tu-dominio&gt;/.well-known/b2b-handshake.json</code> (máx. 16 KB, máx. 5 capacidades, <code>status: "published"</code>).</p>
+
+          <div class="code-block">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-manifest" aria-label="Copy example b2b-handshake.json">
+                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="snippet-manifest">{
+  "protocol": "B2B-HM/0.1",
+  "status": "published",
+  "version": "1.0.0",
+  "published_at": "2026-12-11T12:00:00Z",
+  "expires_at": "2027-03-11T12:00:00Z",
+  "identity": {
+    "name": "Acme Craft Co.",
+    "legal_name": "Acme Craft Co. Ltd.",
+    "domain": "example.com",
+    "summary": "Independent systems engineering studio building reliable ERP and e-commerce integrations.",
+    "location": "Santiago, Chile",
+    "timezone": "America/Santiago",
+    "languages": ["en", "es"],
+    "service_scope": ["LATAM", "Remote"]
+  },
+  "capabilities": [
+    {
+      "id": "erp-sync",
+      "title": "ERP & Inventory Synchronization",
+      "description": "Real-time stock and order reconciliation across warehouse ERPs and online storefronts.",
+      "proofs": [{ "type": "case_study", "url": "https://example.com/work/erp-sync" }],
+      "published_since": "2026-12-11"
+    }
+  ],
+  "needs": [
+    {
+      "id": "logistics-partners",
+      "status": "open",
+      "title": "3PL & Fulfillment Partners",
+      "criteria": "Regional fulfillment operators with documented REST or webhook APIs."
+    }
+  ],
+  "contact_channel": { "type": "web_form", "path": "/b2b" },
+  "contact_policy": {
+    "response_sla_hours": 48,
+    "business_hours": "Mon-Fri 09:00-18:00 America/Santiago",
+    "allowed_intents": {
+      "active_need_response": true,
+      "contextual_pitch": true,
+      "partnership_inquiry": true,
+      "newsletters_and_marketing": false
+    },
+    "cadence_limits": { "max_follow_ups": 1, "follow_up_delay_days": 7, "rejection_cooldown_days": 90 },
+    "reciprocity_pact": "We reply to every qualified inquiry within 48 business hours."
+  },
+  "governance": { "capability_lock_days": 30, "relisting_cooldown_days": 180 },
+  "trust": {
+    "dns_verification_host": "_b2b-hm.example.com",
+    "public_key": "ed25519:MCowBQYDK2VwAyEA...",
+    "manifest_hash": "sha256:...",
+    "previous_hash": null,
+    "signature": "ed25519:...",
+    "peer_attestations": []
+  }
+}</code></pre>
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 02</span>
+            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Publish your Ed25519 public key in DNS TXT</h2>
+            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Publica tu llave pública Ed25519 en DNS TXT</h2>
+          </div>
+          <p data-lang="en">Add a TXT record at <code>_b2b-hm.&lt;your-domain&gt;</code> so any verifier can prove domain ownership alongside your signature.</p>
+          <p data-lang="es" hidden>Agrega un registro TXT en <code>_b2b-hm.&lt;tu-dominio&gt;</code> para que cualquier verificador compruebe control real del dominio junto a tu firma.</p>
+
+          <div class="code-block">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-dns" aria-label="Copy DNS TXT record format">
+                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="snippet-dns">_b2b-hm.example.com.  IN  TXT  "v=b2b-hm0.1; k=ed25519; p=&lt;base64url_spki_der&gt;"</code></pre>
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 03</span>
+            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Validate against the official JSON Schema</h2>
+            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Valida contra el JSON Schema oficial</h2>
+          </div>
+          <p data-lang="en">Validate structure, character limits (<code>maxLength</code>), capability caps, and payload weight (&le; 16 KB) against <a href="../schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>. See the <a href="../spec/">full technical specification</a> for JCS canonicalization, hash chaining, and key rotation.</p>
+          <p data-lang="es" hidden>Verifica estructura, límites de caracteres (<code>maxLength</code>), tope de capacidades y peso (&le; 16 KB) contra <a href="../schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>. Revisa la <a href="../spec/#es">especificación técnica completa</a> para canonización JCS, cadena de hashes y rotación de llaves.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="prose">
+      <div data-lang="en">
+        <h2>Hard Equality Rules &amp; Auditability</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th scope="col">Constraint</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>capabilities</code></td><td>1 – 5 items, each with &ge; 1 HTTPS <code>proof</code></td></tr>
+              <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> characters</td></tr>
+              <tr><td><code>capabilities[].description</code> / <code>needs[].criteria</code></td><td><code>maxLength: 240</code> characters</td></tr>
+              <tr><td>Serialized JSON payload</td><td>&le; 16 KB (16,384 bytes UTF-8)</td></tr>
+              <tr><td>Lock-in / Cooldown / TTL</td><td>30d lock-in · 180d cooldown · 90d TTL</td></tr>
+              <tr><td><code>response_sla_hours</code></td><td>1 – 72 business hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-lang="es" hidden>
+        <h2>Reglas duras de igualdad y auditabilidad</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th scope="col">Restricción</th><th scope="col">Valor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>capabilities</code></td><td>1 – 5 ítems, cada uno con &ge; 1 <code>proof</code> HTTPS</td></tr>
+              <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> caracteres</td></tr>
+              <tr><td><code>capabilities[].description</code> / <code>needs[].criteria</code></td><td><code>maxLength: 240</code> caracteres</td></tr>
+              <tr><td>Peso máximo del JSON</td><td>&le; 16 KB (16.384 bytes UTF-8)</td></tr>
+              <tr><td>Permanencia / Cooldown / TTL</td><td>30d lock-in · 180d cooldown · 90d TTL</td></tr>
+              <tr><td><code>response_sla_hours</code></td><td>1 – 72 horas hábiles</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p data-lang="en">An open standard initiated by Baitolab Studio SpA. Released under the MIT License.</p>
+        <p data-lang="es" hidden>Un estándar abierto iniciado por Baitolab Studio SpA. Publicado bajo licencia MIT.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../">For Businesses</a></li>
+        <li><a href="../manifesto/">Manifesto v0.4</a></li>
+        <li><a href="../spec/">SPEC v0.1</a></li>
+        <li><a href="../schema/b2b-handshake-0.1.schema.json">JSON Schema</a></li>
+        <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/LICENSE" rel="noopener">MIT License</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

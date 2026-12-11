@@ -5,11 +5,15 @@
   const SUPPORTED_LANGS = ['en', 'es'];
   const TITLES = {
     en: {
-      home: 'B2B Handshake Manifest (B2B-HM) v0.1',
+      home: 'B2B Handshake Manifest (B2B-HM) — Honest B2B Collaboration',
+      developers: 'For Developers & AI Agents | B2B-HM v0.1',
+      manifesto: 'The B2B Handshake Manifesto v0.4 | B2B-HM',
       spec: 'Technical Specification B2B-HM/0.1 | B2B Handshake Manifest'
     },
     es: {
-      home: 'Manifiesto del Apretón de Manos B2B (B2B-HM) v0.1',
+      home: 'B2B Handshake Manifest (B2B-HM) — Colaboración B2B Honesta',
+      developers: 'Para Desarrolladores y Agentes IA | B2B-HM v0.1',
+      manifesto: 'El Manifiesto del Apretón de Manos B2B v0.4 | B2B-HM',
       spec: 'Especificación Técnica B2B-HM/0.1 | B2B Handshake Manifest'
     }
   };
@@ -26,7 +30,7 @@
     const active = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
     document.documentElement.lang = active;
 
-    const pageKey = document.body.dataset.page === 'spec' ? 'spec' : 'home';
+    const pageKey = TITLES[active][document.body.dataset.page] ? document.body.dataset.page : 'home';
     document.title = TITLES[active][pageKey];
 
     document.querySelectorAll('[data-lang]').forEach((el) => {

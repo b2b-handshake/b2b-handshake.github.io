@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>B2B Handshake Manifest (B2B-HM) v0.1</title>
-  <meta name="description" content="An open, free, and decentralized protocol where every company opens the front door of its own domain with verifiable proof, clear needs, and equal rules.">
+  <title>B2B Handshake Manifest (B2B-HM) — Honest B2B Collaboration</title>
+  <meta name="description" content="An open, free standard so any business—regardless of size—can publish what it excels at, what it needs, and how it welcomes conversation on its own domain.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
@@ -22,17 +22,17 @@
       <div class="header-controls">
         <nav class="primary-nav" aria-label="Primary">
           <ul data-lang="en">
-            <li><a href="#manifesto">Manifesto</a></li>
-            <li><a href="#principles">5 Principles</a></li>
-            <li><a href="#commitments">Commitments</a></li>
-            <li><a href="spec/">Technical Spec</a></li>
+            <li><a href="./" aria-current="page">For Businesses</a></li>
+            <li><a href="developers/">For Developers</a></li>
+            <li><a href="manifesto/">Manifesto</a></li>
+            <li><a href="spec/">Spec v0.1</a></li>
             <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener">GitHub</a></li>
           </ul>
           <ul data-lang="es" hidden>
-            <li><a href="#manifesto">Manifiesto</a></li>
-            <li><a href="#principles">5 Principios</a></li>
-            <li><a href="#commitments">Compromisos</a></li>
-            <li><a href="spec/#es">Especificación</a></li>
+            <li><a href="./#es" aria-current="page">Para Empresas</a></li>
+            <li><a href="developers/#es">Desarrolladores</a></li>
+            <li><a href="manifesto/#es">Manifiesto</a></li>
+            <li><a href="spec/#es">Spec v0.1</a></li>
             <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener">GitHub</a></li>
           </ul>
         </nav>
@@ -46,326 +46,396 @@
   </header>
 
   <main id="main-content" tabindex="-1" class="container">
-    <!-- 1. Hero / Manifesto -->
-    <section id="manifesto" class="prose">
-      <div data-lang="en">
-        <p class="eyebrow">Open Protocol · Version 0.1</p>
-        <h1>The B2B Handshake Manifesto</h1>
-        <p class="subtitle">Version 0.1 — A new era of verifiable trust, honest craft, and peer-to-peer business collaboration</p>
-
-        <p>Building genuine business-to-business relationships is still far harder than it should be—and it doesn't have to stay that way.</p>
-        <p>Behind every serious company are people working hard, solving real problems, and looking to grow by creating value. Yet when we reach out to connect with other businesses, we repeatedly hit closed doors: unanswered inboxes, dead-end forms, outdated pages, or blind pitches sent without knowing what the other company actually builds or needs.</p>
-        <p>Today, we have AI capable of understanding context, verifying facts, and helping us find the right partners in seconds. Still, technology alone cannot bridge the gap if businesses remain hidden behind opaque storefronts.</p>
-        <p>The <strong>B2B Handshake Manifest (<code>B2B-HM</code>)</strong> is born from a simple conviction: <strong>doing B2B business should once again feel like an honest handshake between peers.</strong></p>
-        <p>It is an open, free, and decentralized protocol where every company opens the front door of its own domain to state clearly and proudly: <em>this is what we excel at, here is the real proof of our work, this is what we are looking to hire, and these are the rules by which we welcome conversation.</em></p>
-
-        <div class="hero-actions">
-          <a href="#implement" class="btn btn-primary">Adhere on your domain</a>
-          <a href="spec/" class="btn btn-secondary">Read SPEC v0.1</a>
-        </div>
-      </div>
-
-      <div data-lang="es" hidden>
-        <p class="eyebrow">Protocolo Abierto · Versión 0.1</p>
-        <h1>El Manifiesto del Apretón de Manos B2B</h1>
-        <p class="subtitle">Versión 0.1 — Una nueva era de confianza verificable, trabajo bien hecho y colaboración entre empresas</p>
-
-        <p>Hacer buenos negocios entre empresas sigue siendo una de las cosas más difíciles de lograr en internet, y no debería serlo.</p>
-        <p>Detrás de cada empresa seria hay personas que trabajan duro, construyen soluciones reales y buscan crecer aportando valor. Sin embargo, cuando intentamos conectar con otros negocios, chocamos una y otra vez contra puertas cerradas: correos sin respuesta, formularios perdidos, información desactualizada o propuestas que llegan a ciegas sin saber siquiera qué hacemos o qué necesitamos.</p>
-        <p>Hoy tenemos inteligencia artificial capaz de entender contexto, verificar datos y ayudarnos a encontrar los aliados correctos en segundos. Pero la tecnología por sí sola no basta si las empresas seguimos escondidas detrás de fachadas opacas.</p>
-        <p>El <strong>B2B Handshake Manifest (<code>B2B-HM</code>)</strong> nace de una convicción simple: <strong>hacer negocios B2B debe volver a sentirse como un apretón de manos honesto entre pares.</strong></p>
-        <p>Un protocolo abierto, gratuito y descentralizado donde cada empresa abre la puerta de su propio dominio para decir con claridad y orgullo: <em>esto es lo que sabemos hacer con excelencia, estas son las pruebas reales de nuestro trabajo, esto es lo que buscamos contratar y así es como nos gusta conversar.</em></p>
-
-        <div class="hero-actions">
-          <a href="#implement" class="btn btn-primary">Adherir en tu dominio</a>
-          <a href="spec/#es" class="btn btn-secondary">Leer SPEC v0.1</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Five Principles -->
-    <section id="principles">
-      <div data-lang="en">
-        <h2>Our Five Principles</h2>
-        <ol class="principles-grid">
-          <li class="principle-card">
-            <span class="principle-num">01</span>
-            <h3>Open doors over closed walls.</h3>
-            <p>We believe in making it effortless for real builders and real buyers to find one another. Stating clearly what we offer and what we need is not vulnerability—it is an invitation to better conversations and respect for everyone's time.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">02</span>
-            <h3>Demonstrated craft over empty promises.</h3>
-            <p>A company's pride lives in what it builds and delivers. We value backing a focused set of core capabilities with public, verifiable evidence over hiding behind generic claims.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">03</span>
-            <h3>Peer validation over opaque reputation.</h3>
-            <p>The strongest proof of a great partner is the endorsement of those who have worked alongside them. When clients and allies take responsibility for publicly validating work well done, we create a decentralized web of trust where reliable businesses thrive.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">04</span>
-            <h3>Technology for connection over blind automation.</h3>
-            <p>We use AI and open standards to bring the right people together at the right moment, not to multiply noise. Your business identity lives on your own domain, is cryptographically signed with your own key, and stays free from toll-collecting intermediaries.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">05</span>
-            <h3>Equal footing over corporate weight.</h3>
-            <p>A three-person workshop and a global enterprise show up under the exact same rules and the exact same limits. No organization can buy more space, declare more capabilities, or inflate its descriptions through budget size. Under this standard, scale grants no privilege—only clarity of craft and proven delivery speak.</p>
-          </li>
-        </ol>
-      </div>
-
-      <div data-lang="es" hidden>
-        <h2>Nuestros cinco principios</h2>
-        <ol class="principles-grid">
-          <li class="principle-card">
-            <span class="principle-num">01</span>
-            <h3>Puertas abiertas sobre muros cerrados.</h3>
-            <p>Creemos en facilitar el encuentro entre quienes ofrecen soluciones reales y quienes las necesitan. Publicar con claridad lo que ofrecemos y lo que buscamos no es exponerse: es invitar a mejores conversaciones y ahorrarle tiempo valioso a toda la industria.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">02</span>
-            <h3>Trabajo demostrado sobre promesas vacías.</h3>
-            <p>El orgullo de una empresa está en lo que construye y cumple. Preferimos respaldar unas pocas capacidades reales con evidencia pública y verificable antes que escondernos detrás de discursos genéricos.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">03</span>
-            <h3>Validación entre pares sobre reputación opaca.</h3>
-            <p>La mejor garantía de un buen proveedor es el respaldo de quienes ya trabajaron con él. Cuando clientes y aliados asumen la responsabilidad de validar públicamente el trabajo bien hecho, construimos una red de confianza descentralizada donde ganan los negocios que cumplen.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">04</span>
-            <h3>Tecnología al servicio del encuentro sobre automatización a ciegas.</h3>
-            <p>Usamos la IA y los estándares abiertos para acercar a las personas correctas en el momento oportuno, no para multiplicar el ruido. Tu identidad vive en tu propio dominio, se sella con tu propia llave y permanece libre de intermediarios que cobren peaje.</p>
-          </li>
-          <li class="principle-card">
-            <span class="principle-num">05</span>
-            <h3>Igualdad de condiciones sobre peso corporativo.</h3>
-            <p>Un taller de tres personas y una corporación global se presentan bajo exactamente las mismas reglas y los mismos límites. Nadie puede comprar más espacio, declarar más capacidades ni extender sus descripciones por tener mayor presupuesto. En este estándar, el tamaño no da ventaja: solo habla la claridad de la oferta y el cumplimiento real.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 3. Commitments & Hard Equality Rules -->
-    <section id="commitments">
-      <div class="commitments-layout">
-        <div class="prose">
+    <!-- 1. Hero + Profile Selector -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
           <div data-lang="en">
-            <h2>The Commitment of Those Who Join</h2>
-            <p>Adhering to the <strong>B2B Handshake Manifest</strong> means upholding a standard of excellence and mutual respect toward clients, vendors, and partners alike:</p>
-            <ul class="commitments-list">
-              <li><strong>Showcase our craft with focus:</strong> Declare at most <strong>5 core capabilities</strong>, each backed by real, publicly verifiable proof of our work.</li>
-              <li><strong>Compete on a level playing field:</strong> Abide by the exact same strict caps on capabilities (maximum 5), character length, and file size across every organization, ensuring true parity between small businesses and large enterprises.</li>
-              <li><strong>Stand by our word over time:</strong> Support our offerings with lock-in windows (<strong>30-day</strong> minimum per capability) and cooldown periods (<strong>180 days</strong> after removal), demonstrating commercial consistency.</li>
-              <li><strong>Keep our front door alive:</strong> Re-sign and refresh our manifest at least every <strong>90 days</strong> via DNS and asymmetric cryptography, proving an active, accountable team stands behind the domain.</li>
-              <li><strong>Respond with human respect:</strong> Declare what conversations and partnerships we are actively seeking, and respond within a maximum SLA of <strong>72 business hours</strong>.</li>
-              <li><strong>Build shared trust:</strong> Engage every counterpart—whether a human or an AI agent acting on their behalf—with the same openness and clarity we expect when reaching out ourselves.</li>
-            </ul>
-
-            <div class="join-box">
-              <h3>Join the Standard</h3>
-              <p>This manifesto belongs to no platform and has no gatekeepers. It is an open commitment released under the <strong>MIT License</strong> for businesses and builders who believe technology should unite human effort, simplify honest commerce, and reward those who do great work.</p>
-              <p>Publish your manifest on your domain, validate the partners you trust, and let's make finding great business allies start with an open hand.</p>
-              <ul>
-                <li><strong>Technical Manifest (<code>B2B-HM/0.1</code>):</strong> <code>/.well-known/b2b-handshake.json</code></li>
-                <li><strong>Cryptographic Domain Seal:</strong> DNS TXT record <code>_b2b-hm.&lt;domain&gt;</code> (Ed25519)</li>
-                <li><strong>Audit &amp; History Log:</strong> <code>/.well-known/b2b-changelog.json</code></li>
-              </ul>
-            </div>
+            <p class="eyebrow">Open Standard · Free &amp; Decentralized</p>
+            <h1>Doing B2B business should feel like an honest handshake.</h1>
+            <p class="subtitle">A simple, free standard where any company opens the front door of its own website to show what it does best, prove its work, and state how it likes to connect—with zero intermediaries.</p>
           </div>
 
           <div data-lang="es" hidden>
-            <h2>El compromiso de quienes nos unimos</h2>
-            <p>Adherir al <strong>B2B Handshake Manifest</strong> es asumir un estándar de excelencia y respeto mutuo frente a nuestros clientes, proveedores y aliados:</p>
-            <ul class="commitments-list">
-              <li><strong>Mostrar nuestro oficio con foco:</strong> Declarar un máximo de <strong>5 capacidades principales</strong>, respaldadas cada una por pruebas reales y verificables de nuestro trabajo.</li>
-              <li><strong>Jugar en cancha pareja:</strong> Respetar los mismos límites estrictos de capacidades (máximo 5), extensión de texto y tamaño de archivo para todas las organizaciones, garantizando equidad total entre empresas grandes y pequeñas.</li>
-              <li><strong>Honrar nuestra palabra en el tiempo:</strong> Sostener lo que ofrecemos con ventanas de permanencia (<strong>30 días</strong> mínimo por capacidad) y enfriamiento (<strong>180 días</strong> tras retirarla), demostrando estabilidad y seriedad comercial.</li>
-              <li><strong>Mantener nuestra puerta viva:</strong> Renovar y firmar nuestro manifiesto al menos cada <strong>90 días</strong> mediante DNS y criptografía asimétrica, asegurando que detrás del dominio hay un equipo activo y presente.</li>
-              <li><strong>Responder con respeto humano:</strong> Declarar qué conversaciones y propuestas estamos buscando hoy, y responder en un plazo máximo de <strong>72 horas hábiles</strong>.</li>
-              <li><strong>Construir confianza compartida:</strong> Tratar cada contacto —venga de una persona o de un agente de IA— con la misma transparencia y apertura con la que esperamos ser recibidos.</li>
-            </ul>
-
-            <div class="join-box">
-              <h3>Únete al estándar</h3>
-              <p>Este manifiesto no pertenece a ninguna plataforma ni tiene dueños. Es un compromiso abierto bajo licencia <strong>MIT</strong> para las empresas y trabajadores que creen que la tecnología debe servir para unir el esfuerzo humano, facilitar el comercio honesto y premiar a quienes hacen bien su trabajo.</p>
-              <p>Publica tu manifiesto en tu dominio, valida a los aliados en los que confías y hagamos que encontrar un buen socio comercial vuelva a empezar con la mano abierta.</p>
-              <ul>
-                <li><strong>Manifiesto técnico (<code>B2B-HM/0.1</code>):</strong> <code>/.well-known/b2b-handshake.json</code></li>
-                <li><strong>Sello criptográfico de dominio:</strong> Registro DNS TXT <code>_b2b-hm.&lt;dominio&gt;</code> (Ed25519)</li>
-                <li><strong>Trazabilidad e historial:</strong> <code>/.well-known/b2b-changelog.json</code></li>
-              </ul>
-            </div>
+            <p class="eyebrow">Estándar Abierto · Gratuito y Descentralizado</p>
+            <h1>Hacer negocios B2B debe sentirse como un apretón de manos honesto.</h1>
+            <p class="subtitle">Un estándar simple y gratuito para que cualquier empresa —sin importar su tamaño— muestre en su propio sitio web qué sabe hacer bien, con pruebas reales y reglas claras para conversar.</p>
           </div>
         </div>
 
-        <aside class="rules-card" aria-labelledby="hard-rules-heading">
-          <div data-lang="en">
-            <h3 id="hard-rules-heading">Hard Equality Limits (v0.1)</h3>
-            <table class="rules-table">
-              <tbody>
-                <tr><th scope="row">Capabilities</th><td>max 5 (&ge;1 HTTPS proof)</td></tr>
-                <tr><th scope="row"><code>summary</code> length</th><td>max 280 chars</td></tr>
-                <tr><th scope="row"><code>description</code> / <code>criteria</code></th><td>max 240 chars</td></tr>
-                <tr><th scope="row">JSON payload size</th><td>max 16 KB (16,384 B)</td></tr>
-                <tr><th scope="row">Lock-in / Cooldown</th><td>30d / 180d</td></tr>
-                <tr><th scope="row">Signature TTL</th><td>90d (Ed25519 + DNS)</td></tr>
-                <tr><th scope="row">Response SLA</th><td>&le; 72 business hours</td></tr>
-              </tbody>
-            </table>
-            <p style="margin-top: 1rem; margin-bottom: 0;">
-              <span class="verified-badge">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                Enforced by JSON Schema
-              </span>
-            </p>
-          </div>
+        <figure class="hero-diagram">
+          <svg role="img" viewBox="0 0 380 210" aria-labelledby="diagram-title">
+            <title id="diagram-title">How B2B-HM connects two companies directly through their own domains</title>
+            <rect x="12" y="24" width="144" height="162" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+            <text x="84" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">yourcompany.com</text>
+            <rect x="26" y="68" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
+            <text x="84" y="86" text-anchor="middle" font-size="11" fill="currentColor">Max 5 capabilities</text>
+            <rect x="26" y="104" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
+            <text x="84" y="122" text-anchor="middle" font-size="11" fill="currentColor">Real work proofs</text>
+            <rect x="26" y="140" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
+            <text x="84" y="158" text-anchor="middle" font-size="11" fill="currentColor">Reply SLA &le; 72h</text>
 
-          <div data-lang="es" hidden>
-            <h3 id="hard-rules-heading-es">Reglas Duras de Igualdad (v0.1)</h3>
-            <table class="rules-table">
-              <tbody>
-                <tr><th scope="row">Capacidades</th><td>máx. 5 (&ge;1 proof HTTPS)</td></tr>
-                <tr><th scope="row">Extensión <code>summary</code></th><td>máx. 280 caracteres</td></tr>
-                <tr><th scope="row"><code>description</code> / <code>criteria</code></th><td>máx. 240 caracteres</td></tr>
-                <tr><th scope="row">Peso máximo JSON</th><td>16 KB (16.384 bytes)</td></tr>
-                <tr><th scope="row">Permanencia / Cooldown</th><td>30d / 180d</td></tr>
-                <tr><th scope="row">Re-firma obligatoria</th><td>90d (Ed25519 + DNS)</td></tr>
-                <tr><th scope="row">SLA de respuesta</th><td>&le; 72 horas hábiles</td></tr>
-              </tbody>
-            </table>
-            <p style="margin-top: 1rem; margin-bottom: 0;">
-              <span class="verified-badge">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                Auditable vía JSON Schema
-              </span>
-            </p>
+            <line x1="164" y1="105" x2="216" y2="105" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="190" cy="105" r="14" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M184 105l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="224" y="24" width="144" height="162" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+            <text x="296" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Partner / AI Agent</text>
+            <rect x="238" y="68" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
+            <text x="296" y="86" text-anchor="middle" font-size="11" fill="currentColor">Reads your offer</text>
+            <rect x="238" y="104" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
+            <text x="296" y="122" text-anchor="middle" font-size="11" fill="currentColor">Checks your domain</text>
+            <rect x="238" y="140" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
+            <text x="296" y="158" text-anchor="middle" font-size="11" fill="currentColor">Sends relevant pitch</text>
+          </svg>
+          <figcaption class="diagram-caption" data-lang="en">No platforms, no tollbooths: your identity stays on your own domain.</figcaption>
+          <figcaption class="diagram-caption" data-lang="es" hidden>Sin plataformas ni peajes: tu identidad vive en tu propio dominio.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Two Explicit Paths -->
+      <div class="profile-cards">
+        <article class="profile-card profile-card--primary">
+          <div data-lang="en">
+            <span class="profile-tag profile-tag--general">Path 1 · General Adherent</span>
+            <h3>I run or manage a business</h3>
+            <p>Understand how B2B-HM works in plain language, what commitments you make, and how to join in 5 minutes without writing a single line of code.</p>
+            <a href="#for-businesses" class="btn btn-primary">Start here (no code)</a>
           </div>
-        </aside>
+          <div data-lang="es" hidden>
+            <span class="profile-tag profile-tag--general">Perfil 1 · Adherente General</span>
+            <h3>Dirijo o gestiono una empresa</h3>
+            <p>Entiende cómo funciona en lenguaje simple, qué compromisos asumes y cómo unirte en 5 minutos sin saber programar.</p>
+            <a href="#for-businesses" class="btn btn-primary">Empezar aquí (sin código)</a>
+          </div>
+        </article>
+
+        <article class="profile-card">
+          <div data-lang="en">
+            <span class="profile-tag profile-tag--tech">Path 2 · Technical Adherent</span>
+            <h3>I am a developer, CTO, or AI builder</h3>
+            <p>Go straight to the <code>/.well-known/</code> endpoints, copy-paste JSON manifest, Ed25519 DNS TXT setup, and the official JSON Schema.</p>
+            <a href="developers/" class="btn btn-secondary">Go to technical guide &rarr;</a>
+          </div>
+          <div data-lang="es" hidden>
+            <span class="profile-tag profile-tag--tech">Perfil 2 · Adherente Técnico</span>
+            <h3>Soy desarrollador, TI o construyo con IA</h3>
+            <p>Ve directo a las rutas <code>/.well-known/</code>, el JSON listo para copiar, la firma Ed25519 en DNS TXT y el JSON Schema oficial.</p>
+            <a href="developers/#es" class="btn btn-secondary">Ir a la guía técnica &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- 4. Implementation in 3 Steps -->
-    <section id="implement">
+    <!-- 2. Why it matters (Before vs After) -->
+    <section id="why">
       <div data-lang="en">
-        <h2>Implement in 3 Steps</h2>
-        <p class="prose">Zero central registry. Zero fees. Publish directly on your own domain.</p>
+        <h2>Why do we need this?</h2>
+        <p class="section-lead">Finding reliable business partners online is broken. Both sides waste hours guessing.</p>
       </div>
       <div data-lang="es" hidden>
-        <h2>Implementación en 3 pasos</h2>
-        <p class="prose">Sin registro central. Sin costo. Publica directamente bajo tu propio dominio.</p>
+        <h2>¿Qué problema resuelve en 30 segundos?</h2>
+        <p class="section-lead">Encontrar buenos aliados comerciales en internet sigue siendo lento y frustrante para ambos lados.</p>
       </div>
 
-      <ol class="steps-list">
-        <li class="step-card">
-          <div class="step-header">
-            <span class="step-num">STEP 01</span>
-            <h3 data-lang="en">Publish <code>/.well-known/b2b-handshake.json</code></h3>
-            <h3 data-lang="es" hidden>Publica <code>/.well-known/b2b-handshake.json</code></h3>
+      <div class="compare-grid">
+        <article class="compare-card compare-card--before">
+          <div data-lang="en">
+            <span class="compare-label">Today · Closed Doors</span>
+            <h3>Guesswork &amp; noise</h3>
+            <ul>
+              <li><strong>Unanswered inboxes:</strong> Emails and contact forms disappear with no idea of response times.</li>
+              <li><strong>Blind pitches:</strong> Vendors reach out without knowing what you actually do or need today.</li>
+              <li><strong>Budget wins over craft:</strong> Big companies buy ad space and drown out smaller, reliable teams.</li>
+            </ul>
           </div>
-          <p data-lang="en">Host your signed JSON manifest at <code>https://&lt;your-domain&gt;/.well-known/b2b-handshake.json</code> (max 16 KB, max 5 capabilities).</p>
-          <p data-lang="es" hidden>Aloja tu manifiesto JSON firmado en <code>https://&lt;tu-dominio&gt;/.well-known/b2b-handshake.json</code> (máx. 16 KB, máx. 5 capacidades).</p>
+          <div data-lang="es" hidden>
+            <span class="compare-label">Hoy · Puertas Cerradas</span>
+            <h3>Ruido y puertas cerradas</h3>
+            <ul>
+              <li><strong>Correos sin respuesta:</strong> Formularios perdidos sin saber si alguien los lee ni cuándo responden.</li>
+              <li><strong>Propuestas a ciegas:</strong> Te escriben sin saber qué hace tu empresa ni qué estás buscando hoy.</li>
+              <li><strong>Gana el presupuesto, no el oficio:</strong> Quien paga más publicidad tapa a equipos pequeños que cumplen mejor.</li>
+            </ul>
+          </div>
+        </article>
 
-          <div class="code-block">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="snippet-manifest" aria-label="Copy example b2b-handshake.json">
-                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="snippet-manifest">{
-  "protocol": "B2B-HM/0.1",
-  "status": "published",
-  "version": "1.0.0",
-  "published_at": "2026-12-11T12:00:00Z",
-  "expires_at": "2027-03-11T12:00:00Z",
-  "identity": {
-    "name": "Acme Craft Co.",
-    "legal_name": "Acme Craft Co. Ltd.",
-    "domain": "example.com",
-    "summary": "Independent systems engineering studio building reliable ERP and e-commerce integrations.",
-    "location": "Santiago, Chile",
-    "timezone": "America/Santiago",
-    "languages": ["en", "es"],
-    "service_scope": ["LATAM", "Remote"]
-  },
-  "capabilities": [
-    {
-      "id": "erp-sync",
-      "title": "ERP & Inventory Synchronization",
-      "description": "Real-time stock and order reconciliation across warehouse ERPs and online storefronts.",
-      "proofs": [{ "type": "case_study", "url": "https://example.com/work/erp-sync" }],
-      "published_since": "2026-12-11"
-    }
-  ],
-  "needs": [
-    {
-      "id": "logistics-partners",
-      "status": "open",
-      "title": "3PL & Fulfillment Partners",
-      "criteria": "Regional fulfillment operators with documented REST or webhook APIs."
-    }
-  ],
-  "contact_channel": { "type": "web_form", "path": "/b2b" },
-  "contact_policy": {
-    "response_sla_hours": 48,
-    "business_hours": "Mon-Fri 09:00-18:00 America/Santiago",
-    "allowed_intents": {
-      "active_need_response": true,
-      "contextual_pitch": true,
-      "partnership_inquiry": true,
-      "newsletters_and_marketing": false
-    },
-    "cadence_limits": { "max_follow_ups": 1, "follow_up_delay_days": 7, "rejection_cooldown_days": 90 },
-    "reciprocity_pact": "We reply to every qualified inquiry within 48 business hours."
-  },
-  "governance": { "capability_lock_days": 30, "relisting_cooldown_days": 180 },
-  "trust": {
-    "dns_verification_host": "_b2b-hm.example.com",
-    "public_key": "ed25519:MCowBQYDK2VwAyEA...",
-    "manifest_hash": "sha256:...",
-    "previous_hash": null,
-    "signature": "ed25519:...",
-    "peer_attestations": []
-  }
-}</code></pre>
+        <article class="compare-card compare-card--after">
+          <div data-lang="en">
+            <span class="compare-label">With B2B-HM · Open Handshake</span>
+            <h3>Clarity &amp; equal footing</h3>
+            <ul>
+              <li><strong>Clear offer with proof:</strong> Up to 5 real capabilities, each backed by public evidence of your work.</li>
+              <li><strong>Active needs &amp; reply SLA:</strong> You state what you want to hire and commit to replying within &le; 72 business hours.</li>
+              <li><strong>Level playing field:</strong> A 3-person workshop and a global corporation get the exact same space and rules.</li>
+            </ul>
+          </div>
+          <div data-lang="es" hidden>
+            <span class="compare-label">Con B2B-HM · Puertas Abiertas</span>
+            <h3>Claridad y cancha pareja</h3>
+            <ul>
+              <li><strong>Oferta con pruebas reales:</strong> Hasta 5 fortalezas principales, cada una respaldada por evidencia pública.</li>
+              <li><strong>Necesidades y plazo claros:</strong> Dices qué buscas contratar hoy y te comprometes a responder en &le; 72h hábiles.</li>
+              <li><strong>Igualdad de condiciones:</strong> Un taller de 3 personas y una corporación global tienen exactamente el mismo espacio.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. How it works for General Adherents (4 Simple Steps) -->
+    <section id="for-businesses">
+      <div data-lang="en">
+        <p class="eyebrow">For General Adherents</p>
+        <h2>How your company joins in 4 simple steps</h2>
+        <p class="section-lead">You own the business decisions; your IT team or an AI assistant handles the technical file in five minutes.</p>
+      </div>
+      <div data-lang="es" hidden>
+        <p class="eyebrow">Para Adherentes Generales</p>
+        <h2>Cómo se une tu empresa en 4 pasos simples</h2>
+        <p class="section-lead">Tú defines la información comercial; tu equipo técnico o una IA publica el archivo en cinco minutos.</p>
+      </div>
+
+      <ol class="journey-grid">
+        <li class="journey-card">
+          <span class="step-pill">01</span>
+          <div data-lang="en">
+            <h3>Pick your top 5 strengths</h3>
+            <p>Choose up to 5 things your company does best, and link real proof for each (case studies, product pages, or live work).</p>
+          </div>
+          <div data-lang="es" hidden>
+            <h3>Elige tus 5 fortalezas</h3>
+            <p>Selecciona hasta 5 servicios o soluciones clave de tu empresa y enlaza una prueba real para cada uno (casos, portafolio o web).</p>
           </div>
         </li>
 
-        <li class="step-card">
-          <div class="step-header">
-            <span class="step-num">STEP 02</span>
-            <h3 data-lang="en">Publish your Ed25519 public key in DNS TXT</h3>
-            <h3 data-lang="es" hidden>Publica tu llave pública Ed25519 en DNS TXT</h3>
+        <li class="journey-card">
+          <span class="step-pill">02</span>
+          <div data-lang="en">
+            <h3>State what you need &amp; your rules</h3>
+            <p>List partners or suppliers you are looking for today, whether you accept pitches, and your response time (&le; 72 business hours).</p>
           </div>
-          <p data-lang="en">Add a TXT record at <code>_b2b-hm.&lt;your-domain&gt;</code> so any verifier can prove domain ownership alongside your signature.</p>
-          <p data-lang="es" hidden>Agrega un registro TXT en <code>_b2b-hm.&lt;tu-dominio&gt;</code> para que cualquier verificador compruebe control real del dominio junto a tu firma.</p>
-
-          <div class="code-block">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="snippet-dns" aria-label="Copy DNS TXT record format">
-                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="snippet-dns">_b2b-hm.example.com.  IN  TXT  "v=b2b-hm0.1; k=ed25519; p=&lt;base64url_spki_der&gt;"</code></pre>
+          <div data-lang="es" hidden>
+            <h3>Declara qué buscas y tus reglas</h3>
+            <p>Indica qué aliados o proveedores necesitas hoy, qué mensajes aceptas y tu plazo máximo de respuesta (&le; 72 horas hábiles).</p>
           </div>
         </li>
 
-        <li class="step-card">
-          <div class="step-header">
-            <span class="step-num">STEP 03</span>
-            <h3 data-lang="en">Validate against the official JSON Schema</h3>
-            <h3 data-lang="es" hidden>Valida contra el JSON Schema oficial</h3>
+        <li class="journey-card">
+          <span class="step-pill">03</span>
+          <div data-lang="en">
+            <h3>Publish on your domain</h3>
+            <p>Your developer or AI tool places the standard file on your website and adds a domain verification record. No third-party account needed.</p>
           </div>
-          <p data-lang="en">Verify structure, character caps (<code>maxLength</code>), capability limits, and payload size (&le; 16 KB) against <a href="schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>.</p>
-          <p data-lang="es" hidden>Verifica estructura, límites de caracteres (<code>maxLength</code>), tope de capacidades y tamaño (&le; 16 KB) contra <a href="schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>.</p>
+          <div data-lang="es" hidden>
+            <h3>Publícalo en tu dominio</h3>
+            <p>Tu área TI o tu asistente de IA sube el archivo estándar a tu web y confirma la propiedad de tu dominio. Sin cuentas externas.</p>
+          </div>
+        </li>
+
+        <li class="journey-card">
+          <span class="step-pill">04</span>
+          <div data-lang="en">
+            <h3>Keep your door alive</h3>
+            <p>Refresh your manifest every 90 days to prove an active team is behind it, and keep new capabilities steady for at least 30 days.</p>
+          </div>
+          <div data-lang="es" hidden>
+            <h3>Mantén tu puerta viva</h3>
+            <p>Renueva tu confirmación cada 90 días para demostrar que hay un equipo activo detrás y sostén tus ofertas al menos 30 días.</p>
+          </div>
         </li>
       </ol>
+
+      <!-- Delegate Box -->
+      <div class="delegate-box">
+        <div class="delegate-header">
+          <div>
+            <h3 data-lang="en">Ready to activate it? Send this to your developer or AI</h3>
+            <h3 data-lang="es" hidden>¿Listo para activarlo? Envía esto a tu equipo técnico o IA</h3>
+          </div>
+          <a href="developers/" class="btn btn-secondary" data-lang="en">Technical Guide &rarr;</a>
+          <a href="developers/#es" class="btn btn-secondary" data-lang="es" hidden>Ver guía técnica &rarr;</a>
+        </div>
+
+        <div class="code-block" data-lang="en">
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="delegate-prompt" aria-label="Copy message for your developer or AI">
+              <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            </button>
+            <span class="tip" role="status"></span>
+          </span>
+          <pre tabindex="0"><code id="delegate-prompt">Hi! We want to publish our company's B2B Handshake Manifest (B2B-HM/0.1) on our domain. Please follow the 3-step technical guide at https://b2b-handshake.github.io/developers/ to create /.well-known/b2b-handshake.json and the _b2b-hm DNS TXT record. I'll send you our 5 core capabilities, proof links, active needs, and response SLA.</code></pre>
+        </div>
+
+        <div class="code-block" data-lang="es" hidden>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="delegate-prompt-es" aria-label="Copiar mensaje para tu equipo técnico o IA">
+              <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            </button>
+            <span class="tip" role="status"></span>
+          </span>
+          <pre tabindex="0"><code id="delegate-prompt-es">¡Hola! Queremos publicar el Manifiesto B2B-HM/0.1 de nuestra empresa en nuestro dominio. Por favor sigue la guía técnica en 3 pasos en https://b2b-handshake.github.io/developers/#es para publicar /.well-known/b2b-handshake.json y el registro DNS TXT _b2b-hm. Te envío nuestras 5 capacidades, enlaces de prueba, necesidades activas y plazo de respuesta.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Level Playing Field Metrics -->
+    <section id="rules">
+      <div data-lang="en">
+        <h2>Same rules for a 3-person workshop and a global enterprise</h2>
+        <p class="section-lead">No one can buy more space or flood descriptions with keywords. Every participant plays under the same transparent limits.</p>
+      </div>
+      <div data-lang="es" hidden>
+        <h2>Cancha pareja: las mismas reglas para todos</h2>
+        <p class="section-lead">Nadie puede comprar más espacio ni inflar descripciones por tener mayor presupuesto. Las reglas son iguales para una pyme de 3 personas y una multinacional.</p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-value">Max 5</span>
+          <span class="metric-label" data-lang="en">Core capabilities</span>
+          <span class="metric-label" data-lang="es" hidden>Capacidades clave</span>
+          <p class="metric-desc" data-lang="en">Each backed by a real HTTPS proof link.</p>
+          <p class="metric-desc" data-lang="es" hidden>Cada una respaldada por un enlace de prueba real.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">280 / 240</span>
+          <span class="metric-label" data-lang="en">Character caps</span>
+          <span class="metric-label" data-lang="es" hidden>Tope de texto</span>
+          <p class="metric-desc" data-lang="en">Identical text length limits for every company.</p>
+          <p class="metric-desc" data-lang="es" hidden>Mismo límite de extensión para todas las empresas.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">&le; 72h</span>
+          <span class="metric-label" data-lang="en">Response SLA</span>
+          <span class="metric-label" data-lang="es" hidden>Plazo de respuesta</span>
+          <p class="metric-desc" data-lang="en">Business hours commitment to reply with respect.</p>
+          <p class="metric-desc" data-lang="es" hidden>Compromiso máximo en horas hábiles.</p>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">90 days</span>
+          <span class="metric-label" data-lang="en">Active renewal</span>
+          <span class="metric-label" data-lang="es" hidden>Renovación activa</span>
+          <p class="metric-desc" data-lang="en">Proves an active team stands behind the domain.</p>
+          <p class="metric-desc" data-lang="es" hidden>Demuestra que hay un equipo vivo detrás del dominio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Five Principles (Digestible + Link to Full Manifesto) -->
+    <section id="principles">
+      <div data-lang="en">
+        <h2>The 5 Principles</h2>
+        <p class="section-lead">The core ideas behind the standard. <a href="manifesto/">Read the full Manifesto v0.4 &rarr;</a></p>
+        <ol class="principles-grid">
+          <li class="principle-card">
+            <span class="principle-num">01</span>
+            <h3>Open doors over closed walls</h3>
+            <p>Publishing clearly what you offer and what you need invites better conversations and saves everyone's time.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">02</span>
+            <h3>Demonstrated craft over empty promises</h3>
+            <p>Back a focused set of real capabilities with verifiable evidence instead of generic marketing claims.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">03</span>
+            <h3>Peer validation over opaque reputation</h3>
+            <p>Real endorsements from clients and partners build a decentralized web of trust where reliable businesses thrive.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">04</span>
+            <h3>Technology for connection over blind automation</h3>
+            <p>AI and open standards should bring the right people together—never multiply spam or lock you into a platform.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">05</span>
+            <h3>Equal footing over corporate weight</h3>
+            <p>Scale grants no privilege. Under B2B-HM, only clarity of craft and proven delivery speak.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div data-lang="es" hidden>
+        <h2>Los 5 Principios</h2>
+        <p class="section-lead">Las ideas centrales del estándar. <a href="manifesto/#es">Leer el Manifiesto v0.4 completo &rarr;</a></p>
+        <ol class="principles-grid">
+          <li class="principle-card">
+            <span class="principle-num">01</span>
+            <h3>Puertas abiertas sobre muros cerrados</h3>
+            <p>Publicar con claridad qué ofreces y qué buscas invita a mejores conversaciones y ahorra tiempo a toda la industria.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">02</span>
+            <h3>Trabajo demostrado sobre promesas vacías</h3>
+            <p>Respalda pocas capacidades reales con evidencia pública en lugar de esconderte detrás de discursos genéricos.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">03</span>
+            <h3>Validación entre pares sobre reputación opaca</h3>
+            <p>El respaldo de quienes ya trabajaron contigo construye una red de confianza descentralizada donde ganan los que cumplen.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">04</span>
+            <h3>Tecnología al servicio del encuentro</h3>
+            <p>La IA y los estándares abiertos deben acercar a las personas correctas sin multiplicar el ruido ni cobrar peaje.</p>
+          </li>
+          <li class="principle-card">
+            <span class="principle-num">05</span>
+            <h3>Igualdad de condiciones sobre peso corporativo</h3>
+            <p>El tamaño no da ventaja: nadie puede comprar más espacio. Solo habla la claridad de la oferta y el cumplimiento real.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ Accordion -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <div data-lang="en">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does it cost anything to join B2B-HM?</summary>
+            <p>No. B2B-HM is 100% free, open-source under the MIT License, and has no central registry or subscription fees.</p>
+          </details>
+          <details>
+            <summary>Do I need to know how to code?</summary>
+            <p>No. As a business leader, you only decide your 5 capabilities, proof links, active needs, and reply SLA. Your developer or an AI assistant can generate and publish the file in minutes using our <a href="developers/">technical guide</a>.</p>
+          </details>
+          <details>
+            <summary>Why limit companies to 5 capabilities and short descriptions?</summary>
+            <p>To keep the playing field completely level. Without strict caps, large corporations would flood manifests with keywords and hundreds of services, burying smaller specialized teams.</p>
+          </details>
+          <details>
+            <summary>Is any private data exposed?</summary>
+            <p>No. The manifest only contains public business information you choose to share—never personal emails, private keys, or internal data.</p>
+          </details>
+        </div>
+      </div>
+
+      <div data-lang="es" hidden>
+        <h2 id="faq-heading-es">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <details>
+            <summary>¿Tiene algún costo unirse a B2B-HM?</summary>
+            <p>No. Es 100% gratuito, abierto bajo licencia MIT y no depende de ninguna plataforma ni cobra suscripciones.</p>
+          </details>
+          <details>
+            <summary>¿Necesito saber programar para publicar el manifiesto de mi empresa?</summary>
+            <p>No. Tú solo defines tus 5 fortalezas, tus enlaces de prueba, qué buscas y tu plazo de respuesta. Tu equipo técnico o una IA lo publica en minutos siguiendo la <a href="developers/#es">guía para desarrolladores</a>.</p>
+          </details>
+          <details>
+            <summary>¿Por qué el límite de 5 capacidades y textos cortos?</summary>
+            <p>Para garantizar cancha pareja real. Sin límites estrictos, una empresa con gran presupuesto llenaría su archivo con cientos de servicios y palabras clave, tapando a empresas más pequeñas.</p>
+          </details>
+          <details>
+            <summary>¿Se expone algún dato privado?</summary>
+            <p>No. El manifiesto solo publica información comercial abierta que tú decides mostrar; nunca incluye llaves privadas ni datos personales.</p>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -376,9 +446,10 @@
         <p data-lang="es" hidden>Un estándar abierto iniciado por Baitolab Studio SpA. Publicado bajo licencia MIT.</p>
       </div>
       <ul class="footer-links">
-        <li><a href="schema/b2b-handshake-0.1.schema.json">JSON Schema</a></li>
+        <li><a href="developers/">Developers</a></li>
+        <li><a href="manifesto/">Manifesto v0.4</a></li>
         <li><a href="spec/">SPEC v0.1</a></li>
-        <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a></li>
+        <li><a href="schema/b2b-handshake-0.1.schema.json">JSON Schema</a></li>
         <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io/discussions" rel="noopener">Discussions</a></li>
         <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/LICENSE" rel="noopener">MIT License</a></li>
       </ul>
