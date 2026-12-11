@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Technical Specification B2B-HM/0.1 | B2B Handshake Manifest</title>
   <meta name="description" content="Technical specification B2B-HM/0.1 (v0.1.2): hard equality rules, RFC 8785 JCS canonicalization, Ed25519, Security Considerations, Agent Trust Boundary, and llms.txt bridge.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body data-page="spec">
@@ -14,10 +15,20 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="../" class="brand">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="32" height="32">
         <span class="brand-mark">B2B-HM</span>
         <span class="brand-name">B2B Handshake Manifest</span>
-        <span class="version-badge">v0.1.2</span>
+        <span class="version-badge">v0.1.2 · MIT</span>
       </a>
+
+      <div class="view-switch" role="group" aria-label="Audience" data-lang="en">
+        <a class="view-btn" href="../?view=general&amp;lang=en">For Businesses</a>
+        <a class="view-btn" href="../?view=tech&amp;lang=en">For Developers</a>
+      </div>
+      <div class="view-switch" role="group" aria-label="Audiencia" data-lang="es" hidden>
+        <a class="view-btn" href="../?view=general&amp;lang=es">Para Empresas</a>
+        <a class="view-btn" href="../?view=tech&amp;lang=es">Para Desarrolladores</a>
+      </div>
 
       <div class="header-controls">
         <nav class="primary-nav" aria-label="Primary">
@@ -199,6 +210,7 @@ signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-
     </div>
   </footer>
 
+  <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
   <script src="../app.js" defer></script>
 </body>
 </html>

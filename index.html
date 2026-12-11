@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>B2B Handshake Manifest (B2B-HM) — Honest B2B Collaboration</title>
   <meta name="description" content="An open, free standard so any business—regardless of size—can publish what it excels at, what it needs, and how it welcomes conversation on its own domain.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
@@ -14,10 +15,16 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="./" class="brand">
+        <img class="brand-icon" src="favicon.svg" alt="" width="32" height="32">
         <span class="brand-mark">B2B-HM</span>
         <span class="brand-name">B2B Handshake Manifest</span>
-        <span class="version-badge">v0.1</span>
+        <span class="version-badge">v0.1 · MIT</span>
       </a>
+
+      <div class="view-switch" role="group" aria-label="Audience / Audiencia">
+        <button type="button" class="view-btn" data-set-view="general" aria-pressed="true"><span data-lang="en">For Businesses</span><span data-lang="es" hidden>Para Empresas</span></button>
+        <button type="button" class="view-btn" data-set-view="tech" aria-pressed="false"><span data-lang="en">For Developers</span><span data-lang="es" hidden>Para Desarrolladores</span></button>
+      </div>
 
       <div class="header-controls">
         <nav class="primary-nav" aria-label="Primary">
@@ -53,79 +60,166 @@
           <div data-lang="en">
             <p class="eyebrow">Open Standard · Free &amp; Decentralized</p>
             <h1>Doing B2B business should feel like an honest handshake.</h1>
-            <p class="subtitle">A simple, free standard where any company opens the front door of its own website to show what it does best, prove its work, and state how it likes to connect—with zero intermediaries.</p>
+            <p class="subtitle">Publish up to 5 capabilities with real proof and clear contact rules on your own domain. No platforms, no tolls.</p>
           </div>
 
           <div data-lang="es" hidden>
             <p class="eyebrow">Estándar Abierto · Gratuito y Descentralizado</p>
             <h1>Hacer negocios B2B debe sentirse como un apretón de manos honesto.</h1>
-            <p class="subtitle">Un estándar simple y gratuito para que cualquier empresa —sin importar su tamaño— muestre en su propio sitio web qué sabe hacer bien, con pruebas reales y reglas claras para conversar.</p>
+            <p class="subtitle">Publica en tu propia web hasta 5 capacidades con pruebas reales y reglas claras de contacto. Sin plataformas ni peajes.</p>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#unirse" class="btn btn-primary"><span data-lang="en">See how to join in 3 steps</span><span data-lang="es" hidden>Ver cómo unirse en 3 pasos</span></a>
+            <a href="manifesto/" class="btn btn-secondary"><span data-lang="en">Read the full manifesto</span><span data-lang="es" hidden>Leer el manifiesto completo</span></a>
           </div>
         </div>
 
-        <figure class="hero-diagram">
-          <svg role="img" viewBox="0 0 380 210" aria-labelledby="diagram-title">
-            <title id="diagram-title">How B2B-HM connects two companies directly through their own domains</title>
-            <rect x="12" y="24" width="144" height="162" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
-            <text x="84" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">yourcompany.com</text>
-            <rect x="26" y="68" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
-            <text x="84" y="86" text-anchor="middle" font-size="11" fill="currentColor">Max 5 capabilities</text>
-            <rect x="26" y="104" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
-            <text x="84" y="122" text-anchor="middle" font-size="11" fill="currentColor">Real work proofs</text>
-            <rect x="26" y="140" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
-            <text x="84" y="158" text-anchor="middle" font-size="11" fill="currentColor">Reply SLA &le; 72h</text>
-
-            <line x1="164" y1="105" x2="216" y2="105" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
-            <circle cx="190" cy="105" r="14" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M184 105l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <rect x="224" y="24" width="144" height="162" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
-            <text x="296" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Partner / AI Agent</text>
-            <rect x="238" y="68" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
-            <text x="296" y="86" text-anchor="middle" font-size="11" fill="currentColor">Reads your offer</text>
-            <rect x="238" y="104" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
-            <text x="296" y="122" text-anchor="middle" font-size="11" fill="currentColor">Checks your domain</text>
-            <rect x="238" y="140" width="116" height="28" rx="6" fill="currentColor" fill-opacity="0.06"/>
-            <text x="296" y="158" text-anchor="middle" font-size="11" fill="currentColor">Sends relevant pitch</text>
-          </svg>
-          <figcaption class="diagram-caption" data-lang="en">No platforms, no tollbooths: your identity stays on your own domain.</figcaption>
-          <figcaption class="diagram-caption" data-lang="es" hidden>Sin plataformas ni peajes: tu identidad vive en tu propio dominio.</figcaption>
-        </figure>
-      </div>
-
-      <!-- Two Explicit Paths -->
-      <div class="profile-cards">
-        <article class="profile-card profile-card--primary">
-          <div data-lang="en">
-            <span class="profile-tag profile-tag--general">Path 1 · General Adherent</span>
-            <h3>I run or manage a business</h3>
-            <p>Understand how B2B-HM works in plain language, what commitments you make, and how to join in 5 minutes without writing a single line of code.</p>
-            <a href="#for-businesses" class="btn btn-primary">Start here (no code)</a>
+        <article class="hero-card" aria-label="Example manifest / Manifiesto de ejemplo">
+          <div class="hero-card-bar">
+            <code>/.well-known/b2b-handshake.json</code>
+            <div class="hero-tabs" role="group" aria-label="Format / Formato">
+              <button type="button" class="hero-tab-btn" data-hero-tab="human" aria-pressed="true"><span data-lang="en">Human View</span><span data-lang="es" hidden>Vista Humana</span></button>
+              <button type="button" class="hero-tab-btn" data-hero-tab="json" aria-pressed="false"><span data-lang="en">View real JSON</span><span data-lang="es" hidden>Ver JSON real</span></button>
+            </div>
           </div>
-          <div data-lang="es" hidden>
-            <span class="profile-tag profile-tag--general">Perfil 1 · Adherente General</span>
-            <h3>Dirijo o gestiono una empresa</h3>
-            <p>Entiende cómo funciona en lenguaje simple, qué compromisos asumes y cómo unirte en 5 minutos sin saber programar.</p>
-            <a href="#for-businesses" class="btn btn-primary">Empezar aquí (sin código)</a>
+
+          <div class="hero-panel" data-hero-panel="human">
+            <div data-lang="en">
+              <div class="hero-company">
+                <div>
+                  <h2>Taller Norte — Cold Logistics</h2>
+                  <p>Antofagasta &amp; Santiago · Food logistics operator</p>
+                </div>
+                <span class="verified-badge"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>tallernorte.cl ✓</span>
+              </div>
+              <p class="hero-panel-label">Verifiable capabilities (3 of 5)</p>
+              <ul class="cap-list">
+                <li><span>Frozen storage −18 °C (1,200 positions)</span><a href="https://tallernorte.cl/certificados/resolucion-sanitaria.pdf">Sanitary resolution</a></li>
+                <li><span>Refrigerated last-mile delivery with continuous log</span><a href="https://tallernorte.cl/telemetria/muestra">Public IoT log</a></li>
+                <li><span>Perishable cross-docking with lot traceability</span><a href="https://tallernorte.cl/casos/lote-2026">Audited 2026 case</a></li>
+              </ul>
+              <div class="hero-seeking">
+                <h3>What we are looking for today</h3>
+                <p>Calibrated LoRaWAN thermal sensors and an urban electric delivery fleet (1.5–3.5 t).</p>
+              </div>
+              <div class="hero-card-foot">
+                <span>Reply guaranteed ≤ 72 business hours · 90-day validity</span>
+                <span>contacto@tallernorte.cl</span>
+              </div>
+            </div>
+
+            <div data-lang="es" hidden>
+              <div class="hero-company">
+                <div>
+                  <h2>Taller Norte — Logística Fría</h2>
+                  <p>Antofagasta y Santiago · Operador logístico alimentario</p>
+                </div>
+                <span class="verified-badge"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>tallernorte.cl ✓</span>
+              </div>
+              <p class="hero-panel-label">Capacidades verificables (3 de 5)</p>
+              <ul class="cap-list">
+                <li><span>Almacenamiento congelado −18 °C (1.200 posiciones)</span><a href="https://tallernorte.cl/certificados/resolucion-sanitaria.pdf">Resolución sanitaria</a></li>
+                <li><span>Reparto refrigerado última milla con registro continuo</span><a href="https://tallernorte.cl/telemetria/muestra">Bitácora IoT pública</a></li>
+                <li><span>Cross-docking perecibles con trazabilidad por lote</span><a href="https://tallernorte.cl/casos/lote-2026">Caso auditado 2026</a></li>
+              </ul>
+              <div class="hero-seeking">
+                <h3>Qué buscamos hoy</h3>
+                <p>Proveedores de sensores térmicos LoRaWAN calibrados y flota eléctrica de reparto urbano (1,5 a 3,5 t).</p>
+              </div>
+              <div class="hero-card-foot">
+                <span>Respuesta garantizada ≤ 72h hábiles · Vigencia 90 días</span>
+                <span>contacto@tallernorte.cl</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel hero-panel--json" data-hero-panel="json" hidden>
+            <pre tabindex="0"><code id="hero-manifest-json">{
+  "protocol": "B2B-HM/0.1",
+  "status": "published",
+  "version": "1.0.0",
+  "published_at": "2026-12-01T12:00:00Z",
+  "expires_at": "2027-03-01T12:00:00Z",
+  "identity": {
+    "name": "Taller Norte — Logística Fría",
+    "legal_name": "Taller Norte SpA",
+    "domain": "tallernorte.cl",
+    "summary": "Operador logístico alimentario en Antofagasta y Santiago: almacenamiento congelado, reparto refrigerado y cross-docking perecible con trazabilidad por lote.",
+    "location": "Antofagasta y Santiago, Chile",
+    "timezone": "America/Santiago",
+    "languages": ["es"],
+    "service_scope": ["Chile"]
+  },
+  "capabilities": [
+    {
+      "id": "almacenamiento-congelado",
+      "title": "Almacenamiento congelado -18 °C",
+      "description": "1.200 posiciones con registro continuo de temperatura y resolución sanitaria vigente.",
+      "proofs": [{ "type": "sanitary_resolution", "url": "https://tallernorte.cl/certificados/resolucion-sanitaria.pdf" }],
+      "published_since": "2026-12-01"
+    },
+    {
+      "id": "reparto-refrigerado",
+      "title": "Reparto refrigerado última milla",
+      "description": "Flota refrigerada con telemetría IoT y registro continuo de cadena de frío.",
+      "proofs": [{ "type": "iot_log", "url": "https://tallernorte.cl/telemetria/muestra" }],
+      "published_since": "2026-12-01"
+    },
+    {
+      "id": "cross-docking",
+      "title": "Cross-docking perecibles con trazabilidad por lote",
+      "description": "Cross-docking de perecibles con trazabilidad completa por lote, auditado en 2026.",
+      "proofs": [{ "type": "case_study", "url": "https://tallernorte.cl/casos/lote-2026" }],
+      "published_since": "2026-12-01"
+    }
+  ],
+  "needs": [
+    {
+      "id": "sensores-termicos",
+      "status": "open",
+      "title": "Sensores térmicos LoRaWAN calibrados",
+      "criteria": "Sensores con certificado de calibración vigente y API pública de lectura."
+    },
+    {
+      "id": "flota-electrica",
+      "status": "open",
+      "title": "Flota eléctrica de reparto urbano 1,5–3,5 t",
+      "criteria": "Vehículos eléctricos de 1,5 a 3,5 toneladas con autonomía urbana de al menos 150 km."
+    }
+  ],
+  "contact_channel": { "type": "web_form", "path": "/b2b" },
+  "contact_policy": {
+    "response_sla_hours": 72,
+    "business_hours": "Lun-Vie 09:00-18:00 America/Santiago",
+    "allowed_intents": {
+      "active_need_response": true,
+      "contextual_pitch": true,
+      "partnership_inquiry": true,
+      "newsletters_and_marketing": false
+    },
+    "cadence_limits": { "max_follow_ups": 1, "follow_up_delay_days": 7, "rejection_cooldown_days": 90 },
+    "reciprocity_pact": "Respondemos toda consulta calificada dentro de 72 horas hábiles."
+  },
+  "governance": { "capability_lock_days": 30, "relisting_cooldown_days": 180 },
+  "trust": {
+    "dns_verification_host": "_b2b-hm.tallernorte.cl",
+    "public_key": "ed25519:MCowBQYDK2VwAyEA7f3Kp9QwErTyUiOpAsDfGhJkLzXw",
+    "manifest_hash": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "previous_hash": null,
+    "signature": "ed25519:q7Vx2mP9sK4dR8wT1yU6iO3pA5sD7fG0hJ9kL2mN4qW8eR1tY6uI3oP5sD8fG2hJ4kL7mN0qW3vB6nM9q",
+    "peer_attestations": []
+  }
+}</code></pre>
           </div>
         </article>
-
-        <article class="profile-card">
-          <div data-lang="en">
-            <span class="profile-tag profile-tag--tech">Path 2 · Technical Adherent</span>
-            <h3>I am a developer, CTO, or AI builder</h3>
-            <p>Go straight to the <code>/.well-known/</code> endpoints, copy-paste JSON manifest, Ed25519 DNS TXT setup, and the official JSON Schema.</p>
-            <a href="developers/" class="btn btn-secondary">Go to technical guide &rarr;</a>
-          </div>
-          <div data-lang="es" hidden>
-            <span class="profile-tag profile-tag--tech">Perfil 2 · Adherente Técnico</span>
-            <h3>Soy desarrollador, TI o construyo con IA</h3>
-            <p>Ve directo a las rutas <code>/.well-known/</code>, el JSON listo para copiar, la firma Ed25519 en DNS TXT y el JSON Schema oficial.</p>
-            <a href="developers/#es" class="btn btn-secondary">Ir a la guía técnica &rarr;</a>
-          </div>
-        </article>
+        <p class="diagram-caption" data-lang="en">Example fixture — your signed manifest replaces this card on your own domain.</p>
+        <p class="diagram-caption" data-lang="es" hidden>Ejemplo ilustrativo: tu manifiesto firmado reemplaza esta tarjeta en tu propio dominio.</p>
       </div>
+
     </section>
+
+    <div data-view-lane="general">
 
     <!-- 2. Why it matters (Before vs After) -->
     <section id="why">
@@ -141,7 +235,7 @@
       <div class="compare-grid">
         <article class="compare-card compare-card--before">
           <div data-lang="en">
-            <span class="compare-label">Today · Closed Doors</span>
+            <span class="compare-label">Before · Closed Doors</span>
             <h3>Guesswork &amp; noise</h3>
             <ul>
               <li><strong>Unanswered inboxes:</strong> Emails and contact forms disappear with no idea of response times.</li>
@@ -150,8 +244,8 @@
             </ul>
           </div>
           <div data-lang="es" hidden>
-            <span class="compare-label">Hoy · Puertas Cerradas</span>
-            <h3>Ruido y puertas cerradas</h3>
+            <span class="compare-label">Antes · Puertas Cerradas</span>
+            <h3>Antes (B2B opaco)</h3>
             <ul>
               <li><strong>Correos sin respuesta:</strong> Formularios perdidos sin saber si alguien los lee ni cuándo responden.</li>
               <li><strong>Propuestas a ciegas:</strong> Te escriben sin saber qué hace tu empresa ni qué estás buscando hoy.</li>
@@ -172,7 +266,7 @@
           </div>
           <div data-lang="es" hidden>
             <span class="compare-label">Con B2B-HM · Puertas Abiertas</span>
-            <h3>Claridad y cancha pareja</h3>
+            <h3>Con B2B-HM (puerta abierta verificada)</h3>
             <ul>
               <li><strong>Oferta con pruebas reales:</strong> Hasta 5 fortalezas principales, cada una respaldada por evidencia pública.</li>
               <li><strong>Necesidades y plazo claros:</strong> Dices qué buscas contratar hoy y te comprometes a responder en &le; 72h hábiles.</li>
@@ -200,84 +294,182 @@
         <li class="journey-card">
           <span class="step-pill">01</span>
           <div data-lang="en">
-            <h3>Pick your top 5 strengths</h3>
-            <p>Choose up to 5 things your company does best, and link real proof for each (case studies, product pages, or live work).</p>
+            <h3>You define your manifest</h3>
+            <p>Choose up to 5 real strengths, their proof links, and what you are looking for today. Ten minutes of business decisions.</p>
           </div>
           <div data-lang="es" hidden>
-            <h3>Elige tus 5 fortalezas</h3>
-            <p>Selecciona hasta 5 servicios o soluciones clave de tu empresa y enlaza una prueba real para cada uno (casos, portafolio o web).</p>
+            <h3>Defines tu ficha</h3>
+            <p>Eliges hasta 5 fortalezas reales, sus enlaces de prueba y qué proveedores buscas hoy. Diez minutos de decisiones comerciales.</p>
           </div>
+          <details class="station-details">
+            <summary><span data-lang="en">What happens under the hood?</span><span data-lang="es" hidden>¿Qué pasa bajo el capó?</span></summary>
+            <p data-lang="en">A JSON object is generated and validated against the official B2B-HM/0.1 schema (max. 16 KB, hard equality caps).</p>
+            <p data-lang="es" hidden>Se genera un objeto JSON validado contra el esquema oficial B2B-HM/0.1 (máx. 16 KB, topes duros de igualdad).</p>
+          </details>
         </li>
 
         <li class="journey-card">
           <span class="step-pill">02</span>
           <div data-lang="en">
-            <h3>State what you need &amp; your rules</h3>
-            <p>List partners or suppliers you are looking for today, whether you accept pitches, and your response time (&le; 72 business hours).</p>
+            <h3>You publish it on your website</h3>
+            <p>Your tech team or AI assistant uploads one lightweight file to your own corporate domain. No third-party account needed.</p>
           </div>
           <div data-lang="es" hidden>
-            <h3>Declara qué buscas y tus reglas</h3>
-            <p>Indica qué aliados o proveedores necesitas hoy, qué mensajes aceptas y tu plazo máximo de respuesta (&le; 72 horas hábiles).</p>
+            <h3>La publicas en tu web</h3>
+            <p>Tu equipo técnico o asistente de IA sube un único archivo liviano a tu propio dominio corporativo. Sin cuentas externas.</p>
           </div>
+          <details class="station-details">
+            <summary><span data-lang="en">What happens under the hood?</span><span data-lang="es" hidden>¿Qué pasa bajo el capó?</span></summary>
+            <p data-lang="en">Served over HTTPS at <code>/.well-known/b2b-handshake.json</code> with <code>Content-Type: application/json</code> and open CORS (see the technical lane).</p>
+            <p data-lang="es" hidden>Se sirve por HTTPS en <code>/.well-known/b2b-handshake.json</code> con <code>Content-Type: application/json</code> y CORS abierto (ver carril técnico).</p>
+          </details>
         </li>
 
         <li class="journey-card">
           <span class="step-pill">03</span>
           <div data-lang="en">
-            <h3>Publish on your domain</h3>
-            <p>Your developer or AI tool places the standard file on your website and adds a domain verification record. No third-party account needed.</p>
+            <h3>You seal it on your domain</h3>
+            <p>You confirm the manifest really belongs to your company and is current. Your identity stays on your domain, with no registry in the middle.</p>
           </div>
           <div data-lang="es" hidden>
-            <h3>Publícalo en tu dominio</h3>
-            <p>Tu área TI o tu asistente de IA sube el archivo estándar a tu web y confirma la propiedad de tu dominio. Sin cuentas externas.</p>
+            <h3>La sellas en tu dominio</h3>
+            <p>Confirmas que la ficha pertenece realmente a tu empresa y está vigente. Tu identidad vive en tu dominio, sin registros centrales.</p>
           </div>
+          <details class="station-details">
+            <summary><span data-lang="en">What happens under the hood?</span><span data-lang="es" hidden>¿Qué pasa bajo el capó?</span></summary>
+            <p data-lang="en">Signed with Ed25519; your public key is anchored in a DNS TXT record at <code>_b2b-hm.&lt;domain&gt;</code>.</p>
+            <p data-lang="es" hidden>Firma Ed25519 y llave pública anclada en un registro DNS TXT <code>_b2b-hm.&lt;dominio&gt;</code>.</p>
+          </details>
         </li>
 
-        <li class="journey-card">
+        <li class="journey-card journey-card--last">
           <span class="step-pill">04</span>
           <div data-lang="en">
-            <h3>Keep your door alive</h3>
-            <p>Refresh your manifest every 90 days to prove an active team is behind it, and keep new capabilities steady for at least 30 days.</p>
+            <h3>Any company or AI verifies and contacts you</h3>
+            <p>Buyers, peers, or AI agents read your proof and message you directly, under the rules you declared.</p>
           </div>
           <div data-lang="es" hidden>
-            <h3>Mantén tu puerta viva</h3>
-            <p>Renueva tu confirmación cada 90 días para demostrar que hay un equipo activo detrás y sostén tus ofertas al menos 30 días.</p>
+            <h3>Cualquier empresa o IA te verifica y contacta</h3>
+            <p>Compradores, pares o agentes de IA leen tus pruebas y te escriben directo, bajo las reglas que declaraste.</p>
           </div>
+          <details class="station-details">
+            <summary><span data-lang="en">What happens under the hood?</span><span data-lang="es" hidden>¿Qué pasa bajo el capó?</span></summary>
+            <p data-lang="en">A verifier checks signature, DNS anchor, and validity (&le; 90 days), then uses your declared contact channel.</p>
+            <p data-lang="es" hidden>Un verificador comprueba firma, anclaje DNS y vigencia (&le; 90 días) y usa tu canal de contacto declarado.</p>
+          </details>
         </li>
       </ol>
 
-      <!-- Delegate Box -->
-      <div class="delegate-box">
-        <div class="delegate-header">
-          <div>
-            <h3 data-lang="en">Ready to activate it? Send this to your developer or AI</h3>
-            <h3 data-lang="es" hidden>¿Listo para activarlo? Envía esto a tu equipo técnico o IA</h3>
+      <!-- Join checklist A/B/C -->
+      <div class="checklist-grid" id="unirse">
+        <article class="checklist-card">
+          <span class="step-tag"><span data-lang="en">Step A</span><span data-lang="es" hidden>Paso A</span></span>
+          <div data-lang="en">
+            <h3>What you write in 10 minutes</h3>
+            <ul>
+              <li><strong>A summary of ≤ 280 characters</strong> saying what your company does, in plain words.</li>
+              <li><strong>Your up-to-5 core capabilities</strong> + a real proof URL for each.</li>
+              <li><strong>What you are looking for today:</strong> partners or suppliers.</li>
+              <li><strong>Direct contact + response SLA</strong> (e.g. ≤ 72 business hours).</li>
+            </ul>
           </div>
-          <a href="developers/" class="btn btn-secondary" data-lang="en">Technical Guide &rarr;</a>
-          <a href="developers/#es" class="btn btn-secondary" data-lang="es" hidden>Ver guía técnica &rarr;</a>
-        </div>
+          <div data-lang="es" hidden>
+            <h3>Qué redactas tú en 10 minutos</h3>
+            <ul>
+              <li><strong>Un resumen de ≤ 280 caracteres</strong> sobre qué hace tu empresa, en lenguaje simple.</li>
+              <li><strong>Tus hasta 5 capacidades clave</strong> + una URL real de prueba para cada una.</li>
+              <li><strong>Qué buscas hoy:</strong> aliados o proveedores.</li>
+              <li><strong>Contacto directo + plazo de respuesta</strong> (ej. ≤ 72h hábiles).</li>
+            </ul>
+          </div>
+        </article>
 
-        <div class="code-block" data-lang="en">
-          <span class="copy">
-            <button type="button" class="copy-button" command="--copy" commandfor="delegate-prompt" aria-label="Copy message for your developer or AI">
-              <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            </button>
-            <span class="tip" role="status"></span>
-          </span>
-          <pre tabindex="0"><code id="delegate-prompt">Hi! We want to publish our company's B2B Handshake Manifest (B2B-HM/0.1) on our domain. Please follow the 3-step technical guide at https://b2b-handshake.github.io/developers/ to create /.well-known/b2b-handshake.json and the _b2b-hm DNS TXT record. I'll send you our 5 core capabilities, proof links, active needs, and response SLA.</code></pre>
-        </div>
+        <article class="checklist-card checklist-card--featured">
+          <span class="step-tag"><span data-lang="en">Step B</span><span data-lang="es" hidden>Paso B</span></span>
+          <div data-lang="en">
+            <h3>Send this to your tech team</h3>
+          </div>
+          <div data-lang="es" hidden>
+            <h3>Envía esto a tu equipo técnico</h3>
+          </div>
 
-        <div class="code-block" data-lang="es" hidden>
-          <span class="copy">
-            <button type="button" class="copy-button" command="--copy" commandfor="delegate-prompt-es" aria-label="Copiar mensaje para tu equipo técnico o IA">
-              <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            </button>
-            <span class="tip" role="status"></span>
-          </span>
-          <pre tabindex="0"><code id="delegate-prompt-es">¡Hola! Queremos publicar el Manifiesto B2B-HM/0.1 de nuestra empresa en nuestro dominio. Por favor sigue la guía técnica en 3 pasos en https://b2b-handshake.github.io/developers/#es para publicar /.well-known/b2b-handshake.json y el registro DNS TXT _b2b-hm. Te envío nuestras 5 capacidades, enlaces de prueba, necesidades activas y plazo de respuesta.</code></pre>
-        </div>
+          <div class="code-block" data-lang="en">
+            <pre tabindex="0"><code id="delegate-prompt">Hi team! We want to publish our B2B-HM/0.1 manifest at https://our-domain.cl/.well-known/b2b-handshake.json (max. 16 KB, Content-Type: application/json, open CORS) using the official JSON Schema and the Ed25519 DNS TXT anchor (_b2b-hm). I will send you our 5 capabilities, proof links, active needs, and response SLA. Technical guide (3 steps): https://b2b-handshake.github.io/developers/?view=tech&amp;lang=en</code></pre>
+          </div>
+          <div class="code-block" data-lang="es" hidden>
+            <pre tabindex="0"><code id="delegate-prompt-es">¡Hola equipo! Queremos publicar nuestra ficha B2B-HM/0.1 en https://nuestro-dominio.cl/.well-known/b2b-handshake.json (máx. 16 KB, Content-Type: application/json, CORS abierto) usando el JSON Schema oficial y el anclaje DNS TXT Ed25519 (_b2b-hm). Les envío nuestras 5 capacidades, enlaces de prueba, necesidades activas y plazo de respuesta. Guía técnica (3 pasos): https://b2b-handshake.github.io/developers/?view=tech&amp;lang=es</code></pre>
+          </div>
+
+          <button type="button" class="btn btn-primary copy-brief-btn" command="--copy" commandfor="delegate-prompt" data-lang="en" aria-label="Copy instruction for my tech team">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy instruction for my tech team
+          </button>
+          <span class="tip" role="status" data-lang="en"></span>
+          <button type="button" class="btn btn-primary copy-brief-btn" command="--copy" commandfor="delegate-prompt-es" data-lang="es" hidden aria-label="Copiar instrucción para mi equipo técnico">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar instrucción para mi equipo técnico
+          </button>
+          <span class="tip" role="status" data-lang="es" hidden></span>
+
+          <div class="brief-links" data-lang="en">
+            <a href="?view=tech">Technical lane (this page)</a>
+            <a href="developers/">Developer guide</a>
+            <a href="spec/">Spec B2B-HM/0.1</a>
+            <a href="schema/b2b-handshake-0.1.schema.json">JSON Schema</a>
+          </div>
+          <div class="brief-links" data-lang="es" hidden>
+            <a href="?view=tech&amp;lang=es">Carril técnico (esta página)</a>
+            <a href="developers/#es">Guía para desarrolladores</a>
+            <a href="spec/#es">Spec B2B-HM/0.1</a>
+            <a href="schema/b2b-handshake-0.1.schema.json">JSON Schema</a>
+          </div>
+        </article>
+
+        <article class="checklist-card checklist-card--seal">
+          <span class="step-tag"><span data-lang="en">Step C</span><span data-lang="es" hidden>Paso C</span></span>
+          <div data-lang="en">
+            <h3>Add the B2B-HM seal to your website</h3>
+            <p>Once your manifest is live, show the seal in your footer. Pick a theme and format, preview it live, and copy the snippet.</p>
+          </div>
+          <div data-lang="es" hidden>
+            <h3>Agrega el sello B2B-HM a tu web</h3>
+            <p>Cuando tu ficha B2B-HM esté publicada, muestra el sello en tu pie de página. Elige tema y formato, míralo en vivo y copia el snippet.</p>
+          </div>
+
+          <div class="seal-controls">
+            <div class="seal-switch" role="group" aria-label="Seal theme / Tema del sello">
+              <button type="button" class="seal-btn" data-seal-theme="light" aria-pressed="true"><span data-lang="en">Light</span><span data-lang="es" hidden>Claro</span></button>
+              <button type="button" class="seal-btn" data-seal-theme="dark" aria-pressed="false"><span data-lang="en">Dark</span><span data-lang="es" hidden>Oscuro</span></button>
+            </div>
+            <div class="seal-switch" role="group" aria-label="Seal format / Formato del sello">
+              <button type="button" class="seal-btn" data-seal-format="seal" aria-pressed="true"><span data-lang="en">Badge</span><span data-lang="es" hidden>Placa</span></button>
+              <button type="button" class="seal-btn" data-seal-format="pill" aria-pressed="false"><span data-lang="en">Pill</span><span data-lang="es" hidden>Píldora</span></button>
+            </div>
+          </div>
+
+          <p class="seal-preview"><img id="seal-preview-img" src="assets/seal/b2b-hm-seal-light.svg" alt="B2B-HM v0.1 — Handshake Manifest · Published on domain" width="244" height="58"></p>
+
+          <div class="code-block seal-code">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="seal-snippet" aria-label="Copy seal snippet / Copiar snippet del sello">
+                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="seal-snippet">&lt;a href="https://YOUR-DOMAIN/.well-known/b2b-handshake.json"&gt;&lt;img src="https://b2b-handshake.github.io/assets/seal/b2b-hm-seal-light.svg" alt="B2B-HM v0.1 — Handshake Manifest · Published on domain" width="244" height="58"&gt;&lt;/a&gt;</code></pre>
+          </div>
+
+          <p class="seal-note" data-lang="en">Replace <code>YOUR-DOMAIN</code> with your domain: the seal links to your signed manifest. Keep it fresh by re-signing every 90 days and holding each capability steady for at least 30 days.</p>
+          <p class="seal-note" data-lang="es" hidden>Reemplaza <code>YOUR-DOMAIN</code> por tu dominio: el sello enlaza a tu manifiesto firmado. Mantenlo vigente re-firmando cada 90 días y sostén cada capacidad al menos 30 días.</p>
+
+          <div class="brief-links">
+            <a href="assets/seal/b2b-hm-seal-light.svg" download>b2b-hm-seal-light.svg</a>
+            <a href="assets/seal/b2b-hm-seal-dark.svg" download>b2b-hm-seal-dark.svg</a>
+            <a href="assets/seal/b2b-hm-pill-light.svg" download>b2b-hm-pill-light.svg</a>
+            <a href="assets/seal/b2b-hm-pill-dark.svg" download>b2b-hm-pill-dark.svg</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -301,11 +493,11 @@
           <p class="metric-desc" data-lang="es" hidden>Cada una respaldada por un enlace de prueba real.</p>
         </div>
         <div class="metric-card">
-          <span class="metric-value">280 / 240</span>
-          <span class="metric-label" data-lang="en">Character caps</span>
-          <span class="metric-label" data-lang="es" hidden>Tope de texto</span>
-          <p class="metric-desc" data-lang="en">Identical text length limits for every company.</p>
-          <p class="metric-desc" data-lang="es" hidden>Mismo límite de extensión para todas las empresas.</p>
+          <span class="metric-value">16 KB</span>
+          <span class="metric-label" data-lang="en">Equal file cap</span>
+          <span class="metric-label" data-lang="es" hidden>Tope igualitario</span>
+          <p class="metric-desc" data-lang="en">Identical payload ceiling for every company, giant or workshop.</p>
+          <p class="metric-desc" data-lang="es" hidden>Mismo techo de peso para todas las empresas, gigante o taller.</p>
         </div>
         <div class="metric-card">
           <span class="metric-value">&le; 72h</span>
@@ -391,6 +583,16 @@
       </div>
     </section>
 
+    <!-- Open governance links -->
+    <p class="gov-links">
+      <span data-lang="en">Open governance:</span><span data-lang="es" hidden>Gobernanza abierta:</span>
+      <a href="manifesto/"><span data-lang="en">Manifesto v0.4</span><span data-lang="es" hidden>Manifiesto v0.4</span></a>
+      <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/MANIFESTO.md" rel="noopener">MANIFESTO.md</a>
+      <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/MANIFESTO.es.md" rel="noopener">MANIFESTO.es.md</a>
+      <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a>
+      <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/LICENSE" rel="noopener">MIT License</a>
+    </p>
+
     <!-- 6. FAQ Accordion -->
     <section id="faq" aria-labelledby="faq-heading">
       <div data-lang="en">
@@ -437,6 +639,203 @@
         </div>
       </div>
     </section>
+    </div><!-- /general lane -->
+
+    <div data-view-lane="tech" hidden>
+    <section id="tech" aria-labelledby="tech-heading">
+      <div data-lang="en">
+        <p class="eyebrow">Path 2 · Technical Adherent</p>
+        <h2 id="tech-heading">Technical lane: implement B2B-HM/0.1</h2>
+        <p class="section-lead">The same manifest the business lane describes, without simplification: endpoints, hard caps, a complete valid example, and verifier hardening notes.</p>
+      </div>
+      <div data-lang="es" hidden>
+        <p class="eyebrow">Perfil 2 · Adherente Técnico</p>
+        <h2 id="tech-heading-es">Carril técnico: implementa B2B-HM/0.1</h2>
+        <p class="section-lead">El mismo manifiesto que describe el carril de empresas, sin simplificar: endpoints, topes duros, un ejemplo completo y válido, y notas de hardening para verificadores.</p>
+      </div>
+
+      <div data-lang="en">
+        <h3>Contract summary — B2B-HM/0.1</h3>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Manifest endpoint</td><td><code>/.well-known/b2b-handshake.json</code></td></tr>
+              <tr><td>Changelog endpoint</td><td><code>/.well-known/b2b-changelog.json</code></td></tr>
+              <tr><td>DNS TXT anchor</td><td><code>_b2b-hm.&lt;domain&gt;</code></td></tr>
+              <tr><td>Signature algorithm</td><td>Ed25519 (over SHA-256 / RFC 8785 JCS hash)</td></tr>
+              <tr><td>Serialized size</td><td>≤ 16,384 bytes (16 KB)</td></tr>
+              <tr><td><code>maxLength</code></td><td><code>280</code> summary · <code>240</code> descriptions / criteria</td></tr>
+              <tr><td>TTL · Lock-in · Cooldown</td><td>90d TTL · 30d lock-in · 180d cooldown</td></tr>
+              <tr><td>Reply SLA</td><td>1–72 business hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div data-lang="es" hidden>
+        <h3>Resumen del contrato — B2B-HM/0.1</h3>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th scope="col">Parámetro</th><th scope="col">Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Endpoint del manifiesto</td><td><code>/.well-known/b2b-handshake.json</code></td></tr>
+              <tr><td>Endpoint de changelog</td><td><code>/.well-known/b2b-changelog.json</code></td></tr>
+              <tr><td>Anclaje DNS TXT</td><td><code>_b2b-hm.&lt;dominio&gt;</code></td></tr>
+              <tr><td>Algoritmo de firma</td><td>Ed25519 (sobre hash SHA-256 / RFC 8785 JCS)</td></tr>
+              <tr><td>Tamaño serializado</td><td>≤ 16.384 bytes (16 KB)</td></tr>
+              <tr><td><code>maxLength</code></td><td><code>280</code> resumen · <code>240</code> descripciones / criterios</td></tr>
+              <tr><td>TTL · Permanencia · Cooldown</td><td>90d TTL · 30d lock-in · 180d cooldown</td></tr>
+              <tr><td>Plazo de respuesta (SLA)</td><td>1–72 horas hábiles</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-lang="en"><h3>Complete, valid example</h3></div>
+      <div data-lang="es" hidden><h3>Ejemplo completo y válido</h3></div>
+      <div class="code-block">
+        <span class="copy">
+          <button type="button" class="copy-button" command="--copy" commandfor="home-manifest-json" aria-label="Copy example JSON / Copiar JSON de ejemplo">
+            <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          </button>
+          <span class="tip" role="status"></span>
+        </span>
+        <pre tabindex="0"><code id="home-manifest-json">{
+  "protocol": "B2B-HM/0.1",
+  "status": "published",
+  "version": "1.0.0",
+  "published_at": "2026-12-11T12:00:00Z",
+  "expires_at": "2027-03-11T12:00:00Z",
+  "identity": {
+    "name": "Acme Craft Co.",
+    "legal_name": "Acme Craft Co. Ltd.",
+    "domain": "example.com",
+    "summary": "Independent systems engineering studio building reliable ERP and e-commerce integrations.",
+    "location": "Santiago, Chile",
+    "timezone": "America/Santiago",
+    "languages": ["en", "es"],
+    "service_scope": ["LATAM", "Remote"]
+  },
+  "capabilities": [
+    {
+      "id": "erp-sync",
+      "title": "ERP &amp; Inventory Synchronization",
+      "description": "Real-time stock and order reconciliation across warehouse ERPs and online storefronts.",
+      "proofs": [{ "type": "case_study", "url": "https://example.com/work/erp-sync" }],
+      "published_since": "2026-12-11"
+    }
+  ],
+  "needs": [
+    {
+      "id": "logistics-partners",
+      "status": "open",
+      "title": "3PL &amp; Fulfillment Partners",
+      "criteria": "Regional fulfillment operators with documented REST or webhook APIs."
+    }
+  ],
+  "contact_channel": { "type": "web_form", "path": "/b2b" },
+  "contact_policy": {
+    "response_sla_hours": 48,
+    "business_hours": "Mon-Fri 09:00-18:00 America/Santiago",
+    "allowed_intents": {
+      "active_need_response": true,
+      "contextual_pitch": true,
+      "partnership_inquiry": true,
+      "newsletters_and_marketing": false
+    },
+    "cadence_limits": { "max_follow_ups": 1, "follow_up_delay_days": 7, "rejection_cooldown_days": 90 },
+    "reciprocity_pact": "We reply to every qualified inquiry within 48 business hours."
+  },
+  "governance": { "capability_lock_days": 30, "relisting_cooldown_days": 180 },
+  "trust": {
+    "dns_verification_host": "_b2b-hm.example.com",
+    "public_key": "ed25519:MCowBQYDK2VwAyEA7f3Kp9QwErTyUiOpAsDfGhJkLzXw",
+    "manifest_hash": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "previous_hash": null,
+    "signature": "ed25519:q7Vx2mP9sK4dR8wT1yU6iO3pA5sD7fG0hJ9kL2mN4qW8eR1tY6uI3oP5sD8fG2hJ4kL7mN0qW3vB6nM9q",
+    "peer_attestations": []
+  }
+}</code></pre>
+      </div>
+      <div class="download-row">
+        <a class="btn btn-secondary" href="schema/b2b-handshake-0.1.schema.json" download><span data-lang="en">Download JSON Schema</span><span data-lang="es" hidden>Descargar JSON Schema</span></a>
+        <a class="btn btn-secondary" href="developers/"><span data-lang="en">Full developer guide →</span><span data-lang="es" hidden>Guía completa para desarrolladores →</span></a>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 01</span>
+            <h3 data-lang="en" style="font-size: 1.25rem; margin: 0;">Generate your Ed25519 key pair + DNS TXT</h3>
+            <h3 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Genera tu par de llaves Ed25519 + DNS TXT</h3>
+          </div>
+          <p data-lang="en">Create an Ed25519 key pair, keep the private key offline, and publish the public key at <code>_b2b-hm.&lt;your-domain&gt;</code> so any verifier can prove domain control alongside your signature.</p>
+          <p data-lang="es" hidden>Crea un par de llaves Ed25519, guarda la privada fuera de línea y publica la pública en <code>_b2b-hm.&lt;tu-dominio&gt;</code> para que cualquier verificador compruebe control del dominio junto a tu firma.</p>
+          <div class="code-block">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="home-snippet-dns" aria-label="Copy DNS TXT format / Copiar formato DNS TXT">
+                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="home-snippet-dns">_b2b-hm.example.com.  IN  TXT  "v=b2b-hm0.1; k=ed25519; p=&lt;base64url_spki_der&gt;"</code></pre>
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 02</span>
+            <h3 data-lang="en" style="font-size: 1.25rem; margin: 0;">Serve <code>/.well-known/b2b-handshake.json</code></h3>
+            <h3 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Sirve <code>/.well-known/b2b-handshake.json</code></h3>
+          </div>
+          <p data-lang="en">Publish the signed manifest as <code>application/json</code> at <code>https://&lt;your-domain&gt;/.well-known/b2b-handshake.json</code> (max 16 KB, max 5 capabilities, <code>status: "published"</code>) with explicit CORS headers:</p>
+          <p data-lang="es" hidden>Publica el manifiesto firmado como <code>application/json</code> en <code>https://&lt;tu-dominio&gt;/.well-known/b2b-handshake.json</code> (máx. 16 KB, máx. 5 capacidades, <code>status: "published"</code>) con cabeceras CORS explícitas:</p>
+          <div class="code-block">
+            <pre tabindex="0"><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Cross-Origin-Resource-Policy: cross-origin
+Cache-Control: public, max-age=3600</code></pre>
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 03</span>
+            <h3 data-lang="en" style="font-size: 1.25rem; margin: 0;">Validate + re-sign every 90 days</h3>
+            <h3 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Valida contra el schema + re-firma cada 90 días</h3>
+          </div>
+          <p data-lang="en">Validate structure, character limits (<code>maxLength</code>), capability caps, and payload weight (≤ 16 KB) against the <a href="schema/b2b-handshake-0.1.schema.json">official JSON Schema</a>. Then re-sign and republish every 90 days to keep the manifest alive. See the <a href="spec/">full technical specification</a> for JCS canonicalization, hash chaining, and key rotation.</p>
+          <p data-lang="es" hidden>Verifica estructura, límites de caracteres (<code>maxLength</code>), topes de capacidades y peso (≤ 16 KB) contra el <a href="schema/b2b-handshake-0.1.schema.json">JSON Schema oficial</a>. Luego re-firma y republica cada 90 días para mantener la ficha viva. Revisa la <a href="spec/#es">especificación técnica completa</a> para canonización JCS, cadena de hashes y rotación de llaves.</p>
+        </li>
+      </ol>
+
+      <div data-lang="en">
+        <h3>Hardening notes v0.1.1 — requirements for verifiers &amp; issuers</h3>
+        <ul>
+          <li><strong>Reject future <code>published_at</code>:</strong> verifiers MUST reject manifests with <code>published_at</code> ahead of now (small clock-skew tolerance only), so the 90-day TTL cannot be bypassed.</li>
+          <li><strong><code>additionalProperties: false</code>:</strong> strict allow-list at every object level — unknown fields are rejected, never silently ignored.</li>
+          <li><strong>HTTPS origin match:</strong> the fetched origin hostname MUST equal <code>identity.domain</code>, and every proof URL MUST be HTTPS.</li>
+          <li><strong>Rotation with 2 TXT records:</strong> during key transition, publish old + new keys simultaneously; accept the manifest if any TXT record matches <code>trust.public_key</code>.</li>
+          <li><strong>Anti-SSRF:</strong> verifiers fetching manifests or proofs MUST block private, loopback, and link-local addresses (<code>127.0.0.0/8</code>, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>169.254.0.0/16</code>, <code>::1</code>, <code>fc00::/7</code>, <code>localhost</code>).</li>
+        </ul>
+        <p>References: <a href="spec/">Spec page</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/SPEC.md" rel="noopener">SPEC.md</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a> · <a href="developers/">Developer guide</a></p>
+      </div>
+      <div data-lang="es" hidden>
+        <h3>Notas de hardening v0.1.1 — requisitos para verificadores y emisores</h3>
+        <ul>
+          <li><strong>Rechazar <code>published_at</code> futuro:</strong> los verificadores DEBEN rechazar manifiestos con <code>published_at</code> posterior a ahora (solo una pequeña tolerancia de reloj), para que el TTL de 90 días no pueda burlarse.</li>
+          <li><strong><code>additionalProperties: false</code>:</strong> allow-list estricta en cada nivel de objeto — los campos desconocidos se rechazan, nunca se ignoran en silencio.</li>
+          <li><strong>Coincidencia de origen HTTPS:</strong> el hostname de origen DEBE igualar a <code>identity.domain</code>, y toda URL de prueba DEBE ser HTTPS.</li>
+          <li><strong>Rotación con 2 registros TXT:</strong> durante la transición de llaves, publica la antigua + la nueva a la vez; acepta el manifiesto si algún TXT coincide con <code>trust.public_key</code>.</li>
+          <li><strong>Anti-SSRF:</strong> los verificadores que descarguen manifiestos o pruebas DEBEN bloquear direcciones privadas, loopback y link-local (<code>127.0.0.0/8</code>, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>169.254.0.0/16</code>, <code>::1</code>, <code>fc00::/7</code>, <code>localhost</code>).</li>
+        </ul>
+        <p>Referencias: <a href="spec/#es">Página de la spec</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/SPEC.md" rel="noopener">SPEC.md</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a> · <a href="developers/#es">Guía para desarrolladores</a></p>
+      </div>
+    </section>
+    </div><!-- /tech lane -->
   </main>
 
   <footer class="site-footer">
@@ -456,6 +855,7 @@
     </div>
   </footer>
 
+  <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
   <script src="app.js" defer></script>
 </body>
 </html>

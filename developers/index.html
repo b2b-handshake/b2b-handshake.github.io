@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>For Developers &amp; AI Agents | B2B-HM v0.1</title>
   <meta name="description" content="Technical implementation guide for B2B-HM/0.1: /.well-known/b2b-handshake.json, Ed25519 DNS TXT anchoring, hard equality caps, and JSON Schema validation.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body data-page="developers">
@@ -14,10 +15,20 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="../" class="brand">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="32" height="32">
         <span class="brand-mark">B2B-HM</span>
         <span class="brand-name">B2B Handshake Manifest</span>
-        <span class="version-badge">v0.1</span>
+        <span class="version-badge">v0.1 · MIT</span>
       </a>
+
+      <div class="view-switch" role="group" aria-label="Audience" data-lang="en">
+        <a class="view-btn" href="../?view=general&amp;lang=en">For Businesses</a>
+        <a class="view-btn" href="../?view=tech&amp;lang=en" aria-current="page">For Developers</a>
+      </div>
+      <div class="view-switch" role="group" aria-label="Audiencia" data-lang="es" hidden>
+        <a class="view-btn" href="../?view=general&amp;lang=es">Para Empresas</a>
+        <a class="view-btn" href="../?view=tech&amp;lang=es" aria-current="page">Para Desarrolladores</a>
+      </div>
 
       <div class="header-controls">
         <nav class="primary-nav" aria-label="Primary">
@@ -64,15 +75,44 @@
         <li class="step-card">
           <div class="step-header">
             <span class="step-num">STEP 01</span>
-            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Publish <code>/.well-known/b2b-handshake.json</code></h2>
-            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Publica <code>/.well-known/b2b-handshake.json</code></h2>
+            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Generate your Ed25519 key pair + publish DNS TXT</h2>
+            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Genera tu par de llaves Ed25519 + publica el DNS TXT</h2>
           </div>
-          <p data-lang="en">Serve as <code>application/json</code> at <code>https://&lt;your-domain&gt;/.well-known/b2b-handshake.json</code> (max 16 KB, max 5 capabilities, <code>status: "published"</code>).</p>
-          <p data-lang="es" hidden>Sirve el archivo como <code>application/json</code> en <code>https://&lt;tu-dominio&gt;/.well-known/b2b-handshake.json</code> (máx. 16 KB, máx. 5 capacidades, <code>status: "published"</code>).</p>
+          <p data-lang="en">Create an Ed25519 key pair and keep the private key offline. Publish the public key as a TXT record at <code>_b2b-hm.&lt;your-domain&gt;</code> so any verifier can prove domain ownership alongside your signature.</p>
+          <p data-lang="es" hidden>Crea un par de llaves Ed25519 y guarda la privada fuera de línea. Publica la llave pública como registro TXT en <code>_b2b-hm.&lt;tu-dominio&gt;</code> para que cualquier verificador compruebe el control real del dominio junto a tu firma.</p>
 
           <div class="code-block">
             <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="snippet-manifest" aria-label="Copy example b2b-handshake.json">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-dns" aria-label="Copy DNS TXT record format / Copiar formato DNS TXT">
+                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+            <pre tabindex="0"><code id="snippet-dns">_b2b-hm.example.com.  IN  TXT  "v=b2b-hm0.1; k=ed25519; p=&lt;base64url_spki_der&gt;"</code></pre>
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <span class="step-num">STEP 02</span>
+            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Serve <code>/.well-known/b2b-handshake.json</code></h2>
+            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Sirve <code>/.well-known/b2b-handshake.json</code></h2>
+          </div>
+          <p data-lang="en">Serve the signed manifest as <code>application/json</code> at <code>https://&lt;your-domain&gt;/.well-known/b2b-handshake.json</code> (max 16 KB, max 5 capabilities, <code>status: "published"</code>) with explicit CORS headers:</p>
+          <p data-lang="es" hidden>Sirve el manifiesto firmado como <code>application/json</code> en <code>https://&lt;tu-dominio&gt;/.well-known/b2b-handshake.json</code> (máx. 16 KB, máx. 5 capacidades, <code>status: "published"</code>) con cabeceras CORS explícitas:</p>
+
+          <div class="code-block">
+            <pre tabindex="0"><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Cross-Origin-Resource-Policy: cross-origin
+Cache-Control: public, max-age=3600</code></pre>
+          </div>
+
+          <div class="code-block">
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="snippet-manifest" aria-label="Copy example b2b-handshake.json / Copiar b2b-handshake.json de ejemplo">
                 <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
               </button>
@@ -97,7 +137,7 @@
   "capabilities": [
     {
       "id": "erp-sync",
-      "title": "ERP & Inventory Synchronization",
+      "title": "ERP &amp; Inventory Synchronization",
       "description": "Real-time stock and order reconciliation across warehouse ERPs and online storefronts.",
       "proofs": [{ "type": "case_study", "url": "https://example.com/work/erp-sync" }],
       "published_since": "2026-12-11"
@@ -107,7 +147,7 @@
     {
       "id": "logistics-partners",
       "status": "open",
-      "title": "3PL & Fulfillment Partners",
+      "title": "3PL &amp; Fulfillment Partners",
       "criteria": "Regional fulfillment operators with documented REST or webhook APIs."
     }
   ],
@@ -127,45 +167,27 @@
   "governance": { "capability_lock_days": 30, "relisting_cooldown_days": 180 },
   "trust": {
     "dns_verification_host": "_b2b-hm.example.com",
-    "public_key": "ed25519:MCowBQYDK2VwAyEA...",
-    "manifest_hash": "sha256:...",
+    "public_key": "ed25519:MCowBQYDK2VwAyEA7f3Kp9QwErTyUiOpAsDfGhJkLzXw",
+    "manifest_hash": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
     "previous_hash": null,
-    "signature": "ed25519:...",
+    "signature": "ed25519:q7Vx2mP9sK4dR8wT1yU6iO3pA5sD7fG0hJ9kL2mN4qW8eR1tY6uI3oP5sD8fG2hJ4kL7mN0qW3vB6nM9q",
     "peer_attestations": []
   }
 }</code></pre>
           </div>
-        </li>
-
-        <li class="step-card">
-          <div class="step-header">
-            <span class="step-num">STEP 02</span>
-            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Publish your Ed25519 public key in DNS TXT</h2>
-            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Publica tu llave pública Ed25519 en DNS TXT</h2>
-          </div>
-          <p data-lang="en">Add a TXT record at <code>_b2b-hm.&lt;your-domain&gt;</code> so any verifier can prove domain ownership alongside your signature.</p>
-          <p data-lang="es" hidden>Agrega un registro TXT en <code>_b2b-hm.&lt;tu-dominio&gt;</code> para que cualquier verificador compruebe control real del dominio junto a tu firma.</p>
-
-          <div class="code-block">
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="snippet-dns" aria-label="Copy DNS TXT record format">
-                <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-            <pre tabindex="0"><code id="snippet-dns">_b2b-hm.example.com.  IN  TXT  "v=b2b-hm0.1; k=ed25519; p=&lt;base64url_spki_der&gt;"</code></pre>
+          <div class="download-row">
+            <a class="btn btn-secondary" href="../schema/b2b-handshake-0.1.schema.json" download><span data-lang="en">Download JSON Schema</span><span data-lang="es" hidden>Descargar JSON Schema</span></a>
           </div>
         </li>
 
         <li class="step-card">
           <div class="step-header">
             <span class="step-num">STEP 03</span>
-            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Validate against the official JSON Schema</h2>
-            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Valida contra el JSON Schema oficial</h2>
+            <h2 data-lang="en" style="font-size: 1.25rem; margin: 0;">Validate + re-sign every 90 days</h2>
+            <h2 data-lang="es" hidden style="font-size: 1.25rem; margin: 0;">Valida + re-firma cada 90 días</h2>
           </div>
-          <p data-lang="en">Validate structure, character limits (<code>maxLength</code>), capability caps, and payload weight (&le; 16 KB) against <a href="../schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>. See the <a href="../spec/">full technical specification</a> for JCS canonicalization, hash chaining, and key rotation.</p>
-          <p data-lang="es" hidden>Verifica estructura, límites de caracteres (<code>maxLength</code>), tope de capacidades y peso (&le; 16 KB) contra <a href="../schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>. Revisa la <a href="../spec/#es">especificación técnica completa</a> para canonización JCS, cadena de hashes y rotación de llaves.</p>
+          <p data-lang="en">Validate structure, character limits (<code>maxLength</code>), capability caps, and payload weight (&le; 16 KB) against <a href="../schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>, then re-sign and republish every 90 days. See the <a href="../spec/">full technical specification</a> for JCS canonicalization, hash chaining, and key rotation.</p>
+          <p data-lang="es" hidden>Verifica estructura, límites de caracteres (<code>maxLength</code>), tope de capacidades y peso (&le; 16 KB) contra <a href="../schema/b2b-handshake-0.1.schema.json"><code>/schema/b2b-handshake-0.1.schema.json</code></a>, luego re-firma y republica cada 90 días. Revisa la <a href="../spec/#es">especificación técnica completa</a> para canonización JCS, cadena de hashes y rotación de llaves.</p>
         </li>
       </ol>
     </section>
@@ -179,6 +201,10 @@
               <tr><th scope="col">Constraint</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
+              <tr><td>Manifest endpoint</td><td><code>/.well-known/b2b-handshake.json</code></td></tr>
+              <tr><td>Changelog endpoint</td><td><code>/.well-known/b2b-changelog.json</code></td></tr>
+              <tr><td>DNS TXT anchor</td><td><code>_b2b-hm.&lt;domain&gt;</code></td></tr>
+              <tr><td>Signature algorithm</td><td>Ed25519 (over SHA-256 / RFC 8785 JCS hash)</td></tr>
               <tr><td><code>capabilities</code></td><td>1 – 5 items, each with &ge; 1 HTTPS <code>proof</code></td></tr>
               <tr><td><code>needs</code></td><td>0 – 6 items (<code>maxItems: 6</code>)</td></tr>
               <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> characters</td></tr>
@@ -200,6 +226,10 @@
               <tr><th scope="col">Restricción</th><th scope="col">Valor</th></tr>
             </thead>
             <tbody>
+              <tr><td>Endpoint del manifiesto</td><td><code>/.well-known/b2b-handshake.json</code></td></tr>
+              <tr><td>Endpoint de changelog</td><td><code>/.well-known/b2b-changelog.json</code></td></tr>
+              <tr><td>Anclaje DNS TXT</td><td><code>_b2b-hm.&lt;dominio&gt;</code></td></tr>
+              <tr><td>Algoritmo de firma</td><td>Ed25519 (sobre hash SHA-256 / RFC 8785 JCS)</td></tr>
               <tr><td><code>capabilities</code></td><td>1 – 5 ítems, cada uno con &ge; 1 <code>proof</code> HTTPS</td></tr>
               <tr><td><code>needs</code></td><td>0 – 6 ítems (<code>maxItems: 6</code>)</td></tr>
               <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> caracteres</td></tr>
@@ -211,6 +241,30 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+    <section class="prose">
+      <div data-lang="en">
+        <h2>Hardening notes v0.1.1 — requirements for verifiers &amp; issuers</h2>
+        <ul>
+          <li><strong>Reject future <code>published_at</code>:</strong> verifiers MUST reject manifests with <code>published_at</code> ahead of now (small clock-skew tolerance only), so the 90-day TTL cannot be bypassed.</li>
+          <li><strong><code>additionalProperties: false</code>:</strong> strict allow-list at every object level — unknown fields are rejected, never silently ignored.</li>
+          <li><strong>HTTPS origin match:</strong> the fetched origin hostname MUST equal <code>identity.domain</code>, and every proof URL MUST be HTTPS.</li>
+          <li><strong>Rotation with 2 TXT records:</strong> during key transition, publish old + new keys simultaneously; accept the manifest if any TXT record matches <code>trust.public_key</code>.</li>
+          <li><strong>Anti-SSRF:</strong> verifiers fetching manifests or proofs MUST block private, loopback, and link-local addresses (<code>127.0.0.0/8</code>, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>169.254.0.0/16</code>, <code>::1</code>, <code>fc00::/7</code>, <code>localhost</code>).</li>
+        </ul>
+        <p>References: <a href="../spec/">Spec page</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/SPEC.md" rel="noopener">SPEC.md</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a></p>
+      </div>
+      <div data-lang="es" hidden>
+        <h2>Notas de hardening v0.1.1 — requisitos para verificadores y emisores</h2>
+        <ul>
+          <li><strong>Rechazar <code>published_at</code> futuro:</strong> los verificadores DEBEN rechazar manifiestos con <code>published_at</code> posterior a ahora (solo una pequeña tolerancia de reloj), para que el TTL de 90 días no pueda burlarse.</li>
+          <li><strong><code>additionalProperties: false</code>:</strong> allow-list estricta en cada nivel de objeto — los campos desconocidos se rechazan, nunca se ignoran en silencio.</li>
+          <li><strong>Coincidencia de origen HTTPS:</strong> el hostname de origen DEBE igualar a <code>identity.domain</code>, y toda URL de prueba DEBE ser HTTPS.</li>
+          <li><strong>Rotación con 2 registros TXT:</strong> durante la transición de llaves, publica la antigua + la nueva a la vez; acepta el manifiesto si algún TXT coincide con <code>trust.public_key</code>.</li>
+          <li><strong>Anti-SSRF:</strong> los verificadores que descarguen manifiestos o pruebas DEBEN bloquear direcciones privadas, loopback y link-local (<code>127.0.0.0/8</code>, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>169.254.0.0/16</code>, <code>::1</code>, <code>fc00::/7</code>, <code>localhost</code>).</li>
+        </ul>
+        <p>Referencias: <a href="../spec/#es">Página de la spec</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/SPEC.md" rel="noopener">SPEC.md</a> · <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a></p>
       </div>
     </section>
   </main>
@@ -231,6 +285,7 @@
     </div>
   </footer>
 
+  <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
   <script src="../app.js" defer></script>
 </body>
 </html>
