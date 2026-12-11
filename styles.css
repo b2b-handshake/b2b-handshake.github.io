@@ -232,6 +232,7 @@ body {
   color: var(--primary-btn-ink);
 }
 
+
 /* Main Layout */
 main {
   padding-block: 1.5rem 4.5rem;
@@ -1596,23 +1597,14 @@ main.spec-layout > .hero-section {
 }
 
 /* T-212 (fiel a Stitch): estados aria-pressed para switch/tabs/lang + copy inline */
-button.view-btn[aria-pressed="true"],
 [data-hero-tab][aria-pressed="true"] {
   background-color: #FFFFFF;
   color: #111827;
   box-shadow: 0 1px 2px rgb(17 24 39 / 0.08);
 }
-button.view-btn[aria-pressed="false"],
 [data-hero-tab][aria-pressed="false"] {
   background-color: transparent;
   box-shadow: none;
-}
-.lang-btn[aria-pressed="true"] {
-  background-color: #F1F1EF;
-  color: #111827;
-}
-.lang-btn[aria-pressed="false"] {
-  background-color: transparent;
 }
 .copy-inline {
   position: relative;
