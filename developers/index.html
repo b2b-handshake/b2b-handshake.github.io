@@ -180,9 +180,11 @@
             </thead>
             <tbody>
               <tr><td><code>capabilities</code></td><td>1 – 5 items, each with &ge; 1 HTTPS <code>proof</code></td></tr>
+              <tr><td><code>needs</code></td><td>0 – 6 items (<code>maxItems: 6</code>)</td></tr>
               <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> characters</td></tr>
               <tr><td><code>capabilities[].description</code> / <code>needs[].criteria</code></td><td><code>maxLength: 240</code> characters</td></tr>
               <tr><td>Serialized JSON payload</td><td>&le; 16 KB (16,384 bytes UTF-8)</td></tr>
+              <tr><td>Free-text safety</td><td>No control chars or invisible/BiDi Unicode</td></tr>
               <tr><td>Lock-in / Cooldown / TTL</td><td>30d lock-in · 180d cooldown · 90d TTL</td></tr>
               <tr><td><code>response_sla_hours</code></td><td>1 – 72 business hours</td></tr>
             </tbody>
@@ -199,9 +201,11 @@
             </thead>
             <tbody>
               <tr><td><code>capabilities</code></td><td>1 – 5 ítems, cada uno con &ge; 1 <code>proof</code> HTTPS</td></tr>
+              <tr><td><code>needs</code></td><td>0 – 6 ítems (<code>maxItems: 6</code>)</td></tr>
               <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> caracteres</td></tr>
               <tr><td><code>capabilities[].description</code> / <code>needs[].criteria</code></td><td><code>maxLength: 240</code> caracteres</td></tr>
               <tr><td>Peso máximo del JSON</td><td>&le; 16 KB (16.384 bytes UTF-8)</td></tr>
+              <tr><td>Seguridad en texto libre</td><td>Sin caracteres de control ni Unicode invisible/BiDi</td></tr>
               <tr><td>Permanencia / Cooldown / TTL</td><td>30d lock-in · 180d cooldown · 90d TTL</td></tr>
               <tr><td><code>response_sla_hours</code></td><td>1 – 72 horas hábiles</td></tr>
             </tbody>

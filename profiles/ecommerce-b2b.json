@@ -1,0 +1,29 @@
+{
+  "profile": "ecommerce-b2b",
+  "version": "0.1.0",
+  "status": "pilot",
+  "description": "Optional normalized tags for e-commerce, ERP/OMS integrations, fulfillment/3PL, and B2B digital commerce.",
+  "suggested_capability_ids": [
+    "ecommerce-integrations",
+    "erp-oms-sync",
+    "custom-storefront-dev",
+    "3pl-fulfillment-ops",
+    "technical-diagnosis",
+    "conversion-cro",
+    "b2b-wholesale-portal"
+  ],
+  "suggested_need_ids": [
+    "erp-pos-3pl-integrators",
+    "ecommerce-channel-collaborators",
+    "non-dev-b2b-partners",
+    "ux-ui-product-design",
+    "compliance-accounting-referrals"
+  ],
+  "suggested_proof_types": [
+    "case_study",
+    "product_page",
+    "service_page",
+    "open_source_repo",
+    "documentation"
+  ]
+}

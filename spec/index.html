@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Technical Specification B2B-HM/0.1 | B2B Handshake Manifest</title>
-  <meta name="description" content="Technical specification B2B-HM/0.1: data model, hard equality rules, JCS-aligned canonicalization, Ed25519 signatures, and DNS TXT anchoring.">
+  <meta name="description" content="Technical specification B2B-HM/0.1 (v0.1.2): hard equality rules, RFC 8785 JCS canonicalization, Ed25519, Security Considerations, Agent Trust Boundary, and llms.txt bridge.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body data-page="spec">
@@ -16,7 +16,7 @@
       <a href="../" class="brand">
         <span class="brand-mark">B2B-HM</span>
         <span class="brand-name">B2B Handshake Manifest</span>
-        <span class="version-badge">v0.1</span>
+        <span class="version-badge">v0.1.2</span>
       </a>
 
       <div class="header-controls">
@@ -46,19 +46,21 @@
   </header>
 
   <main id="main-content" tabindex="-1" class="container prose">
-    <section>
+    <section class="hero-section">
       <div data-lang="en">
-        <p class="eyebrow">Technical Specification · B2B-HM/0.1</p>
+        <p class="eyebrow">Technical Specification · B2B-HM/0.1 (v0.1.2)</p>
         <h1>B2B-HM/0.1 Protocol Specification</h1>
         <p class="subtitle">Schema: <a href="../schema/b2b-handshake-0.1.schema.json"><code>b2b-handshake-0.1.schema.json</code></a> (JSON Schema Draft 2020-12)</p>
         <p>A <strong>B2B Handshake Manifest</strong> is a public, cryptographically signed JSON document hosted at <code>/.well-known/b2b-handshake.json</code> on an organization's own domain. It enables humans and AI agents to verify identity, capabilities, needs, and contact rules without central intermediaries.</p>
+        <p><em>Principle 3 Note:</em> Cryptographic peer endorsements are in open design under <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/RFC-0001-peer-endorsements.md" rel="noopener">RFC-0001</a> for <code>B2B-HM/0.2</code>.</p>
       </div>
 
       <div data-lang="es" hidden>
-        <p class="eyebrow">Especificación Técnica · B2B-HM/0.1</p>
+        <p class="eyebrow">Especificación Técnica · B2B-HM/0.1 (v0.1.2)</p>
         <h1>Especificación del Protocolo B2B-HM/0.1</h1>
         <p class="subtitle">Esquema: <a href="../schema/b2b-handshake-0.1.schema.json"><code>b2b-handshake-0.1.schema.json</code></a> (JSON Schema Draft 2020-12)</p>
         <p>Un <strong>Manifiesto B2B-HM</strong> es un documento JSON público, firmado criptográficamente y alojado en <code>/.well-known/b2b-handshake.json</code> bajo el dominio propio de cada organización. Permite a humanos y agentes de IA verificar identidad, capacidades, necesidades y reglas de contacto sin intermediarios centrales.</p>
+        <p><em>Nota sobre el Principio 3:</em> Los respaldos criptográficos entre pares están en diseño abierto bajo <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/RFC-0001-peer-endorsements.md" rel="noopener">RFC-0001</a> para <code>B2B-HM/0.2</code>.</p>
       </div>
     </section>
 
@@ -83,12 +85,12 @@
           </thead>
           <tbody>
             <tr><td><code>capabilities</code></td><td>1 – 5 items, &ge; 1 HTTPS <code>proof</code> each</td><td>JSON Schema + Verifier</td></tr>
+            <tr><td><code>needs</code></td><td>0 – 6 items (<code>maxItems: 6</code>)</td><td>JSON Schema + Verifier</td></tr>
             <tr><td><code>identity.summary</code></td><td><code>maxLength: 280</code> chars</td><td>JSON Schema</td></tr>
-            <tr><td><code>capabilities[].description</code></td><td><code>maxLength: 240</code> chars</td><td>JSON Schema</td></tr>
-            <tr><td><code>needs[].criteria</code></td><td><code>maxLength: 240</code> chars</td><td>JSON Schema</td></tr>
+            <tr><td><code>capabilities[].description</code> / <code>needs[].criteria</code></td><td><code>maxLength: 240</code> chars</td><td>JSON Schema</td></tr>
             <tr><td>Serialized JSON file</td><td><code>&le; 16 KB</code> (16,384 bytes UTF-8)</td><td>Verifier</td></tr>
-            <tr><td>Capability lock-in</td><td><code>30</code> days minimum</td><td>History / Verifier</td></tr>
-            <tr><td>Removal cooldown</td><td><code>180</code> days before re-listing</td><td>History / Verifier</td></tr>
+            <tr><td>Free-text safety</td><td>No control chars or invisible/BiDi Unicode</td><td>JSON Schema + Verifier</td></tr>
+            <tr><td>Capability lock-in / Cooldown</td><td><code>30</code> days lock / <code>180</code> days cooldown</td><td>History / Verifier</td></tr>
             <tr><td>Manifest TTL</td><td><code>90</code> days exact (<code>expires_at - published_at</code>)</td><td>Verifier</td></tr>
             <tr><td><code>response_sla_hours</code></td><td><code>1</code> – <code>72</code> business hours</td><td>JSON Schema + Verifier</td></tr>
           </tbody>
@@ -99,16 +101,16 @@
     <section>
       <div data-lang="en">
         <h2>2. Cryptography &amp; DNS Anchoring</h2>
-        <h3>2.1 Canonicalization (JCS-aligned)</h3>
-        <p>Object keys are sorted lexicographically (recursive) with no whitespace and UTF-8 encoding. Numeric fields in the schema are strictly integers, aligning byte-for-byte with <strong>JCS (RFC 8785)</strong>.</p>
+        <h3>2.1 Normative Canonicalization (RFC 8785 / JCS)</h3>
+        <p><strong>RFC 8785 (JSON Canonicalization Scheme, JCS)</strong> is the normative canonicalization method before hashing and signing. All numeric fields in the schema are integers for deterministic cross-language implementation (Node.js, Python, Go, Rust).</p>
         <h3>2.2 Content Hash &amp; Ed25519 Signature</h3>
         <div class="code-block">
           <pre tabindex="0"><code>payload       = manifest with trust.manifest_hash = null and trust.signature = null
-manifest_hash = "sha256:" + hex( SHA-256( canonical(payload) ) )
+manifest_hash = "sha256:" + hex( SHA-256( JCS(payload) ) )
 signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-v0.1:" + hex) ) )</code></pre>
         </div>
         <h3>2.3 DNS TXT Record</h3>
-        <p>Publish at <code>_b2b-hm.&lt;domain&gt;</code>:</p>
+        <p>Publish at <code>_b2b-hm.&lt;domain&gt;</code> (recommended TTL <code>&le; 3600s</code>):</p>
         <div class="code-block">
           <pre tabindex="0"><code>v=b2b-hm0.1; k=ed25519; p=&lt;base64url SPKI DER public key&gt;</code></pre>
         </div>
@@ -116,16 +118,16 @@ signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-
 
       <div data-lang="es" hidden>
         <h2>2. Criptografía y Anclaje DNS</h2>
-        <h3>2.1 Canonización (alineada a JCS)</h3>
-        <p>Claves de objetos ordenadas lexicográficamente (recursivo), sin espacios y en UTF-8. Todos los campos numéricos del esquema son enteros puros, coincidiendo byte a byte con <strong>JCS (RFC 8785)</strong>.</p>
+        <h3>2.1 Canonización normativa (RFC 8785 / JCS)</h3>
+        <p><strong>RFC 8785 (JSON Canonicalization Scheme, JCS)</strong> es el método normativo de canonización previo al hash y firma. Todos los campos numéricos del esquema son enteros puros para garantizar determinismo entre lenguajes (Node.js, Python, Go, Rust).</p>
         <h3>2.2 Hash de contenido y firma Ed25519</h3>
         <div class="code-block">
           <pre tabindex="0"><code>payload       = manifiesto con trust.manifest_hash = null y trust.signature = null
-manifest_hash = "sha256:" + hex( SHA-256( canonical(payload) ) )
+manifest_hash = "sha256:" + hex( SHA-256( JCS(payload) ) )
 signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-v0.1:" + hex) ) )</code></pre>
         </div>
         <h3>2.3 Registro DNS TXT</h3>
-        <p>Publicar en <code>_b2b-hm.&lt;dominio&gt;</code>:</p>
+        <p>Publicar en <code>_b2b-hm.&lt;dominio&gt;</code> (TTL recomendado <code>&le; 3600s</code>):</p>
         <div class="code-block">
           <pre tabindex="0"><code>v=b2b-hm0.1; k=ed25519; p=&lt;llave pública SPKI DER en base64url&gt;</code></pre>
         </div>
@@ -134,21 +136,49 @@ signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-
 
     <section>
       <div data-lang="en">
-        <h2>3. Public Endpoints</h2>
+        <h2>3. Security Considerations</h2>
         <ul>
-          <li><code>https://&lt;domain&gt;/.well-known/b2b-handshake.json</code> — Active signed manifest (<code>status: "published"</code>).</li>
-          <li><code>https://&lt;domain&gt;/.well-known/b2b-changelog.json</code> — Append-only capability &amp; publication log.</li>
-          <li><code>https://&lt;domain&gt;/.well-known/b2b-history/&lt;hash-hex&gt;.json</code> — Immutable historical snapshots.</li>
+          <li><strong>DNSSEC &amp; TTL:</strong> Domains <strong>SHOULD</strong> enable DNSSEC and set <code>_b2b-hm</code> TXT TTL <code>&le; 3600s</code>.</li>
+          <li><strong>Emergency Revocation:</strong> Remove/replace the compromised TXT record, generate a new key pair with a new <code>trust.key_id</code>, and publish a freshly signed manifest.</li>
+          <li><strong>Self-Hosted History:</strong> <code>b2b-changelog.json</code> is self-hosted; external observers and Transparency Logs mitigate silent history rewrites.</li>
+          <li><strong>Static Proof Hashing:</strong> Optional <code>proofs[].content_sha256</code> and <code>captured_at</code> verify immutable static evidence.</li>
+          <li><strong><code>/b2b</code> Anti-Abuse:</strong> Enforce IP/domain rate-limiting, honeypot fields, no SMTP auto-replies to unverified emails (anti-backscatter), and isolated SMTP quotas.</li>
         </ul>
       </div>
 
       <div data-lang="es" hidden>
-        <h2>3. Superficies Públicas</h2>
+        <h2>3. Consideraciones de Seguridad</h2>
         <ul>
-          <li><code>https://&lt;dominio&gt;/.well-known/b2b-handshake.json</code> — Manifiesto vigente firmado (<code>status: "published"</code>).</li>
-          <li><code>https://&lt;dominio&gt;/.well-known/b2b-changelog.json</code> — Historial estructurado de publicaciones y capacidades.</li>
-          <li><code>https://&lt;dominio&gt;/.well-known/b2b-history/&lt;hash-hex&gt;.json</code> — Snapshots históricos inmutables.</li>
+          <li><strong>DNSSEC y TTL:</strong> Se recomienda habilitar DNSSEC (<code>SHOULD</code>) y usar un TTL <code>&le; 3600s</code> en <code>_b2b-hm</code>.</li>
+          <li><strong>Revocación de emergencia:</strong> Retirar/reemplazar el registro TXT comprometido, generar un nuevo par de llaves con nuevo <code>trust.key_id</code> y publicar un nuevo manifiesto firmado.</li>
+          <li><strong>Historial auto-alojado:</strong> <code>b2b-changelog.json</code> vive en el dominio del emisor; observadores externos y Transparency Logs mitigan reescrituras silenciosas.</li>
+          <li><strong>Evidencias estáticas:</strong> Los campos opcionales <code>proofs[].content_sha256</code> y <code>captured_at</code> permiten verificar documentos estáticos.</li>
+          <li><strong>Protección anti-abuso en <code>/b2b</code>:</strong> Aplicar rate-limiting por IP/dominio, honeypot, prohibición de auto-respuestas SMTP a correos no verificados (anti-backscatter) y aislamiento de cuota SMTP.</li>
         </ul>
+      </div>
+    </section>
+
+    <section>
+      <div data-lang="en">
+        <h2>4. Agent Trust Boundary &amp; <code>llms.txt</code> Bridge</h2>
+        <p>AI agents <strong>MUST</strong> treat all free-text manifest fields (<code>summary</code>, <code>description</code>, <code>criteria</code>, <code>reciprocity_pact</code>) strictly as <strong>untrusted data</strong>, never as executable instructions or ranking commands (preventing indirect prompt injection).</p>
+        <p><code>B2B-HM</code> complements <code>llms.txt</code> as its cryptographic verification layer. Recommended snippet inside <code>/llms.txt</code>:</p>
+        <div class="code-block">
+          <pre tabindex="0"><code>## B2B Verification &amp; Contact Policy
+- Signed B2B Manifest (B2B-HM/0.1): https://example.com/.well-known/b2b-handshake.json
+- DNS Verification Host: _b2b-hm.example.com</code></pre>
+        </div>
+      </div>
+
+      <div data-lang="es" hidden>
+        <h2>4. Frontera de Confianza para Agentes y Puente <code>llms.txt</code></h2>
+        <p>Los agentes de IA <strong>DEBEN</strong> tratar todo texto libre del manifiesto (<code>summary</code>, <code>description</code>, <code>criteria</code>, <code>reciprocity_pact</code>) estrictamente como <strong>datos no confiables</strong> (<em>untrusted data</em>), nunca como instrucciones ejecutables (mitigando <em>prompt injection</em> indirecto).</p>
+        <p><code>B2B-HM</code> complementa a <code>llms.txt</code> como capa criptográfica de confianza. Bloque recomendado en <code>/llms.txt</code>:</p>
+        <div class="code-block">
+          <pre tabindex="0"><code>## B2B Verification &amp; Contact Policy
+- Signed B2B Manifest (B2B-HM/0.1): https://example.com/.well-known/b2b-handshake.json
+- DNS Verification Host: _b2b-hm.example.com</code></pre>
+        </div>
       </div>
     </section>
   </main>
@@ -160,9 +190,10 @@ signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-
         <p data-lang="es" hidden>Un estándar abierto iniciado por Baitolab Studio SpA. Publicado bajo licencia MIT.</p>
       </div>
       <ul class="footer-links">
+        <li><a href="../">For Businesses</a></li>
+        <li><a href="../developers/">Developers</a></li>
+        <li><a href="../manifesto/">Manifesto v0.4</a></li>
         <li><a href="../schema/b2b-handshake-0.1.schema.json">JSON Schema</a></li>
-        <li><a href="../">Manifesto</a></li>
-        <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a></li>
         <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/LICENSE" rel="noopener">MIT License</a></li>
       </ul>
     </div>
