@@ -15,10 +15,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="../" class="brand">
-        <img class="brand-icon" src="../favicon.svg" alt="" width="32" height="32">
         <span class="brand-mark">B2B-HM</span>
-        <span class="brand-name">B2B Handshake Manifest</span>
-        <span class="version-badge">v0.1.2 · MIT</span>
+        <span class="version-badge">v0.1 · MIT</span>
       </a>
 
       <div class="view-switch" role="group" aria-label="Audience" data-lang="en">
@@ -30,28 +28,21 @@
         <a class="view-btn" href="../?view=tech&amp;lang=es">Para Desarrolladores</a>
       </div>
 
-      <div class="header-controls">
-        <nav class="primary-nav" aria-label="Primary">
-          <ul data-lang="en">
-            <li><a href="../">For Businesses</a></li>
-            <li><a href="../developers/">For Developers</a></li>
-            <li><a href="../manifesto/">Manifesto</a></li>
-            <li><a href="./" aria-current="page">Spec v0.1</a></li>
-            <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener">GitHub</a></li>
-          </ul>
-          <ul data-lang="es" hidden>
-            <li><a href="../#es">Para Empresas</a></li>
-            <li><a href="../developers/#es">Desarrolladores</a></li>
-            <li><a href="../manifesto/#es">Manifiesto</a></li>
-            <li><a href="./#es" aria-current="page">Spec v0.1</a></li>
-            <li><a href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener">GitHub</a></li>
-          </ul>
-        </nav>
+      <div class="view-switch" role="group" aria-label="Audience" data-lang="en">
+        <a class="view-btn" href="../?view=general&amp;lang=en">For Businesses</a>
+        <a class="view-btn" href="../?view=tech&amp;lang=en">For Developers</a>
+      </div>
+      <div class="view-switch" role="group" aria-label="Audiencia" data-lang="es" hidden>
+        <a class="view-btn" href="../?view=general&amp;lang=es">Para Empresas</a>
+        <a class="view-btn" href="../?view=tech&amp;lang=es">Para Desarrolladores</a>
+      </div>
 
+      <div class="header-controls">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
         </div>
+        <a class="github-btn" href="https://github.com/b2b-handshake/b2b-handshake.github.io" rel="noopener" aria-label="B2B-HM on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
       </div>
     </div>
   </header>
@@ -190,6 +181,17 @@ signature     = "ed25519:" + base64url( Ed25519Sign( private_key, ascii("b2b-hm-
 - Signed B2B Manifest (B2B-HM/0.1): https://example.com/.well-known/b2b-handshake.json
 - DNS Verification Host: _b2b-hm.example.com</code></pre>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <div data-lang="en">
+        <h2>5. RFCs &amp; Evolution toward v0.2</h2>
+        <p>The standard evolves in the open. Cryptographic peer endorsements (Manifesto Principle 3) are being designed under <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/RFC-0001-peer-endorsements.md" rel="noopener">RFC-0001</a> for <code>B2B-HM/0.2</code>, without breaking the v0.1 contract above. Proposals, discussion, and changelog history live in <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a> and each issuer's self-hosted <code>/.well-known/b2b-changelog.json</code>.</p>
+      </div>
+      <div data-lang="es" hidden>
+        <h2>5. RFCs y evolución hacia v0.2</h2>
+        <p>El estándar evoluciona en abierto. Los respaldos criptográficos entre pares (Principio 3 del Manifiesto) se están diseñando bajo <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/RFC-0001-peer-endorsements.md" rel="noopener">RFC-0001</a> para <code>B2B-HM/0.2</code>, sin romper el contrato v0.1 anterior. Las propuestas, la discusión y el historial viven en <a href="https://github.com/b2b-handshake/b2b-handshake.github.io/blob/main/rfcs/README.md" rel="noopener">RFCs</a> y en el <code>/.well-known/b2b-changelog.json</code> auto-alojado de cada emisor.</p>
       </div>
     </section>
   </main>
