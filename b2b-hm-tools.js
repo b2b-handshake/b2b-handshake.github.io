@@ -12,7 +12,7 @@ const T = {
     sla: 'Reply SLA', host: 'Domain', published: 'Published', expires: 'Expires', manifestHash: 'Manifest hash', keyId: 'Key ID (kid)',
     badgeTitle: 'Your verified badge — copy & paste into your footer', badgeNote: 'Links to this live validation. SVG artwork is hosted on b2b-handshake.github.io.',
     viewSvg: 'View the badge SVG', errorsTitle: 'Issues found', warningsTitle: 'Warnings', contact: 'Contact channel', noNeeds: 'No open needs right now.', noSameAs: '—',
-    genBusy: 'Generating keys & signing…', genDone: 'Manifest signed. Complete the 3 steps below — your private key never left this browser.',
+    genBusy: 'Creating your digital seal & signing…', genDone: 'Manifest signed. Complete the 3 steps below — your private key never left this browser.',
     copied: 'Copied', addProof: 'Add proof', remove: 'Remove', capability: 'Capability', need: 'Need', proofType: 'Proof type', proofUrl: 'Proof URL (https://…)',
     capTitle: 'Title', capDesc: 'Description', needDesc: 'Criteria / description', needTitle: 'Title', idSlug: 'ID (slug)',
     addCap: 'Add capability', addNeed: 'Add need',
@@ -25,7 +25,7 @@ const T = {
     sla: 'Plazo de respuesta (SLA)', host: 'Dominio', published: 'Publicado', expires: 'Vence', manifestHash: 'Manifest hash', keyId: 'Key ID (kid)',
     badgeTitle: 'Tu badge verificado: cópialo en tu pie de página', badgeNote: 'Enlaza a esta validación en vivo. El SVG se aloja en b2b-handshake.github.io.',
     viewSvg: 'Ver el SVG del badge', errorsTitle: 'Problemas encontrados', warningsTitle: 'Advertencias', contact: 'Canal de contacto', noNeeds: 'Sin necesidades abiertas por ahora.', noSameAs: '—',
-    genBusy: 'Generando llaves y firmando…', genDone: 'Manifiesto firmado. Completa los 3 pasos siguientes: tu llave privada nunca salió de este navegador.',
+    genBusy: 'Creando tu sello digital y firmando…', genDone: 'Manifiesto firmado. Completa los 3 pasos siguientes: tu llave privada nunca salió de este navegador.',
     copied: 'Copiado', addProof: 'Agregar prueba', remove: 'Quitar', capability: 'Capacidad', need: 'Necesidad', proofType: 'Tipo de prueba', proofUrl: 'URL de prueba (https://…)',
     capTitle: 'Título', capDesc: 'Descripción', needDesc: 'Criterio / descripción', needTitle: 'Título', idSlug: 'ID (slug)',
     addCap: 'Agregar capacidad', addNeed: 'Agregar necesidad',
@@ -36,6 +36,18 @@ const t = (k) => (T[isEs() ? 'es' : 'en'][k] || k);
 const langSpans = (en, es) => isEs()
   ? `<span data-lang="en" hidden>${esc(en)}</span><span data-lang="es">${esc(es)}</span>`
   : `<span data-lang="en">${esc(en)}</span><span data-lang="es" hidden>${esc(es)}</span>`;
+/* UX T-214: friendly term + technical tooltip in general view; direct technical term in tech view. */
+function isTechView() { try { return new URLSearchParams(location.search).get('view') === 'tech'; } catch { return false; } }
+function term(humanEn, humanEs, techEn, techEs, tipEn, tipEs) {
+  const es = isEs(), tech = isTechView();
+  const hint = (txt, tip, lang) => `<span class="tech-hint" data-lang="${lang}"${(lang === 'es') !== es ? ' hidden' : ''} tabindex="0" data-tech-tooltip="${esc(tip)}" title="${esc(tip)}">${esc(txt)}</span>`;
+  return `<span class="human-term"${tech ? ' hidden' : ''}>${hint(humanEn, tipEn, 'en')}${hint(humanEs, tipEs, 'es')}</span><span class="tech-term"${tech ? '' : ' hidden'}><span data-lang="en"${es ? ' hidden' : ''}>${esc(techEn)}</span><span data-lang="es"${es ? '' : ' hidden'}>${esc(techEs)}</span></span>`;
+}
+function applyViewTerms() {
+  const tech = isTechView();
+  $$('.human-term').forEach((el) => { el.hidden = tech; });
+  $$('.tech-term').forEach((el) => { el.hidden = !tech; });
+}
 const MAX_BYTES = 16384, DAY_MS = 86400000, FUTURE_TOLERANCE_MS = 5 * 60000;
 const HOSTNAME_RE = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/;
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -161,7 +173,7 @@ function renderResult(domain, manifest, errors, warnings, meta) {
         <div><dt>${esc(t('contact'))}</dt><dd>${manifest.contact_channel && manifest.contact_channel.path ? `<a href="https://${esc(domain)}${esc(manifest.contact_channel.path)}" rel="noopener">${esc(manifest.contact_channel.path)}</a>` : '—'}</dd></div>
       </dl>
       <h4>${esc(t('capabilities'))} (${caps.length})</h4>
-      <ul class="cap-list">${caps.map((c) => `<li><span><strong>${esc(c.title || c.id)}</strong>${c.description ? ' — ' + esc(c.description) : ''}</span>${(c.proofs || []).map((p) => `<a href="${esc(p.url)}" rel="noopener" target="_blank">${esc(t('proof'))}: ${esc(p.type || '')} ↗</a>`).join(' ')}</li>`).join('')}</ul>
+      <ul class="cap-list">${caps.map((c) => `<li><span><strong>${esc(c.title || c.id)}</strong>${c.description ? ' — ' + esc(c.description) : ''}</span>${(c.proofs || []).map((p) => `<a href="${esc(p.url)}" rel="noopener" target="_blank">${term('Real proof of your work', 'Pruebas reales de tu trabajo', 'proofs[]', 'proofs[]', 'Public verifiable URL (proofs[])', 'URL pública verificable (proofs[])')}: ${esc(p.type || '')} ↗</a>`).join(' ')}</li>`).join('')}</ul>
       <h4>${esc(t('needsOpen'))}</h4>
       ${needs.length ? `<ul class="verify-list">${needs.map((n) => `<li><strong>${esc(n.title || n.id)}</strong>${n.criteria ? ' — ' + esc(n.criteria) : ''} <code>${esc(n.status)}</code></li>`).join('')}</ul>` : `<p class="verify-note">${esc(t('noNeeds'))}</p>`}
       <h4>${esc(t('sameAs'))}</h4>
@@ -287,7 +299,7 @@ function refreshCounter(input) {
   if (span) { const max = Number(input.getAttribute('maxlength') || 0); span.textContent = `${input.value.length}/${max}`; span.classList.toggle('counter--over', input.value.length > max); }
 }
 function proofRow() {
-  return `<div class="proof-row"><label>${langSpans('Proof type', 'Tipo de prueba')}<input type="text" class="proof-type" value="website" maxlength="48"></label><label>${langSpans('Proof URL (https://…)', 'URL de prueba (https://…)')}<input type="url" class="proof-url" placeholder="https://example.com/proof" maxlength="512"></label><button type="button" class="btn btn-secondary btn-small" data-remove-proof>${esc(t('remove'))}</button></div>`;
+  return `<div class="proof-row"><label>${term('Type of proof', 'Tipo de prueba', 'Proof type', 'Tipo de prueba', 'Public verifiable URL (proofs[])', 'URL pública verificable (proofs[])')}<input type="text" class="proof-type" value="website" maxlength="48"></label><label>${term('Link to your proof', 'Enlace a tu prueba', 'Proof URL (https://…)', 'URL de prueba (https://…)', 'Public verifiable URL (proofs[])', 'URL pública verificable (proofs[])')}<input type="url" class="proof-url" placeholder="https://example.com/proof" maxlength="512"></label><button type="button" class="btn btn-secondary btn-small" data-remove-proof>${esc(t('remove'))}</button></div>`;
 }
 function capBlock() {
   const d = counterTextarea('cap-desc', 240);
@@ -478,7 +490,9 @@ async function generateManifest() {
     $('#gen-dns-code').textContent = `Host: _b2b-hm\n${isEs() ? 'Tipo' : 'Type'}: TXT\n${isEs() ? 'Valor' : 'Value'}: ${dnsTxt}`;
     $('#gen-output-meta').textContent = `kid=${kid} · sha256:${hashHex} · ${bytes} B`;
     const out = $('#gen-output'); if (out) { out.hidden = false; out.scrollIntoView({ block: 'start' }); }
-    if (status) status.textContent = t('genDone');
+    if (status) status.innerHTML = isEs()
+      ? `Manifiesto firmado. Completa los 3 pasos siguientes: tu ${term('secret master key', 'clave maestra secreta', 'private key', 'llave privada', 'Ed25519 private key (private-key.pkcs8.pem)', 'Llave privada Ed25519 (private-key.pkcs8.pem)')} nunca salió de este navegador.`
+      : `Manifest signed. Complete the 3 steps below — your ${term('secret master key', 'clave maestra secreta', 'private key', 'llave privada', 'Ed25519 private key (private-key.pkcs8.pem)', 'Llave privada Ed25519 (private-key.pkcs8.pem)')} never left this browser.`;
   } catch (e) {
     genErrors([errItem('GENERATION_FAILED', e.message)]);
   }
@@ -492,5 +506,11 @@ if (genForm) {
   dl('gen-dl-key', (s) => download('private-key.pkcs8.pem', s.pem, 'text/plain'));
 }
 /* API para pruebas en navegador (vectores JCS/Ed25519 del repo público) */
-window.__b2bhmTools = { canonicalStringify, computeHashHex, sha256Hex, b64urlEncode, b64urlDecode, kidFromPubB64, validateDomain, normalizeDomain, parseDnsTxt, getLastGenerated: () => genState, isEs };
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('button.view-btn[data-set-view]')) {
+    setTimeout(() => { applyViewTerms(); if (lastRender) renderResult(lastRender.domain, lastRender.manifest, lastRender.errors, lastRender.warnings, lastRender.meta); }, 0);
+  }
+});
+applyViewTerms();
+window.__b2bhmTools = { canonicalStringify, computeHashHex, sha256Hex, b64urlEncode, b64urlDecode, kidFromPubB64, validateDomain, normalizeDomain, parseDnsTxt, getLastGenerated: () => genState, isEs, term, applyViewTerms };
 })();

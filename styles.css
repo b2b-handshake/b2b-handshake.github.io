@@ -1825,3 +1825,48 @@ code {
   #validator-form { grid-template-columns: 1fr; }
   #validator-form .tool-actions { align-items: stretch; }
 }
+
+/* --- T-214 UX: friendly terms with technical tooltip (general view) --- */
+.tech-hint {
+  border-bottom: 1px dotted currentColor;
+  cursor: help;
+  position: relative;
+}
+.tech-hint::after {
+  content: attr(data-tech-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  transform: translate(-50%, 0.25rem);
+  background: var(--code-bg, #0F172A);
+  color: var(--code-ink, #F1F5F9);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 400;
+  width: max-content;
+  max-width: min(16rem, 78vw);
+  white-space: normal;
+  text-align: left;
+  text-transform: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 40;
+}
+.tech-hint:hover::after,
+.tech-hint:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 640px) {
+  .tech-hint::after { left: 0; transform: translate(0, 0.25rem); }
+  .tech-hint:hover::after,
+  .tech-hint:focus-visible::after { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-hint::after { transition: none; }
+}
