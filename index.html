@@ -56,6 +56,8 @@
           <li><a href="manifesto/?lang=en">Manifesto</a></li>
           <li><a href="developers/?lang=en">For Agents &amp; Devs</a></li>
           <li><a href="spec/?lang=en">Spec v0.1</a></li>
+          <li><a href="#validate">Validate</a></li>
+          <li><a href="#generate">Generate</a></li>
         </ul>
       </nav>
       <nav class="primary-nav" data-lang="es" hidden aria-label="Principal">
@@ -64,6 +66,8 @@
           <li><a href="manifesto/?lang=es">Manifiesto</a></li>
           <li><a href="developers/?lang=es">Para Agentes y Devs</a></li>
           <li><a href="spec/?lang=es">Spec v0.1</a></li>
+          <li><a href="#validate">Validar</a></li>
+          <li><a href="#generate">Generar</a></li>
         </ul>
       </nav>
 
@@ -642,12 +646,119 @@
         </div>
       </section>
 
+<!-- 7. Live validator -->
+    <section id="validate" aria-labelledby="validate-heading">
+      <p class="eyebrow"><span data-lang="en">Web Tool · Runs 100% in your browser</span><span data-lang="es" hidden>Herramienta web · Corre 100% en tu navegador</span></p>
+      <h2 id="validate-heading"><span data-lang="en">Live validator: is that domain really B2B-HM?</span><span data-lang="es" hidden>Validador en vivo: ¿ese dominio es realmente B2B-HM?</span></h2>
+      <p class="section-lead"><span data-lang="en">We fetch the manifest, recompute its canonical SHA-256, resolve the <code>_b2b-hm</code> DNS TXT over HTTPS (DNS-over-HTTPS) and verify the Ed25519 signature with WebCrypto. Shareable link: <code>?domain=baitolab.cl</code>.</span><span data-lang="es" hidden>Descargamos el manifiesto, recalculamos su SHA-256 canónico, resolvemos el TXT DNS <code>_b2b-hm</code> por HTTPS (DNS-over-HTTPS) y verificamos la firma Ed25519 con WebCrypto. Enlace compartible: <code>?domain=baitolab.cl</code>.</span></p>
+
+      <form id="validator-form" class="tool-form" novalidate>
+        <label class="field field--grow"><span data-lang="en">Domain</span><span data-lang="es" hidden>Dominio</span>
+          <input id="validator-domain" name="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="baitolab.cl" aria-describedby="validator-hint">
+        </label>
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary" id="validator-submit"><span data-lang="en">Verify domain</span><span data-lang="es" hidden>Verificar dominio</span></button>
+          <button type="button" class="btn btn-secondary" id="validator-quick"><span data-lang="en">Try baitolab.cl (live case zero)</span><span data-lang="es" hidden>Probar baitolab.cl (caso cero en vivo)</span></button>
+        </div>
+        <p class="field-hint" id="validator-hint"><span data-lang="en">Paste <code>baitolab.cl</code> or <code>https://baitolab.cl/…</code> — scheme and paths are stripped automatically.</span><span data-lang="es" hidden>Pega <code>baitolab.cl</code> o <code>https://baitolab.cl/…</code>: el esquema y las rutas se eliminan automáticamente.</span></p>
+      </form>
+
+      <div id="validator-result" class="validator-result" hidden></div>
+    </section>
+
+    <!-- 8. Guided generator (zero terminal) -->
+    <section id="generate" aria-labelledby="generate-heading">
+      <p class="eyebrow"><span data-lang="en">Web Tool · Zero terminal · Keys never leave this tab</span><span data-lang="es" hidden>Herramienta web · Cero terminal · Las llaves nunca salen de esta pestaña</span></p>
+      <h2 id="generate-heading"><span data-lang="en">Guided generator: sign your manifest here</span><span data-lang="es" hidden>Generador guiado: firma tu manifiesto aquí</span></h2>
+      <p class="section-lead"><span data-lang="en">Fill in your business data, generate an Ed25519 key pair in your browser, and download the three deliverables: the DNS record to paste, the files to upload to <code>/.well-known/</code>, and your private key to guard offline. Nothing is sent to any server.</span><span data-lang="es" hidden>Completa los datos de tu empresa, genera un par de llaves Ed25519 en tu navegador y descarga los tres entregables: el registro DNS para pegar, los archivos para subir a <code>/.well-known/</code> y tu llave privada para custodiar fuera de línea. Nada se envía a ningún servidor.</span></p>
+
+      <form id="generator-form" class="tool-form tool-form--stack" novalidate>
+        <fieldset class="tool-fieldset">
+          <legend><span data-lang="en">1 · Identity</span><span data-lang="es" hidden>1 · Identidad</span></legend>
+          <div class="tool-grid">
+            <label class="field"><span data-lang="en">Domain</span><span data-lang="es" hidden>Dominio</span><input id="gen-domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="tuempresa.cl" required></label>
+            <label class="field"><span data-lang="en">Display name</span><span data-lang="es" hidden>Nombre visible</span><input id="gen-name" type="text" maxlength="120" required></label>
+            <label class="field"><span data-lang="en">Legal name</span><span data-lang="es" hidden>Razón social</span><input id="gen-legal" type="text" maxlength="160" required></label>
+            <label class="field"><span data-lang="en">Location</span><span data-lang="es" hidden>Ubicación</span><input id="gen-location" type="text" maxlength="120" placeholder="Santiago, Chile" required></label>
+            <label class="field field--narrow"><span data-lang="en">Country (ISO-2 → service scope)</span><span data-lang="es" hidden>País (ISO-2 → alcance)</span><input id="gen-country" type="text" maxlength="2" value="CL" style="text-transform:uppercase"></label>
+            <label class="field"><span data-lang="en">Timezone (IANA)</span><span data-lang="es" hidden>Zona horaria (IANA)</span><select id="gen-timezone"></select></label>
+            <label class="field"><span data-lang="en">Languages (comma-separated)</span><span data-lang="es" hidden>Idiomas (separados por coma)</span><input id="gen-languages" type="text" value="es" maxlength="80"></label>
+          </div>
+          <label class="field"><span data-lang="en">Summary — what you do, in plain words</span><span data-lang="es" hidden>Resumen: qué hace tu empresa, en palabras simples</span>
+            <textarea id="gen-summary" data-counter="cnt-summary" maxlength="280" rows="3" required></textarea>
+            <span class="counter" id="cnt-summary">0/280</span></label>
+          <label class="field"><span data-lang="en">Also found at (<code>same_as</code>, optional — one https:// URL per line, max 10)</span><span data-lang="es" hidden>También presente en (<code>same_as</code>, opcional: una URL https:// por línea, máx. 10)</span>
+            <textarea id="gen-sameas" rows="3" placeholder="https://www.linkedin.com/company/…"></textarea></label>
+        </fieldset>
+
+        <fieldset class="tool-fieldset">
+          <legend><span data-lang="en">2 · Contact channel &amp; policy</span><span data-lang="es" hidden>2 · Canal de contacto y reglas</span></legend>
+          <div class="tool-grid">
+            <label class="field"><span data-lang="en">Contact path</span><span data-lang="es" hidden>Ruta de contacto</span><input id="gen-path" type="text" value="/b2b" maxlength="128"></label>
+            <label class="field"><span data-lang="en">Close path (optional)</span><span data-lang="es" hidden>Ruta de cierre (opcional)</span><input id="gen-close-path" type="text" value="/b2b/close" maxlength="128"></label>
+            <label class="field field--narrow"><span data-lang="en">Reply SLA — business hours (1–72)</span><span data-lang="es" hidden>Plazo de respuesta en horas hábiles (1–72)</span><input id="gen-sla" type="number" min="1" max="72" value="48" required></label>
+            <label class="field"><span data-lang="en">Business hours</span><span data-lang="es" hidden>Horario de atención</span><input id="gen-bizhours" type="text" value="Mon-Fri 09:00-18:00" maxlength="120"></label>
+          </div>
+          <div class="intent-row" role="group" aria-label="Allowed intents / Intentos permitidos">
+            <label class="check"><input type="checkbox" id="gen-intent-active" checked> <span data-lang="en">Reply to active-need responses</span><span data-lang="es" hidden>Responder a necesidades activas</span></label>
+            <label class="check"><input type="checkbox" id="gen-intent-contextual" checked> <span data-lang="en">Contextual pitches</span><span data-lang="es" hidden>Propuestas contextuales</span></label>
+            <label class="check"><input type="checkbox" id="gen-intent-partnership" checked> <span data-lang="en">Partnership inquiries</span><span data-lang="es" hidden>Consultas de alianza</span></label>
+            <label class="check"><input type="checkbox" id="gen-intent-news"> <span data-lang="en">Newsletters &amp; marketing</span><span data-lang="es" hidden>Newsletters y marketing</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="tool-fieldset">
+          <legend><span data-lang="en">3 · Capabilities (1–5, each with at least one https proof)</span><span data-lang="es" hidden>3 · Capacidades (1–5, cada una con al menos una prueba https)</span> <span class="counter" id="gen-cap-count">1/5</span></legend>
+          <div id="gen-caps"></div>
+          <button type="button" class="btn btn-secondary" id="gen-add-cap"><span data-lang="en">Add capability</span><span data-lang="es" hidden>Agregar capacidad</span></button>
+        </fieldset>
+
+        <fieldset class="tool-fieldset">
+          <legend><span data-lang="en">4 · Open needs (0–6, optional)</span><span data-lang="es" hidden>4 · Necesidades abiertas (0–6, opcional)</span> <span class="counter" id="gen-need-count">1/6</span></legend>
+          <div id="gen-needs"></div>
+          <button type="button" class="btn btn-secondary" id="gen-add-need"><span data-lang="en">Add need</span><span data-lang="es" hidden>Agregar necesidad</span></button>
+        </fieldset>
+
+        <div id="gen-errors" class="gen-errors" role="alert" hidden></div>
+
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary" id="gen-submit"><span data-lang="en">Generate Ed25519 keys &amp; sign manifest</span><span data-lang="es" hidden>Generar llaves Ed25519 y firmar manifiesto</span></button>
+        </div>
+        <p class="field-hint" id="gen-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="gen-output" class="gen-output" hidden>
+        <ol class="gen-steps">
+          <li class="gen-step">
+            <h3><span data-lang="en">Step 1 · DNS — paste this TXT record</span><span data-lang="es" hidden>Paso 1 · DNS: pega este registro TXT</span></h3>
+            <div class="code-block"><span class="copy"><button type="button" class="copy-button" command="--copy" commandfor="gen-dns-code" aria-label="Copy DNS / Copiar DNS"><svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></button><span class="tip" role="status"></span></span>
+            <pre tabindex="0"><code id="gen-dns-code"></code></pre></div>
+            <p class="field-hint"><code id="gen-output-meta"></code></p>
+          </li>
+          <li class="gen-step">
+            <h3><span data-lang="en">Step 2 · Web — upload both files to <code>/.well-known/</code></span><span data-lang="es" hidden>Paso 2 · Web: sube ambos archivos a <code>/.well-known/</code></span></h3>
+            <div class="tool-actions">
+              <button type="button" class="btn btn-primary" id="gen-dl-manifest"><span data-lang="en">Download b2b-handshake.json</span><span data-lang="es" hidden>Descargar b2b-handshake.json</span></button>
+              <button type="button" class="btn btn-secondary" id="gen-dl-changelog"><span data-lang="en">Download b2b-changelog.json</span><span data-lang="es" hidden>Descargar b2b-changelog.json</span></button>
+            </div>
+            <p class="field-hint"><span data-lang="en">Serve the manifest as <code>application/json</code> with open CORS (<code>Access-Control-Allow-Origin: *</code>), then verify it with the validator above.</span><span data-lang="es" hidden>Sirve el manifiesto como <code>application/json</code> con CORS abierto (<code>Access-Control-Allow-Origin: *</code>) y luego verifícalo con el validador de arriba.</span></p>
+          </li>
+          <li class="gen-step gen-step--key">
+            <h3><span data-lang="en">Step 3 · Custody — guard your private key offline</span><span data-lang="es" hidden>Paso 3 · Custodia: guarda tu llave privada fuera de línea</span></h3>
+            <p class="key-warning" role="alert"><span data-lang="en"><strong>Warning:</strong> store <code>private-key.pkcs8.pem</code> in a password manager. <strong>Never</strong> upload it to your web server or commit it to Git — whoever holds it can sign manifests as your company.</span><span data-lang="es" hidden><strong>Advertencia:</strong> guarda <code>private-key.pkcs8.pem</code> en un gestor de contraseñas. <strong>Nunca</strong> la subas al servidor web ni a Git: quien la tenga puede firmar manifiestos como tu empresa.</span></p>
+            <button type="button" class="btn btn-secondary" id="gen-dl-key"><span data-lang="en">Download private-key.pkcs8.pem</span><span data-lang="es" hidden>Descargar private-key.pkcs8.pem</span></button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     </main>
 
     <!-- FOOTER MINIMALISTA -->
     <footer class="border-t border-outline bg-surface py-8">
       <div class="max-w-6xl mx-auto px-6 md:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <span class="font-mono text-mono-xs text-on-surface-muted">B2B-HM · v0.1</span>
+        <nav aria-label="Herramientas web / Web tools" class="flex flex-wrap gap-4 font-label text-label-md"><a href="#validate" class="text-primary hover:underline">Validate / Validar</a><a href="#generate" class="text-primary hover:underline">Generate / Generar</a><a href="schema/b2b-handshake-0.1.schema.json" class="text-primary hover:underline">JSON Schema</a></nav>
         <p class="font-body text-body-sm text-on-surface-muted">
           An open standard initiated by Baitolab Studio SpA. Released under the MIT License.
         </p>
@@ -661,4 +772,5 @@
 
 <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
     <script src="app.js" defer></script>
+    <script src="b2b-hm-tools.js" defer></script>
     </body></html>
