@@ -1799,3 +1799,29 @@ code {
   margin: 0;
 }
 #validator-form .field input { min-block-size: 48px; }
+
+/* --- T-214 fix (feedback founder): the stitch body is fixed-light, so
+   light-dark() must resolve its light variant inside the tool sections
+   regardless of the OS/browser scheme; otherwise ink/surface invert and
+   wash out on the white background. Sections also sit in .container. --- */
+#validate,
+#generate {
+  color-scheme: light;
+}
+#validate .btn-primary,
+#generate .btn-primary {
+  color: var(--primary-btn-ink);
+}
+.verify-card { color: var(--ink); }
+.verify-facts dd { color: var(--ink); }
+#validator-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 1rem;
+}
+#validator-form .field-hint { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  #validator-form { grid-template-columns: 1fr; }
+  #validator-form .tool-actions { align-items: stretch; }
+}
