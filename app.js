@@ -5,7 +5,12 @@ const all = (s) => document.querySelectorAll(s);
 const press = (el, on) => el.setAttribute('aria-pressed', on);
 const P = new URLSearchParams(location.search), g = (k) => (P.get(k) || '').toLowerCase();
 const H = location.hash.slice(1).toLowerCase();
-let lang = LANGS.includes(H) ? H : (LANGS.includes(g('lang')) ? g('lang') : 'en');
+// Detección del navegador (T-215): primer idioma soportado de la lista de
+// preferencias del usuario, por subtag primario (es-CL → es). Sin soporte → inglés.
+const navLang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+  .map((l) => String(l || '').toLowerCase().split('-')[0])
+  .find((l) => LANGS.includes(l));
+let lang = LANGS.includes(H) ? H : (LANGS.includes(g('lang')) ? g('lang') : (navLang || 'en'));
 let view = VIEWS.includes(g('view')) ? g('view') : (document.body.dataset.page === 'developers' ? 'tech' : 'general');
 const ann = document.getElementById('announcer');
 function say(t) { if (ann) ann.textContent = t; }
