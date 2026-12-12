@@ -466,7 +466,7 @@ async function generateManifest() {
           active_need_response: !!$('#gen-intent-active').checked, contextual_pitch: !!$('#gen-intent-contextual').checked,
           partnership_inquiry: !!$('#gen-intent-partnership').checked, newsletters_and_marketing: !!$('#gen-intent-news').checked,
         },
-        cadence_limits: { max_follow_ups: 1, follow_up_delay_days: 7, rejection_cooldown_days: 90 },
+        cadence_limits: { max_follow_ups: 1, follow_up_delay_days: 7, rejection_cooldown_days: 30 },
         reciprocity_pact: isEs() ? `Respondemos toda consulta calificada dentro de ${data.sla} horas hábiles.` : `We reply to every qualified inquiry within ${data.sla} business hours.`,
       },
       governance: { capability_lock_days: 30, relisting_cooldown_days: 180 },
