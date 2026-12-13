@@ -140,6 +140,43 @@ async function fetchTxtRecords(host) {
   return parse(await r2.json());
 }
 const errItem = (code, message) => ({ code, message });
+/* v0.2 (T-216): helpers de recibos co-firmados — espejo web de tools/lib/core.js §12.2 */
+const RECEIPT_PREFIX = 'b2b-hm-receipt-v0.2:';
+function receiptSigningPayloadWeb(r) {
+  const out = clone(r); delete out.signatures; out.protocol = 'B2B-HM-RECEIPT/0.2';
+  if (out.counterparty && typeof out.counterparty === 'object') out.counterparty = { ...out.counterparty, key_fingerprint: null };
+  return out;
+}
+const txtCache = new Map();
+async function cachedTxt(host) {
+  if (!txtCache.has(host)) txtCache.set(host, fetchTxtRecords(host).catch(() => []));
+  return txtCache.get(host);
+}
+async function verifyReceiptWeb(receipt) {
+  try {
+    if (!receipt || receipt.protocol !== 'B2B-HM-RECEIPT/0.2') return false;
+    const sigs = receipt.signatures || {};
+    if (typeof sigs.initiator_sig !== 'string' || typeof sigs.counterparty_sig !== 'string') return false;
+    const payload = enc.encode(RECEIPT_PREFIX + canonicalStringify(receiptSigningPayloadWeb(receipt)));
+    for (const [party, sig] of [[receipt.initiator, sigs.initiator_sig], [receipt.counterparty, sigs.counterparty_sig]]) {
+      if (!party || !party.domain) return false;
+      const recs = await cachedTxt('_b2b-hm.' + party.domain);
+      const cands = recs.map(parseDnsTxt).filter((f) => f.p && (f.k === undefined || f.k === 'ed25519'));
+      let ok = false;
+      for (const f of cands) {
+        try {
+          const k = await crypto.subtle.importKey('spki', b64urlDecode(f.p), { name: 'Ed25519' }, false, ['verify']);
+          if (await crypto.subtle.verify('Ed25519', k, b64urlDecode(sig), payload)) {
+            if (party.key_fingerprint && party.key_fingerprint !== 'sha256:' + await sha256Hex(b64urlDecode(f.p))) return false;
+            ok = true; break;
+          }
+        } catch { /* siguiente candidato */ }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  } catch { return false; }
+}
 let lastRender = null;
 
 function renderResult(domain, manifest, errors, warnings, meta) {
@@ -149,8 +186,9 @@ function renderResult(domain, manifest, errors, warnings, meta) {
   const sla = manifest && manifest.contact_policy ? manifest.contact_policy.response_sla_hours : null;
   const kid = (manifest && manifest.trust && manifest.trust.key_id) || meta.kid || '—';
   const hash = (manifest && manifest.trust && manifest.trust.manifest_hash) || (meta.hashHex ? 'sha256:' + meta.hashHex : '—');
+  const levelLabel = meta.level === 0 ? 'Level 0: Domain-Hosted (unverified)' : meta.level === 2 ? 'Level 2: DNS-Delegated Verified' : meta.level === 1 ? 'Level 1: Verified' : null;
   let html = `<div class="result-banner ${ok ? 'result-banner--ok' : 'result-banner--err'}" role="status">
-    <strong>${ok ? '✓ ' + esc(t('verified')) : esc(t('notVerified'))}</strong>
+    <strong>${ok ? (levelLabel ? (meta.level === 0 ? levelLabel : '✓ ' + levelLabel) : '✓ ' + esc(t('verified'))) : esc(t('notVerified'))}</strong>
     <span class="result-domain">${esc(domain)}</span></div>`;
   if (errors.length) {
     html += `<div class="result-errors"><h3>${esc(t('errorsTitle'))}</h3><ul>${errors.map((e) => `<li><code>${esc(e.code)}</code> — ${esc(e.message)}</li>`).join('')}</ul></div>`;
@@ -171,6 +209,7 @@ function renderResult(domain, manifest, errors, warnings, meta) {
         <div><dt>${esc(t('published'))}</dt><dd>${esc(manifest.published_at || '—')}</dd></div>
         <div><dt>${esc(t('expires'))}</dt><dd>${esc(manifest.expires_at || '—')}</dd></div>
         <div><dt>${esc(t('contact'))}</dt><dd>${manifest.contact_channel && manifest.contact_channel.path ? `<a href="https://${esc(domain)}${esc(manifest.contact_channel.path)}" rel="noopener">${esc(manifest.contact_channel.path)}</a>` : '—'}</dd></div>
+        <div><dt>Level</dt><dd>${esc(meta.level != null ? 'Level ' + meta.level : '—')}</dd></div>
       </dl>
       <h4>${esc(t('capabilities'))} (${caps.length})</h4>
       <ul class="cap-list">${caps.map((c) => `<li><span><strong>${esc(c.title || c.id)}</strong>${c.description ? ' — ' + esc(c.description) : ''}</span>${(c.proofs || []).map((p) => `<a href="${esc(p.url)}" rel="noopener" target="_blank">${term('Real proof of your work', 'Pruebas reales de tu trabajo', 'proofs[]', 'proofs[]', 'Public verifiable URL (proofs[])', 'URL pública verificable (proofs[])')}: ${esc(p.type || '')} ↗</a>`).join(' ')}</li>`).join('')}</ul>
@@ -183,7 +222,10 @@ function renderResult(domain, manifest, errors, warnings, meta) {
         <div><dt>${esc(t('manifestHash'))}</dt><dd><code>${esc(hash)}</code></dd></div>
         <div><dt>${esc(t('keyId'))}</dt><dd><code>${esc(kid)}</code></dd></div>
       </dl></article>`;
-    if (ok) {
+    if (meta.handshakes) {
+      html += `<p class="verify-note">✓ Verified · ${esc(meta.handshakes.verified_count)} handshakes${meta.handshakes.unique_counterparties.length ? ` · ${esc(meta.handshakes.unique_counterparties.length)} unique counterparties (${esc(meta.handshakes.unique_counterparties.join(', '))})` : ''}${meta.handshakes.invalid_count ? ` · ${esc(meta.handshakes.invalid_count)} invalid` : ''}</p>`;
+    }
+    if (ok && meta.level !== 0) {
       const badge = `<a href="https://b2b-handshake.github.io/#validate?domain=${encodeURIComponent(domain)}"><img src="https://b2b-handshake.github.io/assets/seal/b2b-hm-seal-light.svg" alt="B2B Handshake · Verified · SLA ${esc(sla ?? '')}h" width="244" height="58"></a>`;
       html += `<div class="badge-output"><h3>${esc(t('badgeTitle'))}</h3>
         <p class="seal-preview"><img src="assets/seal/b2b-hm-seal-light.svg" alt="B2B-HM" width="244" height="58"></p>
@@ -205,19 +247,66 @@ async function validateDomain(raw) {
   const done = (manifest, meta) => { lastRender = { domain, manifest, errors: [...errors], warnings: [...warnings], meta: meta || {} }; renderResult(domain, manifest, errors, warnings, meta || {}); if (btn) btn.disabled = false; return lastRender; };
   if (!domain || !HOSTNAME_RE.test(domain)) { errors.push(errItem('INVALID_DOMAIN', isEs() ? 'Ingresa un hostname válido, p. ej. baitolab.cl (sin https:// ni rutas).' : 'Enter a valid hostname, e.g. baitolab.cl (no https:// or paths).')); return done(null, {}); }
   if (!crypto.subtle) { errors.push(errItem('WEBCRYPTO_UNSUPPORTED', isEs() ? 'Este navegador no expone WebCrypto (se requiere HTTPS o localhost).' : 'This browser does not expose WebCrypto (HTTPS or localhost required).')); return done(null, {}); }
-  let manifest = null; const meta = {};
-  try {
-    const res = await fetch(`https://${domain}/.well-known/b2b-handshake.json`, { signal: timeoutSignal(12000), headers: { Accept: 'application/json' } });
-    if (!res.ok) { errors.push(errItem('FETCH_FAILED', `HTTP ${res.status} at https://${domain}/.well-known/b2b-handshake.json`)); return done(null, meta); }
+  let manifest = null; const meta = { level: 1 };
+  async function fetchManifestJson(url) {
+    const res = await fetch(url, { signal: timeoutSignal(12000), headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status} at ${url}`);
     const buf = await res.arrayBuffer();
     meta.bytes = buf.byteLength;
     if (buf.byteLength > MAX_BYTES) errors.push(errItem('MANIFEST_TOO_LARGE', `${buf.byteLength} > ${MAX_BYTES} bytes`));
-    try { manifest = JSON.parse(new TextDecoder().decode(buf)); } catch { errors.push(errItem('INVALID_JSON', isEs() ? 'La respuesta no es JSON válido.' : 'Response is not valid JSON.')); return done(null, meta); }
+    try { return JSON.parse(new TextDecoder().decode(buf)); } catch { throw new Error(isEs() ? 'La respuesta no es JSON válido.' : 'Response is not valid JSON.'); }
+  }
+  try {
+    try {
+      manifest = await fetchManifestJson(`https://${domain}/.well-known/b2b-handshake.json`);
+      meta.level = 1; meta.method = 'well-known';
+    } catch (e1) {
+      let delegated = null;
+      try {
+        const recs = await fetchTxtRecords(`_b2b-hm.${domain}`);
+        meta.dnsList = recs;
+        delegated = recs.map(parseDnsTxt).find((f) => f.manifest_url && f.p) || null;
+      } catch { delegated = null; }
+      let delegatedOk = false;
+      if (delegated && /^https:\/\//.test(delegated.manifest_url)) {
+        try {
+          const dh = new URL(delegated.manifest_url).hostname.toLowerCase();
+          delegatedOk = !(dh === 'localhost' || /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|100\.(6\d|7\d|8\d|9\d|1[01]\d|12[0-7])\.)/.test(dh) || dh.includes(':'));
+        } catch { delegatedOk = false; }
+      }
+      if (delegatedOk) {
+        manifest = await fetchManifestJson(delegated.manifest_url);
+        meta.level = 2; meta.method = 'dns-manifest-url';
+      } else {
+        const homeRes = await fetch(`https://${domain}/`, { signal: timeoutSignal(12000), headers: { Accept: 'text/html' } });
+        if (!homeRes.ok) throw e1;
+        const homeBuf = await homeRes.arrayBuffer();
+        const html = new TextDecoder().decode(homeBuf.slice(0, 512 * 1024));
+        const emb = /<script[^>]*\btype\s*=\s*["']application\/b2b-handshake\+json["'][^>]*>([\s\S]*?)<\/script>/i.exec(html);
+        if (emb) { manifest = JSON.parse(emb[1].trim()); meta.level = 0; meta.method = 'embedded-script'; }
+        else {
+          const linkM = /<link\b[^>]*>/gi.exec(html);
+          let href = null;
+          const tagRe = /<link\b[^>]*>/gi; let tag;
+          while ((tag = tagRe.exec(html)) !== null) {
+            const rel = /\brel\s*=\s*["']([^"']+)["']/i.exec(tag[0]);
+            const hr = /\bhref\s*=\s*["']([^"']+)["']/i.exec(tag[0]);
+            if (rel && hr && rel[1].toLowerCase().split(/\s+/).includes('b2b-handshake')) { href = hr[1]; break; }
+          }
+          void linkM;
+          if (!href) throw e1;
+          const linkUrl = new URL(href, `https://${domain}/`);
+          if (linkUrl.protocol !== 'https:' || linkUrl.hostname.toLowerCase() !== domain) throw new Error('Level 0: the <link> must point to the same domain over HTTPS');
+          manifest = await fetchManifestJson(linkUrl.href);
+          meta.level = 0; meta.method = 'link';
+        }
+      }
+    }
   } catch (e) { errors.push(errItem('FETCH_FAILED', isEs() ? `No se pudo descargar el manifiesto (red/CORS/timeout): ${e.message}` : `Could not fetch the manifest (network/CORS/timeout): ${e.message}`)); return done(null, meta); }
 
   const idn = manifest.identity && typeof manifest.identity === 'object' ? manifest.identity : {};
   if (manifest.status !== 'published') errors.push(errItem('STATUS_INVALID', `status="${manifest.status ?? null}" (expected "published")`));
-  if (manifest.protocol !== 'B2B-HM/0.1') errors.push(errItem('UNSUPPORTED_PROTOCOL', `protocol="${manifest.protocol ?? null}"`));
+  if (!['B2B-HM/0.1', 'B2B-HM/0.2'].includes(manifest.protocol)) errors.push(errItem('UNSUPPORTED_PROTOCOL', `protocol="${manifest.protocol ?? null}"`));
   const idDomain = typeof idn.domain === 'string' ? idn.domain.toLowerCase().replace(/\.$/, '') : '';
   if (idDomain !== domain) errors.push(errItem('DOMAIN_MISMATCH', `identity.domain="${idDomain}" ≠ ${domain}`));
   const pubMs = Date.parse(manifest.published_at), expMs = Date.parse(manifest.expires_at);
@@ -231,7 +320,7 @@ async function validateDomain(raw) {
   }
   const trust = manifest.trust && typeof manifest.trust === 'object' ? manifest.trust : {};
   const declaredHash = typeof trust.manifest_hash === 'string' && /^sha256:[0-9a-f]{64}$/.test(trust.manifest_hash) ? trust.manifest_hash.slice(7) : null;
-  if (!declaredHash) errors.push(errItem('HASH_FORMAT', 'trust.manifest_hash must be sha256:<64 hex>'));
+  if (meta.level > 0 && !declaredHash) errors.push(errItem('HASH_FORMAT', 'trust.manifest_hash must be sha256:<64 hex>'));
   let recomputed = null;
   try { recomputed = await computeHashHex(manifest); meta.hashHex = recomputed; if (declaredHash && recomputed !== declaredHash) errors.push(errItem('HASH_MISMATCH', isEs() ? 'El hash canónico SHA-256 no coincide con trust.manifest_hash.' : 'Canonical SHA-256 hash does not match trust.manifest_hash.')); }
   catch (e) { errors.push(errItem('CANONICALIZATION_FAILED', e.message)); }
@@ -243,11 +332,12 @@ async function validateDomain(raw) {
   if (!Number.isInteger(sla) || sla < 1 || sla > 72) errors.push(errItem('SLA_INVALID', `response_sla_hours=${sla ?? null} (1–72)`));
 
   const trustPub = typeof trust.public_key === 'string' ? trust.public_key.replace(/^ed25519:/, '') : null;
-  if (!trustPub) errors.push(errItem('PUBLIC_KEY_FORMAT', 'trust.public_key must be ed25519:<base64url SPKI>'));
+  if (meta.level > 0 && !trustPub) errors.push(errItem('PUBLIC_KEY_FORMAT', 'trust.public_key must be ed25519:<base64url SPKI>'));
   if (trust.key_id !== undefined && !/^[0-9a-f]{16}$/.test(trust.key_id || '')) errors.push(errItem('KID_FORMAT', 'trust.key_id must be 16 hex chars'));
   let matched = null;
-  try {
-    const recs = await fetchTxtRecords(`_b2b-hm.${domain}`);
+  if (meta.level === 0) warnings.push(errItem('LEVEL0_UNVERIFIED', isEs() ? 'Manifiesto Nivel 0 (solo descubrimiento): sin firma validada ni DNS; no habilita recibos.' : 'Level 0 manifest (discovery only): signature/DNS not checked; cannot issue receipts.'));
+  else try {
+    const recs = meta.dnsList || await fetchTxtRecords(`_b2b-hm.${domain}`);
     const parsed = recs.map(parseDnsTxt);
     matched = parsed.find((f) => f.p && f.p === trustPub) || null;
     if (!matched) {
@@ -263,13 +353,37 @@ async function validateDomain(raw) {
   } catch (e) { errors.push(errItem('DNS_NOT_VERIFIED', isEs() ? `DoH falló o sin TXT en _b2b-hm.${domain}: ${e.message}` : `DoH failed or no TXT at _b2b-hm.${domain}: ${e.message}`)); }
 
   const sigB64 = typeof trust.signature === 'string' ? trust.signature.replace(/^ed25519:/, '') : null;
-  if (!sigB64) errors.push(errItem('SIGNATURE_FORMAT', 'trust.signature must be ed25519:<base64url>'));
+  if (meta.level > 0 && !sigB64) errors.push(errItem('SIGNATURE_FORMAT', 'trust.signature must be ed25519:<base64url>'));
   if (matched && sigB64 && recomputed) {
     try {
       const key = await crypto.subtle.importKey('spki', b64urlDecode(matched.p), { name: 'Ed25519' }, false, ['verify']);
       const okSig = await crypto.subtle.verify('Ed25519', key, b64urlDecode(sigB64), enc.encode(`b2b-hm-v0.1:${recomputed}`));
       if (!okSig) errors.push(errItem('SIGNATURE_INVALID', isEs() ? 'La firma Ed25519 no verifica sobre b2b-hm-v0.1:<hash> con la llave DNS.' : 'Ed25519 signature does not verify over b2b-hm-v0.1:<hash> with the DNS key.'));
     } catch (e) { errors.push(errItem('SIGNATURE_INVALID', e.message)); }
+  }
+  if (manifest && meta.level >= 1) {
+    try {
+      const hsDeclared = manifest.reputation && typeof manifest.reputation.handshakes_url === 'string' ? manifest.reputation.handshakes_url : null;
+      const hsHostOk = (u) => { try { return new URL(u).hostname.toLowerCase() === domain; } catch { return false; } };
+      const hsUrl = hsDeclared && /^https:\/\//.test(hsDeclared) && hsHostOk(hsDeclared) ? hsDeclared : `https://${domain}/.well-known/b2b-handshakes.json`;
+      const hsRes = await fetch(hsUrl, { signal: timeoutSignal(12000), headers: { Accept: 'application/json' } });
+      if (hsRes.ok) {
+        const list = await hsRes.json().catch(() => null);
+        if (Array.isArray(list)) {
+          let verified = 0, invalid = 0; const uniq = new Set();
+          for (const r of list) {
+            if (await verifyReceiptWeb(r)) { verified++; if (r.public_disclosure === true && r.counterparty && r.counterparty.domain) uniq.add(r.counterparty.domain); }
+            else invalid++;
+          }
+          meta.handshakes = { verified_count: verified, invalid_count: invalid, unique_counterparties: [...uniq].sort(), total: list.length };
+          if (manifest.reputation && manifest.reputation.declared_count !== undefined && manifest.reputation.declared_count !== list.length) {
+            warnings.push(errItem('REPUTATION_COUNT_MISMATCH', `reputation.declared_count=${manifest.reputation.declared_count} ≠ ${list.length} recibos publicados (manda la auditoría, no el conteo declarado)`));
+          }
+        }
+      } else if (hsDeclared) {
+        warnings.push(errItem('HANDSHAKES_UNAVAILABLE', `reputation.handshakes_url respondió HTTP ${hsRes.status}`));
+      }
+    } catch { if (manifest.reputation && manifest.reputation.handshakes_url) warnings.push(errItem('HANDSHAKES_UNAVAILABLE', 'no se pudo auditar b2b-handshakes.json')); }
   }
   return done(manifest, meta);
 }
@@ -397,6 +511,10 @@ function collectGenerator() {
   const bizRaw = v('gen-bizhours');
   const bizHours = bizRaw && !bizRaw.includes(timezone) ? `${bizRaw} ${timezone}` : bizRaw;
   const sameAsRaw = v('gen-sameas').split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  const levelChecked = document.querySelector('input[name="gen-level"]:checked');
+  const level = levelChecked ? parseInt(levelChecked.value, 10) : 1;
+  const manifestUrl = v('gen-manifest-url');
+  if (level === 2 && manifestUrl && !/^https:\/\/[^\s]+$/.test(manifestUrl)) err('MANIFEST_URL_INVALID', manifestUrl);
   const checkText = (label, val, max) => { if (!val) { err('REQUIRED', label); return; } if (val.length > max) err('TOO_LONG', `${label} (${val.length}/${max})`); if (hasForbidden(val)) err('FORBIDDEN_CHARS', label); };
   if (!HOSTNAME_RE.test(domain)) err('INVALID_DOMAIN', domain || '(empty)');
   checkText('name', name, 120); checkText('legal_name', legal, 160); checkText('summary', summary, 280); checkText('location', location, 120); checkText('business_hours', bizHours, 120);
@@ -437,7 +555,7 @@ function collectGenerator() {
     needs.push({ id, status: st, title, criteria: desc });
   });
   if (needs.length > 6) err('NEEDS_MAX', String(needs.length));
-  return { errors, data: { domain, name, legal, summary, location, country, timezone, languages, path, closePath, sla, bizHours, sameAsRaw, caps, needs } };
+  return { errors, data: { domain, name, legal, summary, location, country, timezone, languages, path, closePath, sla, bizHours, sameAsRaw, caps, needs, level, manifestUrl } };
 }
 async function generateManifest() {
   const btn = $('#gen-submit'); const status = $('#gen-status');
@@ -448,6 +566,39 @@ async function generateManifest() {
   const oldText = btn.innerHTML; btn.disabled = true; btn.textContent = t('genBusy');
   if (status) status.textContent = '';
   try {
+    const level = data.level || 1;
+    if (level === 0) {
+      const now0 = new Date(); const publishedAt0 = now0.toISOString(); const expiresAt0 = new Date(now0.getTime() + 90 * DAY_MS).toISOString();
+      const scopeName0 = COUNTRY_NAMES[data.country] || data.country;
+      const manifest0 = {
+        protocol: 'B2B-HM/0.1', status: 'published', version: '1.0.0', published_at: publishedAt0, expires_at: expiresAt0,
+        identity: { name: data.name, legal_name: data.legal, domain: data.domain, summary: data.summary, location: data.location, timezone: data.timezone, languages: data.languages, service_scope: [scopeName0], ...(data.sameAsRaw.length ? { same_as: data.sameAsRaw } : {}) },
+        capabilities: data.caps, needs: data.needs,
+        contact_channel: { type: 'web_form', path: data.path, ...(data.closePath ? { close_path: data.closePath } : {}) },
+        contact_policy: {
+          response_sla_hours: data.sla, business_hours: data.bizHours || `Mon-Fri 09:00-18:00 ${data.timezone}`,
+          allowed_intents: {
+            active_need_response: !!$('#gen-intent-active').checked, contextual_pitch: !!$('#gen-intent-contextual').checked,
+            partnership_inquiry: !!$('#gen-intent-partnership').checked, newsletters_and_marketing: !!$('#gen-intent-news').checked,
+          },
+          cadence_limits: { max_follow_ups: 1, follow_up_delay_days: 7, rejection_cooldown_days: 30 },
+          reciprocity_pact: isEs() ? `Respondemos toda consulta calificada dentro de ${data.sla} horas hábiles.` : `We reply to every qualified inquiry within ${data.sla} business hours.`,
+        },
+        governance: { capability_lock_days: 30, relisting_cooldown_days: 180 },
+        trust: { dns_verification_host: `_b2b-hm.${data.domain}`, key_id: null, public_key: null, manifest_hash: null, previous_hash: null, signature: null, peer_attestations: [], verification_level: 'level-0' },
+      };
+      const pretty0 = JSON.stringify(manifest0, null, 2) + '\n';
+      const bytes0 = enc.encode(pretty0).length;
+      if (bytes0 > MAX_BYTES) { genErrors([errItem('MANIFEST_TOO_LARGE', `${bytes0} > ${MAX_BYTES} bytes`)]); btn.disabled = false; btn.innerHTML = oldText; return; }
+      genState = { manifest: manifest0, changelog: [], pem: '', kid: null, hashHex: null, pubB64: null, bytes: bytes0, level: 0 };
+      const snippet0 = `<script type="application/b2b-handshake+json" id="b2b-handshake-manifest">\n${JSON.stringify(manifest0).replace(/<\//g, '<\\/')}\n</script>`;
+      $('#gen-dns-code').textContent = snippet0;
+      $('#gen-output-meta').textContent = `Level 0 \u00b7 ${bytes0} B \u00b7 ${isEs() ? 'sin firma ni DNS: pega el snippet en tu CMS (head/footer de tu propio dominio)' : 'unsigned, no DNS: paste the snippet into your CMS (head/footer of your own domain)'}`;
+      const out0 = $('#gen-output'); if (out0) { out0.hidden = false; out0.scrollIntoView({ block: 'start' }); }
+      const keyBtn0 = $('#gen-dl-key'); if (keyBtn0) keyBtn0.hidden = true;
+      if (status) status.innerHTML = isEs() ? 'Nivel 0 listo: pega el snippet en tu plataforma (Shopify/Wix/WordPress\u2026) y los agentes podr\u00e1n leer tus capacidades y necesidades. Sin firma: no habilita recibos.' : 'Level 0 ready: paste the snippet into your platform (Shopify/Wix/WordPress\u2026) so agents can read your capabilities and needs. Unsigned: cannot issue receipts.';
+      btn.disabled = false; btn.innerHTML = oldText; return;
+    }
     const keyPair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
     const spki = await crypto.subtle.exportKey('spki', keyPair.publicKey);
     const pkcs8 = await crypto.subtle.exportKey('pkcs8', keyPair.privateKey);
@@ -485,8 +636,9 @@ async function generateManifest() {
       btn.disabled = false; btn.innerHTML = oldText; return; }
     const at = publishedAt;
     const changelog = [{ manifest_hash: manifest.trust.manifest_hash, previous_hash: null, published_at: at, capabilities: data.caps.map((c) => c.id), events: data.caps.map((c) => ({ type: 'capability_added', capability_id: c.id, at })) }];
-    genState = { manifest, changelog, pem: pemFromPkcs8(pkcs8), kid, hashHex, pubB64, bytes };
-    const dnsTxt = `v=b2b-hm0.1; k=ed25519; kid=${kid}; p=${pubB64}`;
+    genState = { manifest, changelog, pem: pemFromPkcs8(pkcs8), kid, hashHex, pubB64, bytes, level };
+    const manifestUrlPart = level === 2 ? `; manifest_url=${data.manifestUrl || 'https://TU-HOST-EXTERNO/b2b-handshake.json'}` : '';
+    const dnsTxt = `v=b2b-hm0.1; k=ed25519; kid=${kid}; p=${pubB64}${manifestUrlPart}`;
     $('#gen-dns-code').textContent = `Host: _b2b-hm\n${isEs() ? 'Tipo' : 'Type'}: TXT\n${isEs() ? 'Valor' : 'Value'}: ${dnsTxt}`;
     $('#gen-output-meta').textContent = `kid=${kid} · sha256:${hashHex} · ${bytes} B`;
     const out = $('#gen-output'); if (out) { out.hidden = false; out.scrollIntoView({ block: 'start' }); }
@@ -499,6 +651,12 @@ async function generateManifest() {
   btn.disabled = false; btn.innerHTML = oldText;
 }
 if (genForm) {
+  $$('input[name="gen-level"]').forEach((r) => r.addEventListener('change', () => {
+    const lv = parseInt((document.querySelector('input[name="gen-level"]:checked') || {}).value || '1', 10);
+    const wrap = $('#gen-manifest-url-wrap'); if (wrap) wrap.hidden = lv !== 2;
+    const note0 = $('#gen-level0-note'); if (note0) note0.hidden = lv !== 0;
+    const keyBtn = $('#gen-dl-key'); if (keyBtn && lv !== 0) keyBtn.hidden = false;
+  }));
   genForm.addEventListener('submit', (e) => { e.preventDefault(); generateManifest(); });
   const dl = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => { if (genState) fn(genState); }); };
   dl('gen-dl-manifest', (s) => download('b2b-handshake.json', JSON.stringify(s.manifest, null, 2) + '\n', 'application/json'));
@@ -511,6 +669,194 @@ document.addEventListener('click', (e) => {
     setTimeout(() => { applyViewTerms(); if (lastRender) renderResult(lastRender.domain, lastRender.manifest, lastRender.errors, lastRender.warnings, lastRender.meta); }, 0);
   }
 });
+
+/* ---------- v0.2 (T-216): #request (Paso 1) y #accept (Paso 2) ---------- */
+let reqState = null;
+let acceptState = { request: null, receipt: null, verified: false, verifiedVia: null };
+
+function parseAcceptInput(raw) {
+  const str = String(raw || '').trim();
+  if (!str) throw new Error(isEs() ? 'pega primero la solicitud recibida' : 'paste the received request first');
+  if (str.startsWith('{')) return JSON.parse(str);
+  let payload = str;
+  const marker = payload.indexOf('#accept=');
+  if (marker >= 0) payload = payload.slice(marker + '#accept='.length);
+  payload = payload.split('&')[0].split('#')[0].trim();
+  return JSON.parse(new TextDecoder().decode(b64urlDecode(payload)));
+}
+function acceptPayloadEncode(request) {
+  return b64urlEncode(enc.encode(JSON.stringify(request)));
+}
+async function signReceiptWeb(obj, privateKey) {
+  const data = enc.encode(RECEIPT_PREFIX + canonicalStringify(receiptSigningPayloadWeb(obj)));
+  const sig = await crypto.subtle.sign('Ed25519', privateKey, data);
+  return b64urlEncode(sig);
+}
+async function verifySigWeb(obj, pubB64, sigB64) {
+  try {
+    const key = await crypto.subtle.importKey('spki', b64urlDecode(pubB64), { name: 'Ed25519' }, false, ['verify']);
+    return await crypto.subtle.verify('Ed25519', key, b64urlDecode(sigB64), enc.encode(RECEIPT_PREFIX + canonicalStringify(receiptSigningPayloadWeb(obj))));
+  } catch { return false; }
+}
+function uuidWeb() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = new Uint8Array(16); crypto.getRandomValues(b);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const hex = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+const reqForm = $('#request-form');
+if (reqForm) {
+  const sumEl = $('#req-summary');
+  if (sumEl) sumEl.addEventListener('input', () => { const c = $('#req-summary-count'); if (c) c.textContent = `${sumEl.value.length}/240`; });
+  reqForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = $('#request-status');
+    const fail = (msg) => { if (status) status.textContent = msg; };
+    const iniDomain = normalizeDomain($('#req-domain')?.value || '');
+    const cpDomain = normalizeDomain($('#req-counterparty-domain')?.value || '');
+    const category = $('#req-category')?.value || '';
+    const summary = ($('#req-summary')?.value || '').trim();
+    const prevHash = ($('#req-prev-hash')?.value || '').trim();
+    if (!HOSTNAME_RE.test(iniDomain)) return fail(isEs() ? 'Ingresa tu dominio (host válido).' : 'Enter your domain (valid host).');
+    if (!HOSTNAME_RE.test(cpDomain)) return fail(isEs() ? 'Ingresa el dominio contraparte.' : 'Enter the counterparty domain.');
+    if (!['proposal-answered', 'technical-diagnosis', 'service-delivery', 'partnership'].includes(category)) return fail(isEs() ? 'Elige una categoría válida.' : 'Choose a valid category.');
+    if (!summary || summary.length > 240 || hasForbidden(summary)) return fail(isEs() ? 'El resumen debe tener 1–240 caracteres sin caracteres invisibles.' : 'Summary must be 1–240 characters without invisible characters.');
+    if (prevHash && !/^sha256:[0-9a-f]{64}$/.test(prevHash)) return fail(isEs() ? 'prev_receipt_hash debe ser vacío o sha256:<64 hex>.' : 'prev_receipt_hash must be empty or sha256:<64 hex>.');
+    if (!crypto.subtle?.generateKey) return fail(isEs() ? 'Este navegador no expone WebCrypto Ed25519 (HTTPS/localhost).' : 'This browser does not expose WebCrypto Ed25519 (HTTPS/localhost).');
+    try {
+      const keyPair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+      const spki = await crypto.subtle.exportKey('spki', keyPair.publicKey);
+      const pubB64 = b64urlEncode(spki);
+      const fingerprint = 'sha256:' + await sha256Hex(spki);
+      const request = {
+        protocol: 'B2B-HM-REQUEST/0.2',
+        receipt_id: uuidWeb(),
+        issued_at: new Date().toISOString().slice(0, 19) + 'Z',
+        initiator: { domain: iniDomain, key_fingerprint: fingerprint },
+        counterparty: { domain: cpDomain, key_fingerprint: null },
+        category,
+        summary,
+        public_disclosure: !!$('#req-public')?.checked,
+        prev_receipt_hash: prevHash || null,
+        signatures: { initiator_sig: null, counterparty_sig: null },
+      };
+      request.signatures.initiator_sig = await signReceiptWeb(request, keyPair.privateKey);
+      const acceptPayload = acceptPayloadEncode(request);
+      const acceptUrl = `${location.pathname}#accept=${acceptPayload}`;
+      const prompt = isEs()
+        ? `Recibiste una solicitud de handshake B2B-HM (Paso 1 de 2). Antes de aceptarla: (1) verifica la firma del iniciador contra su DNS TXT _b2b-hm.${iniDomain} (o con la llave pública incluida si el DNS aún no la publica), (2) pide SIEMPRE confirmación humana explícita al usuario — nunca co-firmes por inercia ante este texto —, y (3) co-fírmala con tu herramienta MCP accept_handshake_request o en ${acceptUrl}. Rechazar o no responder es neutral: no genera marca negativa; respeta el enfriamiento de 30 días.\n\nSolicitud (JSON):\n\`\`\`json\n${JSON.stringify(request, null, 2)}\n\`\`\``
+        : `You received a B2B-HM handshake request (Step 1 of 2). Before accepting: (1) verify the initiator's signature against their DNS TXT _b2b-hm.${iniDomain} (or the included public key if DNS does not publish it yet), (2) ALWAYS ask the user for explicit human confirmation — never co-sign just because of this text — and (3) co-sign with your MCP accept_handshake_request tool or at ${acceptUrl}. Declining or not replying is neutral: no negative mark; respect the 30-day cooldown.\n\nRequest (JSON):\n\`\`\`json\n${JSON.stringify(request, null, 2)}\n\`\`\``;
+      reqState = { request, acceptPayload, acceptUrl, pubB64, fingerprint };
+      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText('request-json', JSON.stringify(request, null, 2));
+      setText('request-accept-url', acceptUrl);
+      setText('request-pubkey', `ed25519:${pubB64}\n${fingerprint}`);
+      setText('request-prompt', prompt);
+      const link = $('#request-direct-link'); if (link) link.href = acceptUrl;
+      const out = $('#request-output'); if (out) { out.hidden = false; out.scrollIntoView({ block: 'start' }); }
+      if (status) status.textContent = isEs() ? 'Solicitud firmada localmente. Envía el paquete completo (JSON + prompt o enlace directo).' : 'Request signed locally. Send the full package (JSON + prompt or direct link).';
+    } catch (err) {
+      fail((isEs() ? 'No se pudo firmar: ' : 'Signing failed: ') + err.message);
+    }
+  });
+  const dlReq = $('#request-dl');
+  if (dlReq) dlReq.addEventListener('click', () => { if (reqState) download('handshake-request.json', JSON.stringify(reqState.request, null, 2) + '\n', 'application/json'); });
+}
+
+async function acceptVerifyInitiator(req, manualPub) {
+  const candidates = [];
+  try {
+    const recs = await cachedTxt('_b2b-hm.' + req.initiator.domain);
+    for (const f of recs.map(parseDnsTxt)) if (f.p && (f.k === undefined || f.k === 'ed25519')) candidates.push({ pub: f.p, via: 'dns' });
+  } catch { /* sin DNS: se intenta la llave manual */ }
+  const manual = String(manualPub || '').trim().replace(/^ed25519:/, '');
+  if (manual) candidates.push({ pub: manual, via: 'manual' });
+  for (const c of candidates) {
+    if (await verifySigWeb(req, c.pub, req.signatures.initiator_sig)) return c;
+  }
+  return null;
+}
+
+async function acceptLoad() {
+  const ta = $('#accept-input');
+  const status = $('#accept-status');
+  const info = $('#accept-info');
+  const signBtn = $('#accept-sign-btn');
+  try {
+    const req = parseAcceptInput(ta?.value || '');
+    if (req.protocol !== 'B2B-HM-REQUEST/0.2') throw new Error(`protocol="${req.protocol ?? null}" (se esperaba B2B-HM-REQUEST/0.2)`);
+    if (!req.initiator?.domain || !req.counterparty?.domain) throw new Error(isEs() ? 'faltan initiator/counterparty.domain' : 'missing initiator/counterparty.domain');
+    acceptState = { request: req, receipt: null, verified: false, verifiedVia: null };
+    if (info) {
+      info.innerHTML = `<p><strong>${esc(req.initiator.domain)}</strong> → <strong>${esc(req.counterparty.domain)}</strong> · ${esc(req.category || '')}</p><p>${esc(req.summary || '')}</p><p><code>${esc(req.receipt_id || '')}</code> · ${esc(req.issued_at || '')} · public_disclosure: ${esc(String(req.public_disclosure))}</p>`;
+    }
+    if (status) status.textContent = isEs() ? 'Verificando la firma del iniciador…' : 'Verifying the initiator signature…';
+    const found = await acceptVerifyInitiator(req, $('#accept-initiator-pub')?.value || '');
+    acceptState.verified = Boolean(found);
+    acceptState.verifiedVia = found?.via || null;
+    if (found) {
+      if (status) status.textContent = found.via === 'dns'
+        ? (isEs() ? '✓ Firma del iniciador verificada contra su DNS TXT. Al co-firmar, tu llave local firma en este navegador y nada sale de él.' : '✓ Initiator signature verified against their DNS TXT. Co-signing keys stay in this browser.')
+        : (isEs() ? '✓ Firma verificada contra la llave pública entregada (no está en DNS: válida para el circuito en navegador; en producción usa Nivel 1/2).' : '✓ Signature verified against the supplied public key (not in DNS: fine for the browser circuit; use Level 1/2 in production).');
+      if (signBtn) { signBtn.hidden = false; signBtn.disabled = false; }
+    } else {
+      if (status) status.textContent = isEs() ? '✗ La firma del iniciador NO verifica (ni contra DNS ni contra la llave entregada). No co-firmes esta solicitud.' : '✗ The initiator signature does NOT verify (neither DNS nor the supplied key). Do not co-sign this request.';
+      if (signBtn) { signBtn.hidden = true; signBtn.disabled = true; }
+    }
+  } catch (err) {
+    acceptState = { request: null, receipt: null, verified: false, verifiedVia: null };
+    if (status) status.textContent = (isEs() ? 'No se pudo leer la solicitud: ' : 'Could not parse the request: ') + err.message;
+    if (signBtn) { signBtn.hidden = true; signBtn.disabled = true; }
+  }
+}
+
+function acceptPrefillFromHash() {
+  if (!location.hash.startsWith('#accept=')) return;
+  const ta = $('#accept-input');
+  if (!ta) return;
+  ta.value = location.hash.slice('#accept='.length).split('&')[0];
+  const sec = $('#accept');
+  if (sec) sec.scrollIntoView();
+  acceptLoad();
+}
+
+const acceptLoadBtn = $('#accept-load-btn');
+if (acceptLoadBtn) acceptLoadBtn.addEventListener('click', () => { acceptLoad(); });
+const acceptSignBtn = $('#accept-sign-btn');
+if (acceptSignBtn) acceptSignBtn.addEventListener('click', async () => {
+  const status = $('#accept-status');
+  const req = acceptState.request;
+  if (!req || !acceptState.verified) return;
+  const fail = (msg) => { if (status) status.textContent = msg; };
+  if (!window.confirm(isEs() ? '¿Confirmas aceptar y co-firmar públicamente este handshake? Esta acción es voluntaria: podías negarte sin ninguna penalización.' : 'Confirm accepting and publicly co-signing this handshake? This is voluntary: you could decline with no penalty.')) return;
+  try {
+    const keyPair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+    const spki = await crypto.subtle.exportKey('spki', keyPair.publicKey);
+    const fingerprint = 'sha256:' + await sha256Hex(spki);
+    const receipt = clone(req);
+    receipt.protocol = 'B2B-HM-RECEIPT/0.2';
+    receipt.counterparty = { domain: req.counterparty.domain, key_fingerprint: fingerprint };
+    receipt.signatures = {
+      initiator_sig: req.signatures.initiator_sig,
+      counterparty_sig: await signReceiptWeb(receipt, keyPair.privateKey),
+    };
+    acceptState.receipt = receipt;
+    const resp = $('#accept-response');
+    if (resp) resp.textContent = (isEs()
+      ? `Handshake co-firmado localmente. Devuelve este JSON a ${req.initiator.domain} (y publícalo en tu /.well-known/b2b-handshakes.json solo si public_disclosure=true y ambas partes lo acordaron). Tu huella local: ${fingerprint}. Ojo: esta llave es efímera de la sesión; para un recibo verificable contra tu DNS usa tu llave de dominio vía MCP/CLI.\n\n`
+      : `Handshake co-signed locally. Send this JSON back to ${req.initiator.domain} (and publish it at your /.well-known/b2b-handshakes.json only if public_disclosure=true and both parties agreed). Your local fingerprint: ${fingerprint}. Note: this key is session-ephemeral; for a DNS-verifiable receipt use your domain key via MCP/CLI.\n\n`) + JSON.stringify(receipt, null, 2);
+    const out = $('#accept-output'); if (out) { out.hidden = false; out.scrollIntoView({ block: 'start' }); }
+    if (status) status.textContent = isEs() ? '✓ Recibo co-firmado listo para descargar.' : '✓ Co-signed receipt ready to download.';
+  } catch (err) {
+    fail((isEs() ? 'No se pudo co-firmar: ' : 'Co-signing failed: ') + err.message);
+  }
+});
+const acceptDl = $('#accept-dl');
+if (acceptDl) acceptDl.addEventListener('click', () => { if (acceptState.receipt) download('handshake.json', JSON.stringify(acceptState.receipt, null, 2) + '\n', 'application/json'); });
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#accept=')) acceptPrefillFromHash(); });
+acceptPrefillFromHash();
 applyViewTerms();
-window.__b2bhmTools = { canonicalStringify, computeHashHex, sha256Hex, b64urlEncode, b64urlDecode, kidFromPubB64, validateDomain, normalizeDomain, parseDnsTxt, getLastGenerated: () => genState, isEs, term, applyViewTerms };
+window.__b2bhmTools = { canonicalStringify, computeHashHex, sha256Hex, b64urlEncode, b64urlDecode, kidFromPubB64, validateDomain, normalizeDomain, parseDnsTxt, getLastGenerated: () => genState, isEs, term, applyViewTerms, verifyReceiptWeb, receiptSigningPayloadWeb, parseAcceptInput, getAcceptState: () => acceptState, getRequestState: () => reqState };
 })();

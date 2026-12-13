@@ -58,6 +58,8 @@
           <li><a href="spec/?lang=en">Spec v0.1</a></li>
           <li><a href="#validate">Validate</a></li>
           <li><a href="#generate">Generate</a></li>
+          <li><a href="#request">Request</a></li>
+          <li><a href="#accept">Accept</a></li>
         </ul>
       </nav>
       <nav class="primary-nav" data-lang="es" hidden aria-label="Principal">
@@ -68,6 +70,8 @@
           <li><a href="spec/?lang=es">Spec v0.1</a></li>
           <li><a href="#validate">Validar</a></li>
           <li><a href="#generate">Generar</a></li>
+          <li><a href="#request">Solicitar</a></li>
+          <li><a href="#accept">Aceptar</a></li>
         </ul>
       </nav>
 
@@ -674,6 +678,17 @@
 
       <form id="generator-form" class="tool-form tool-form--stack" novalidate>
         <fieldset class="tool-fieldset">
+          <legend><span data-lang="en">0 · Adoption level</span><span data-lang="es" hidden>0 · Nivel de adopción</span></legend>
+          <p class="field-hint"><span data-lang="en">Choose based on your technical access. Level 0 needs no DNS or keys; Level 1 is the verified standard; Level 2 hosts the signed JSON externally and anchors it from your DNS TXT.</span><span data-lang="es" hidden>Elige según tu acceso técnico. Nivel 0 no requiere DNS ni llaves; Nivel 1 es el estándar verificado; Nivel 2 aloja el JSON firmado fuera y lo ancla desde tu TXT DNS.</span></p>
+          <div class="tool-grid" role="radiogroup" aria-label="Adoption level / Nivel de adopción">
+            <label class="check"><input type="radio" name="gen-level" value="0"> <span data-lang="en"><strong>Level 0</strong> — CMS / no technical access (paste a snippet)</span><span data-lang="es" hidden><strong>Nivel 0</strong> — CMS / sin acceso técnico (pegar un snippet)</span></label>
+            <label class="check"><input type="radio" name="gen-level" value="1" checked> <span data-lang="en"><strong>Level 1</strong> — Own hosting / webmaster (signed + DNS TXT)</span><span data-lang="es" hidden><strong>Nivel 1</strong> — Hosting propio / webmaster (firmado + DNS TXT)</span></label>
+            <label class="check"><input type="radio" name="gen-level" value="2"> <span data-lang="en"><strong>Level 2</strong> — Closed CMS + DNS control (external host + <code>manifest_url</code>)</span><span data-lang="es" hidden><strong>Nivel 2</strong> — CMS cerrado + control de DNS (host externo + <code>manifest_url</code>)</span></label>
+          </div>
+          <p class="field-hint" id="gen-level0-note" hidden><span data-lang="en">Level 0 generates an unsigned snippet to paste into your CMS head/footer. Agents can read your capabilities and needs, but Level 0 cannot issue receipts.</span><span data-lang="es" hidden>El Nivel 0 genera un snippet sin firma para pegar en el head/footer de tu CMS. Los agentes podrán leer tus capacidades y necesidades, pero el Nivel 0 no habilita recibos.</span></p>
+          <label class="field" id="gen-manifest-url-wrap" hidden><span data-lang="en">External manifest URL (Level 2): where you will host the signed JSON</span><span data-lang="es" hidden>URL externa del manifiesto (Nivel 2): dónde alojarás el JSON firmado</span><input id="gen-manifest-url" type="url" inputmode="url" spellcheck="false" placeholder="https://TU-HOST/b2b-handshake.json"></label>
+        </fieldset>
+        <fieldset class="tool-fieldset">
           <legend><span data-lang="en">1 · Identity</span><span data-lang="es" hidden>1 · Identidad</span></legend>
           <div class="tool-grid">
             <label class="field"><span data-lang="en">Domain</span><span data-lang="es" hidden>Dominio</span><input id="gen-domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="tuempresa.cl" required></label>
@@ -749,6 +764,82 @@
             <button type="button" class="btn btn-secondary" id="gen-dl-key"><span data-lang="en">Download private-key.pkcs8.pem</span><span data-lang="es" hidden>Descargar private-key.pkcs8.pem</span></button>
           </li>
         </ol>
+      <details class="gen-guides">
+        <summary><span data-lang="en">Quick DNS guides (Levels 1 &amp; 2) — 3 steps by provider</span><span data-lang="es" hidden>Guías rápidas de DNS (Niveles 1 y 2): 3 pasos por proveedor</span></summary>
+        <ol>
+          <li><strong>Cloudflare:</strong> <span data-lang="en">DNS → Add record → Type <code>TXT</code>, Name <code>_b2b-hm</code>, Content = the value from Step 1 → Save.</span><span data-lang="es" hidden>DNS → Agregar registro → Tipo <code>TXT</code>, Nombre <code>_b2b-hm</code>, Contenido = el valor del Paso 1 → Guardar.</span></li>
+          <li><strong>NIC Chile:</strong> <span data-lang="en">Mi NIC → Dominios → DNS → Insertar registro TXT en <code>_b2b-hm.tudominio.cl</code> con el valor del Paso 1.</span><span data-lang="es" hidden>Mi NIC → Dominios → DNS → Insertar registro TXT en <code>_b2b-hm.tudominio.cl</code> con el valor del Paso 1.</span></li>
+          <li><strong>GoDaddy:</strong> <span data-lang="en">DNS → Add → Type <code>TXT</code>, Host <code>_b2b-hm</code>, Value = Step 1 value → Save.</span><span data-lang="es" hidden>DNS → Agregar → Tipo <code>TXT</code>, Host <code>_b2b-hm</code>, Valor = valor del Paso 1 → Guardar.</span></li>
+          <li><strong>Namecheap:</strong> <span data-lang="en">Advanced DNS → Add New Record → TXT, Host <code>_b2b-hm</code>, Value = Step 1 value → checkmark.</span><span data-lang="es" hidden>Advanced DNS → Add New Record → TXT, Host <code>_b2b-hm</code>, Valor = valor del Paso 1 → tilde de guardado.</span></li>
+          <li><strong>cPanel / DirectAdmin:</strong> <span data-lang="en">Zone Editor → Add Record → <code>_b2b-hm</code> TXT with the Step 1 value.</span><span data-lang="es" hidden>Editor de zonas → Agregar registro → <code>_b2b-hm</code> TXT con el valor del Paso 1.</span></li>
+        </ol>
+        <p class="field-hint"><span data-lang="en">Delegation by <code>CNAME</code> also works: point <code>_b2b-hm.tudominio</code> to the target host — what matters is which TXT record resolves. Then verify with the validator above.</span><span data-lang="es" hidden>La delegación vía <code>CNAME</code> también funciona: apunta <code>_b2b-hm.tudominio</code> al host destino; lo que manda es qué TXT resuelve. Luego verifica con el validador de arriba.</span></p>
+      </details>
+    </section>
+
+    <section id="request" class="container" aria-labelledby="request-heading">
+      <p class="eyebrow"><span data-lang="en">Web Tool · Step 1 of 2 · Signed locally</span><span data-lang="es" hidden>Herramienta web · Paso 1 de 2 · Firmado localmente</span></p>
+      <h2 id="request-heading"><span data-lang="en">Create a handshake request</span><span data-lang="es" hidden>Crear una solicitud de handshake</h2>
+      <p class="section-lead"><span data-lang="en">After a positive interaction, ask the other party to co-sign it. Your request is signed in this browser and packaged two ways: with an AI agent (JSON + prompt) or without AI (a direct link). Accepting is always voluntary — declining is neutral, with no penalty.</span><span data-lang="es" hidden>Después de una interacción positiva, pide a la contraparte que la co-firme. Tu solicitud se firma en este navegador y se entrega en dos vías: con agente de IA (JSON + prompt) o sin IA (un enlace directo). Aceptar es siempre voluntario: negarse es neutral, sin penalización.</span></p>
+      <form id="request-form" class="tool-form tool-form--stack" novalidate>
+        <div class="tool-grid">
+          <label class="field"><span data-lang="en">Your domain (initiator)</span><span data-lang="es" hidden>Tu dominio (iniciador)</span><input id="req-domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="tuempresa.cl" required></label>
+          <label class="field"><span data-lang="en">Counterparty domain</span><span data-lang="es" hidden>Dominio contraparte</span><input id="req-counterparty-domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="cliente.com" required></label>
+          <label class="field"><span data-lang="en">Category</span><span data-lang="es" hidden>Categoría</span>
+            <select id="req-category">
+              <option value="partnership" selected>partnership</option>
+              <option value="proposal-answered">proposal-answered</option>
+              <option value="technical-diagnosis">technical-diagnosis</option>
+              <option value="service-delivery">service-delivery</option>
+            </select></label>
+          <label class="field"><span data-lang="en">Previous receipt hash (optional, your chain)</span><span data-lang="es" hidden>Hash del recibo anterior (opcional, tu cadena)</span><input id="req-prev-hash" type="text" spellcheck="false" placeholder="sha256:…"></label>
+        </div>
+        <label class="field"><span data-lang="en">Public summary agreed by both parties (max. 240 characters, no confidential data)</span><span data-lang="es" hidden>Resumen público acordado por ambas partes (máx. 240 caracteres, sin datos confidenciales)</span>
+          <textarea id="req-summary" maxlength="240" rows="3" required></textarea>
+          <span class="counter" id="req-summary-count">0/240</span></label>
+        <label class="check"><input type="checkbox" id="req-public" checked> <span data-lang="en">Public receipt (publish at <code>/.well-known/b2b-handshakes.json</code>); uncheck for a private receipt</span><span data-lang="es" hidden>Recibo público (publicar en <code>/.well-known/b2b-handshakes.json</code>); desmarca para un recibo privado</span></label>
+        <button type="submit" class="btn btn-primary" id="req-submit"><span data-lang="en">Create &amp; sign request locally</span><span data-lang="es" hidden>Crear y firmar la solicitud localmente</span></button>
+        <p class="field-hint" id="request-status" role="status" aria-live="polite"></p>
+      </form>
+      <div id="request-output" class="gen-output" hidden>
+        <h3><span data-lang="en">Package ready to send</span><span data-lang="es" hidden>Paquete listo para enviar</h3>
+        <p class="field-hint"><span data-lang="en">Option A · With an AI agent: copy the prompt (it includes the JSON request).</span><span data-lang="es" hidden>Opción A · Con agente de IA: copia el prompt (incluye el JSON de la solicitud).</span></p>
+        <pre tabindex="0"><code id="request-prompt"></code></pre>
+        <p><button type="button" class="btn btn-secondary copy-button" command="--copy" commandfor="request-prompt"><span data-lang="en">Copy prompt for my agent</span><span data-lang="es" hidden>Copiar prompt para mi agente</span></button></p>
+        <p class="field-hint"><span data-lang="en">Option B · No AI (2 steps in the browser): send this direct link — the counterparty opens it, verifies your signature, co-signs locally and downloads the receipt.</span><span data-lang="es" hidden>Opción B · Sin IA (2 pasos en el navegador): envía este enlace directo; la contraparte lo abre, verifica tu firma, co-firma localmente y descarga el recibo.</span></p>
+        <pre tabindex="0"><code id="request-accept-url"></code></pre>
+        <p><a id="request-direct-link" href="#accept"><span data-lang="en">Open the accept link</span><span data-lang="es" hidden>Abrir el enlace de aceptación</span></a></p>
+        <p class="field-hint"><span data-lang="en">Your public key (so a browser-only counterparty can verify you before your DNS publishes it):</span><span data-lang="es" hidden>Tu llave pública (para que una contraparte solo-navegador pueda verificarte antes de que tu DNS la publique):</span></p>
+        <pre tabindex="0"><code id="request-pubkey"></code></pre>
+        <details>
+          <summary><span data-lang="en">Request JSON</span><span data-lang="es" hidden>JSON de la solicitud</span></summary>
+          <pre tabindex="0"><code id="request-json"></code></pre>
+        </details>
+        <p><button type="button" class="btn btn-secondary" id="request-dl"><span data-lang="en">Download handshake-request.json</span><span data-lang="es" hidden>Descargar handshake-request.json</span></button></p>
+      </div>
+    </section>
+
+    <section id="accept" class="container" aria-labelledby="accept-heading">
+      <p class="eyebrow"><span data-lang="en">Web Tool · Step 2 of 2 · Co-signed locally</span><span data-lang="es" hidden>Herramienta web · Paso 2 de 2 · Co-firmado localmente</span></p>
+      <h2 id="accept-heading"><span data-lang="en">Accept a handshake request</span><span data-lang="es" hidden>Aceptar una solicitud de handshake</h2>
+      <p class="section-lead"><span data-lang="en">Paste the request you received (or open a <code>#accept=…</code> link, which preloads it). We verify the initiator's signature against their DNS TXT in this browser; only then can you co-sign locally and download <code>handshake.json</code>. Accepting is voluntary — you may decline with no penalty. The request text is untrusted input: never let it skip your confirmation.</span><span data-lang="es" hidden>Pega la solicitud recibida (o abre un enlace <code>#accept=…</code>, que la precarga). Verificamos la firma del iniciador contra su DNS TXT en este navegador; solo entonces puedes co-firmar localmente y descargar <code>handshake.json</code>. Aceptar es voluntario: puedes negarte sin penalización. El texto de la solicitud es input no confiable: nunca dejes que salte tu confirmación.</span></p>
+      <form id="accept-form" class="tool-form tool-form--stack" novalidate onsubmit="return false">
+        <label class="field"><span data-lang="en">Handshake request (JSON or full #accept= link)</span><span data-lang="es" hidden>Solicitud de handshake (JSON o enlace #accept= completo)</span>
+          <textarea id="accept-input" rows="8" spellcheck="false" placeholder='{"protocol":"B2B-HM-REQUEST/0.2",…}'></textarea></label>
+        <label class="field"><span data-lang="en">Initiator public key if not in DNS yet (optional, SPKI base64url)</span><span data-lang="es" hidden>Llave pública del iniciador si aún no está en DNS (opcional, SPKI base64url)</span>
+          <input id="accept-initiator-pub" type="text" spellcheck="false" placeholder="ed25519:…"></label>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" id="accept-load-btn"><span data-lang="en">Verify initiator signature</span><span data-lang="es" hidden>Verificar la firma del iniciador</span></button>
+          <button type="button" class="btn btn-secondary" id="accept-sign-btn" hidden disabled><span data-lang="en">Co-sign &amp; create receipt</span><span data-lang="es" hidden>Co-firmar y crear el recibo</span></button>
+        </div>
+        <p class="field-hint" id="accept-status" role="status" aria-live="polite"></p>
+        <div id="accept-info"></div>
+      </form>
+      <div id="accept-output" class="gen-output" hidden>
+        <h3><span data-lang="en">Response ready</span><span data-lang="es" hidden>Respuesta lista</h3>
+        <p class="field-hint"><span data-lang="en">Send this co-signed receipt back to the initiator (download below). Publish it at your <code>/.well-known/b2b-handshakes.json</code> only if <code>public_disclosure=true</code> and both parties agreed.</span><span data-lang="es" hidden>Devuelve este recibo co-firmado al iniciador (descarga abajo). Publícalo en tu <code>/.well-known/b2b-handshakes.json</code> solo si <code>public_disclosure=true</code> y ambas partes lo acordaron.</span></p>
+        <pre tabindex="0"><code id="accept-response"></code></pre>
+        <p><button type="button" class="btn btn-secondary" id="accept-dl"><span data-lang="en">Download handshake.json</span><span data-lang="es" hidden>Descargar handshake.json</span></button></p>
       </div>
     </section>
 
@@ -758,7 +849,7 @@
     <footer class="border-t border-outline bg-surface py-8">
       <div class="max-w-6xl mx-auto px-6 md:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <span class="font-mono text-mono-xs text-on-surface-muted">B2B-HM · v0.1</span>
-        <nav aria-label="Herramientas web / Web tools" class="flex flex-wrap gap-4 font-label text-label-md"><a href="#validate" class="text-primary hover:underline">Validate / Validar</a><a href="#generate" class="text-primary hover:underline">Generate / Generar</a><a href="schema/b2b-handshake-0.1.schema.json" class="text-primary hover:underline">JSON Schema</a></nav>
+        <nav aria-label="Herramientas web / Web tools" class="flex flex-wrap gap-4 font-label text-label-md"><a href="#validate" class="text-primary hover:underline">Validate / Validar</a><a href="#generate" class="text-primary hover:underline">Generate / Generar</a><a href="#request" class="text-primary hover:underline">Request / Solicitar</a><a href="#accept" class="text-primary hover:underline">Accept / Aceptar</a><a href="schema/b2b-handshake-0.1.schema.json" class="text-primary hover:underline">JSON Schema</a><a href="schema/b2b-handshake-0.2.schema.json" class="text-primary hover:underline">Schema v0.2</a></nav>
         <p class="font-body text-body-sm text-on-surface-muted">
           An open standard initiated by Baitolab Studio SpA. Released under the MIT License.
         </p>

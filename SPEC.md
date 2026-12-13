@@ -111,3 +111,20 @@ https://<domain>/.well-known/b2b-handshake.json
 https://<domain>/.well-known/b2b-changelog.json
 https://<domain>/.well-known/b2b-history/<hash-hex>.json
 ```
+
+## 9. v0.2 — Adoption ladder, co-signed receipts, AI discovery (T-216)
+
+Adopted in v0.2 (full normative text: `internal/b2b-handshake-manifest/SPEC.md` §12):
+
+- **Adoption ladder (discovery cascade, anti-SSRF everywhere):** Level 1 `/.well-known/b2b-handshake.json` + DNS TXT + Ed25519 → Level 2 `manifest_url` in the `_b2b-hm.<domain>` TXT (externally hosted signed JSON, DNS-anchored, `Verified (DNS-Delegated)`) → Level 0 same-domain discovery via `<link rel="b2b-handshake">` or embedded `<script type="application/b2b-handshake+json">` (unsigned, `discoverable` only; cannot issue receipts). Official discovery signals: the `<link>`, `/llms.txt` B2B section, and the `# B2B-Handshake:` comment in `robots.txt`.
+- **Two-step co-signed receipts:** `HandshakeRequest` (`B2B-HM-REQUEST/0.2`, initiator-signed) → `HandshakeReceipt` (`B2B-HM-RECEIPT/0.2`, both signatures over the JCS payload without `signatures`, protocol normalized, counterparty fingerprint nullified in the signed payload and cross-checked against DNS). Optional publication at `/.well-known/b2b-handshakes.json` with `prev_receipt_hash` chaining; `public_disclosure: false` keeps the receipt private. Declining is neutral — no negative mark, 30-day cooldown respected. Anti-Sybil metrics (`verified_count`, `unique_counterparties`, `invalid_count`) always re-verify against DNS; `declared_count` is never trusted.
+- **Web tools:** `#generate` level selector (0/1/2 with DNS provider guides), `#request` (send package: agent prompt + direct `#accept=` link), `#accept` (paste or preloaded link, DNS signature verification, local co-signing, `handshake.json` download), and a validator that reports the detected level plus audited handshakes (`Verified · N handshakes`).
+- **MCP:** `@b2b-handshake/mcp` (`verify_b2b_domain`, `check_prospect_fit`, `create_handshake_request`, `accept_handshake_request`) with the private key isolated outside the LLM context and mandatory human confirmation before co-signing.
+
+Schemas: `schema/b2b-handshake-0.2.schema.json`, `schema/b2b-handshake-request-0.2.schema.json`, `schema/b2b-handshake-receipt-0.2.schema.json`.
+
+Public endpoints in v0.2:
+
+```text
+https://<domain>/.well-known/b2b-handshakes.json   (optional, voluntary receipts list)
+```

@@ -353,6 +353,19 @@ sig    = Ed25519_Sign(private_key, digest)</code></pre>
               </div>
             </article>
 
+            <!-- v0.2 adoptada (T-216): escalera Niveles 0/1/2 + recibos co-firmados -->
+            <article id="v02" class="rounded-md bg-surface-subtle border border-outline p-6">
+              <h2 class="font-title text-title-md text-on-surface">v0.2 adoptada — Escalera Niveles 0/1/2 y recibos co-firmados</h2>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1">
+                Descubrimiento en cascada: Nivel 1 (<code class="font-mono text-mono-xs">/.well-known/b2b-handshake.json</code> + DNS TXT + Ed25519) → Nivel 2 (<code class="font-mono text-mono-xs">manifest_url</code> en el TXT DNS, almacenamiento delegado verificado) → Nivel 0 (<code class="font-mono text-mono-xs">&lt;link rel="b2b-handshake"&gt;</code> o <code class="font-mono text-mono-xs">&lt;script type="application/b2b-handshake+json"&gt;</code>, sin DNS ni firma, solo descubrimiento).
+                Flujo de 2 pasos: <code class="font-mono text-mono-xs">HandshakeRequest</code> (<code class="font-mono text-mono-xs">B2B-HM-REQUEST/0.2</code>) → <code class="font-mono text-mono-xs">HandshakeReceipt</code> co-firmado (<code class="font-mono text-mono-xs">B2B-HM-RECEIPT/0.2</code>), publicación voluntaria en <code class="font-mono text-mono-xs">/.well-known/b2b-handshakes.json</code> y rechazo neutral sin penalización. Esquemas:
+                <a class="text-primary hover:underline" href="../schema/b2b-handshake-0.2.schema.json">b2b-handshake-0.2</a>,
+                <a class="text-primary hover:underline" href="../schema/b2b-handshake-request-0.2.schema.json">request-0.2</a>,
+                <a class="text-primary hover:underline" href="../schema/b2b-handshake-receipt-0.2.schema.json">receipt-0.2</a>.
+                Pruébalo en <a class="text-primary hover:underline" href="../#request">Solicitar</a> y <a class="text-primary hover:underline" href="../#accept">Aceptar</a>.
+              </p>
+            </article>
+
             <!-- RFCs & Evolución v0.2 -->
             <article id="rfcs" class="rounded-md bg-surface-subtle border border-outline p-6 flex flex-wrap items-center justify-between gap-4">
               <div>
