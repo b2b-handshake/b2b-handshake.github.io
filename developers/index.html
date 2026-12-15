@@ -92,27 +92,27 @@
       <section class="max-w-6xl mx-auto px-6 md:px-8 pt-12 pb-12 md:pt-16 md:pb-16">
         <div class="max-w-3xl flex flex-col gap-5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="font-mono text-mono-xs uppercase tracking-wider text-primary" data-i18n="hero_eyebrow">
-              ESPECIFICACIÓN TÉCNICA · DRAFT 2020-12 · ED25519
+            <span class="font-mono text-mono-xs uppercase tracking-wider text-primary">
+              <span data-lang="en">Technical specification · Draft 2020-12 · Ed25519</span><span data-lang="es" hidden>ESPECIFICACIÓN TÉCNICA · DRAFT 2020-12 · ED25519</span>
             </span>
           </div>
 
-          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-i18n="hero_title">
-            B2B-HM/0.1 — Implementación Técnica
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            <span data-lang="en">B2B-HM/0.1 — Technical Implementation</span><span data-lang="es" hidden>B2B-HM/0.1 — Implementación Técnica</span>
           </h1>
 
-          <p class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose" data-i18n="hero_subtitle">
-            Publica <code class="font-mono text-mono-sm text-on-surface bg-surface-subtle border border-outline px-1.5 py-0.5 rounded">/.well-known/b2b-handshake.json</code>, firma con Ed25519 en DNS TXT y valida contra Draft 2020-12.
+          <p class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">
+            <span data-lang="en">Publish <code class="font-mono text-mono-sm text-on-surface bg-surface-subtle border border-outline px-1.5 py-0.5 rounded">/.well-known/b2b-handshake.json</code>, sign with Ed25519 via DNS TXT, and validate against Draft 2020-12.</span><span data-lang="es" hidden>Publica <code class="font-mono text-mono-sm text-on-surface bg-surface-subtle border border-outline px-1.5 py-0.5 rounded">/.well-known/b2b-handshake.json</code>, firma con Ed25519 en DNS TXT y valida contra Draft 2020-12.</span>
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a href="#ejemplo-json" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded bg-primary text-on-primary px-5 py-3 font-label text-label-md hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change" data-schema-preview="" aria-expanded="false">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
-              <span data-design-text-token="label-md" data-i18n="btn_schema">Descargar JSON Schema</span>
+              <span data-design-text-token="label-md"><span data-lang="en">Download JSON Schema</span><span data-lang="es" hidden>Descargar JSON Schema</span></span>
             </a>
 
             <a href="#seguridad" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded bg-surface-card text-on-surface border border-outline-strong px-5 py-3 font-label text-label-md hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" data-i18n="btn_spec">Ver Spec completa</span>
+              <span data-design-text-token="label-md"><span data-lang="en">View the full Spec</span><span data-lang="es" hidden>Ver Spec completa</span></span>
             </a>
           </div>
         </div>
@@ -123,7 +123,7 @@
         <div class="max-w-6xl mx-auto px-6 md:px-8 flex flex-col gap-6">
           <div class="flex flex-wrap items-baseline justify-between gap-4">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
-              Resumen del contrato B2B-HM/0.1
+              <span data-lang="en">B2B-HM/0.1 contract summary</span><span data-lang="es" hidden>Resumen del contrato B2B-HM/0.1</span>
             </h2>
             <span class="font-mono text-mono-xs text-on-surface-muted">RFC-style contract · v0.1.1</span>
           </div>
@@ -133,56 +133,56 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-outline bg-surface-subtle">
-                    <th scope="col" class="py-3 px-5 font-mono text-mono-xs uppercase tracking-wider text-on-surface-muted w-48">Parámetro</th>
-                    <th scope="col" class="py-3 px-5 font-mono text-mono-xs uppercase tracking-wider text-on-surface-muted">Valor normativo</th>
-                    <th scope="col" class="py-3 px-5 font-mono text-mono-xs uppercase tracking-wider text-on-surface-muted">Regla / Propósito</th>
+                    <th scope="col" class="py-3 px-5 font-mono text-mono-xs uppercase tracking-wider text-on-surface-muted w-48"><span data-lang="en">Parameter</span><span data-lang="es" hidden>Parámetro</span></th>
+                    <th scope="col" class="py-3 px-5 font-mono text-mono-xs uppercase tracking-wider text-on-surface-muted"><span data-lang="en">Normative value</span><span data-lang="es" hidden>Valor normativo</span></th>
+                    <th scope="col" class="py-3 px-5 font-mono text-mono-xs uppercase tracking-wider text-on-surface-muted"><span data-lang="en">Rule / Purpose</span><span data-lang="es" hidden>Regla / Propósito</span></th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-outline font-body text-body-sm">
                   <tr>
                     <td class="py-3.5 px-5 font-medium text-on-surface">Endpoints</td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-primary">/.well-known/b2b-handshake.json · b2b-changelog.json</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Manifiesto principal estático e historial opcional de cambios.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Static main manifest and optional change history.</span><span data-lang="es" hidden>Manifiesto principal estático e historial opcional de cambios.</span></td>
                   </tr>
                   <tr>
                     <td class="py-3.5 px-5 font-medium text-on-surface">DNS TXT</td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-on-surface">_b2b-hm.&lt;domain&gt;</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Publica la llave pública Ed25519 en Base64 para verificar autoría.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Publishes the Base64 Ed25519 public key to verify authorship.</span><span data-lang="es" hidden>Publica la llave pública Ed25519 en Base64 para verificar autoría.</span></td>
                   </tr>
                   <tr>
-                    <td class="py-3.5 px-5 font-medium text-on-surface">Firma</td>
+                    <td class="py-3.5 px-5 font-medium text-on-surface"><span data-lang="en">Signature</span><span data-lang="es" hidden>Firma</span></td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-on-surface">Ed25519 (detached / canonical)</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Firma criptográfica verificable sin autoridades certificadoras externas.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Verifiable cryptographic signature with no external certificate authorities.</span><span data-lang="es" hidden>Firma criptográfica verificable sin autoridades certificadoras externas.</span></td>
                   </tr>
                   <tr>
-                    <td class="py-3.5 px-5 font-medium text-on-surface">Tamaño máximo</td>
+                    <td class="py-3.5 px-5 font-medium text-on-surface"><span data-lang="en">Max size</span><span data-lang="es" hidden>Tamaño máximo</span></td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-on-surface tabular-nums">≤ 16.384 bytes (16 KB)</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Tope estricto de payload para garantizar equidad y lectura instantánea.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Strict payload cap to guarantee fairness and instant readability.</span><span data-lang="es" hidden>Tope estricto de payload para garantizar equidad y lectura instantánea.</span></td>
                   </tr>
                   <tr>
-                    <td class="py-3.5 px-5 font-medium text-on-surface">Límites de texto</td>
+                    <td class="py-3.5 px-5 font-medium text-on-surface"><span data-lang="en">Text limits</span><span data-lang="es" hidden>Límites de texto</span></td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-on-surface tabular-nums">summary ≤ 280 · description ≤ 240</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Caracteres máximos por resumen ejecutivo y por capacidad declarada.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Maximum characters per executive summary and per declared capability.</span><span data-lang="es" hidden>Caracteres máximos por resumen ejecutivo y por capacidad declarada.</span></td>
                   </tr>
                   <tr>
                     <td class="py-3.5 px-5 font-medium text-on-surface">TTL</td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-verified tabular-nums">90d</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Vigencia máxima desde <code class="font-mono text-mono-xs">published_at</code>; exige re-firma trimestral.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Maximum validity from <code class="font-mono text-mono-xs">published_at</code>; requires quarterly re-signing.</span><span data-lang="es" hidden>Vigencia máxima desde <code class="font-mono text-mono-xs">published_at</code>; exige re-firma trimestral.</span></td>
                   </tr>
                   <tr>
                     <td class="py-3.5 px-5 font-medium text-on-surface">Lock-in</td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-on-surface tabular-nums">30d</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Ventana mínima recomendada de estabilidad entre rotaciones mayores.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Recommended minimum stability window between major rotations.</span><span data-lang="es" hidden>Ventana mínima recomendada de estabilidad entre rotaciones mayores.</span></td>
                   </tr>
                   <tr>
                     <td class="py-3.5 px-5 font-medium text-on-surface">Cooldown</td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-on-surface tabular-nums">180d</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Período de enfriamiento para revocación o reasignación de llaves previas.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Cooling-off period for revoking or reassigning previous keys.</span><span data-lang="es" hidden>Período de enfriamiento para revocación o reasignación de llaves previas.</span></td>
                   </tr>
                   <tr>
                     <td class="py-3.5 px-5 font-medium text-on-surface">SLA</td>
                     <td class="py-3.5 px-5 font-mono text-mono-xs text-verified tabular-nums">≤ 72h</td>
-                    <td class="py-3.5 px-5 text-on-surface-muted">Compromiso máximo de respuesta hábil declarado en el canal de contacto.</td>
+                    <td class="py-3.5 px-5 text-on-surface-muted"><span data-lang="en">Maximum business-hours reply commitment declared in the contact channel.</span><span data-lang="es" hidden>Compromiso máximo de respuesta hábil declarado en el canal de contacto.</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -197,22 +197,22 @@
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
-                Ejemplo de manifiesto válido (<code class="font-mono text-mono-sm text-primary">b2b-handshake.json</code>)
+                <span data-lang="en">Example of a valid manifest (<code class="font-mono text-mono-sm text-primary">b2b-handshake.json</code>)</span><span data-lang="es" hidden>Ejemplo de manifiesto válido (<code class="font-mono text-mono-sm text-primary">b2b-handshake.json</code>)</span>
               </h2>
               <p class="font-body text-body-sm text-on-surface-muted mt-1">
-                Conforme a JSON Schema Draft 2020-12 con <code class="font-mono text-mono-xs">additionalProperties: false</code>.
+                <span data-lang="en">Conforms to JSON Schema Draft 2020-12 with <code class="font-mono text-mono-xs">additionalProperties: false</code>.</span><span data-lang="es" hidden>Conforme a JSON Schema Draft 2020-12 con <code class="font-mono text-mono-xs">additionalProperties: false</code>.</span>
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="copy-inline"><button type="button" id="copy-json-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded bg-primary text-on-primary px-4 py-2 font-label text-label-md hover:opacity-95 transition-colors duration-state-change copy-button" aria-label="Copiar" command="--copy" commandfor="manifest-json-code">
                 <span class="material-symbols-outlined text-[16px]" id="copy-json-icon" aria-hidden="true">content_copy</span>
-                <span id="copy-json-label" data-design-text-token="label-md">Copiar JSON</span>
+                <span id="copy-json-label" data-design-text-token="label-md"><span data-lang="en">Copy JSON</span><span data-lang="es" hidden>Copiar JSON</span></span>
               </button><span class="tip" role="status"></span></span>
 
               <button type="button" id="schema-toggle-btn" data-schema-preview="" aria-expanded="false" data-component-id="button-secondary-2" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 rounded bg-surface-card text-on-surface border border-outline-strong px-4 py-2 font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">data_object</span>
-                <span data-design-text-token="label-md">Descargar JSON Schema</span>
+                <span data-design-text-token="label-md"><span data-lang="en">Download JSON Schema</span><span data-lang="es" hidden>Descargar JSON Schema</span></span>
               </button>
             </div>
           </div>
@@ -269,7 +269,7 @@
           <div id="schema-preview-box" hidden class="rounded-md bg-code-surface text-on-code-surface border border-outline p-5 overflow-x-auto">
             <div class="flex items-center justify-between gap-4 mb-3 pb-2 border-b border-outline-strong/20 font-mono text-mono-xs text-code-muted">
               <span>b2b-handshake.schema.json (Draft 2020-12)</span>
-              <button type="button" data-schema-preview="" aria-expanded="false" class="text-on-code-surface hover:underline">Cerrar</button>
+              <button type="button" data-schema-preview="" aria-expanded="false" class="text-on-code-surface hover:underline"><span data-lang="en">Close</span><span data-lang="es" hidden>Cerrar</span></button>
             </div>
 <pre class="font-mono text-mono-xs leading-relaxed"><code>{
   &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;,
@@ -291,10 +291,10 @@
         <div class="max-w-6xl mx-auto px-6 md:px-8 flex flex-col gap-8">
           <div class="max-w-2xl">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
-              Implementación en 3 pasos técnicos
+              <span data-lang="en">Implementation in 3 technical steps</span><span data-lang="es" hidden>Implementación en 3 pasos técnicos</span>
             </h2>
             <p class="font-body text-body-sm text-on-surface-muted mt-1">
-              Sin SDKs propietarios ni bases de datos externas. Solo DNS, archivo estático HTTPS y firma Ed25519.
+              <span data-lang="en">No proprietary SDKs or external databases. Just DNS, a static HTTPS file, and an Ed25519 signature.</span><span data-lang="es" hidden>Sin SDKs propietarios ni bases de datos externas. Solo DNS, archivo estático HTTPS y firma Ed25519.</span>
             </p>
           </div>
 
@@ -303,10 +303,10 @@
             <article class="rounded-md bg-surface-card border border-outline p-6 flex flex-col gap-4 h-full">
               <header class="flex items-center gap-2.5">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-xs shrink-0">1</span>
-                <h3 class="font-title text-title-md text-on-surface">Llaves Ed25519 y DNS TXT</h3>
+                <h3 class="font-title text-title-md text-on-surface"><span data-lang="en">Ed25519 keys &amp; DNS TXT</span><span data-lang="es" hidden>Llaves Ed25519 y DNS TXT</span></h3>
               </header>
               <p class="font-body text-body-sm text-on-surface-muted">
-                Genera un par de llaves Ed25519 y publica la llave pública en el registro DNS TXT <code class="font-mono text-mono-xs text-on-surface">_b2b-hm.&lt;domain&gt;</code>.
+                <span data-lang="en">Generate an Ed25519 key pair and publish the public key in the <code class="font-mono text-mono-xs text-on-surface">_b2b-hm.&lt;domain&gt;</code> DNS TXT record.</span><span data-lang="es" hidden>Genera un par de llaves Ed25519 y publica la llave pública en el registro DNS TXT <code class="font-mono text-mono-xs text-on-surface">_b2b-hm.&lt;domain&gt;</code>.</span>
               </p>
               <div class="mt-auto rounded bg-code-surface text-on-code-surface p-3.5 overflow-x-auto">
 <pre class="font-mono text-mono-xs leading-relaxed"><code>openssl genpkey -algorithm Ed25519 -out key.pem
@@ -319,10 +319,10 @@
             <article class="rounded-md bg-surface-card border border-outline p-6 flex flex-col gap-4 h-full">
               <header class="flex items-center gap-2.5">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-xs shrink-0">2</span>
-                <h3 class="font-title text-title-md text-on-surface">Servir archivo con CORS</h3>
+                <h3 class="font-title text-title-md text-on-surface"><span data-lang="en">Serve the file with CORS</span><span data-lang="es" hidden>Servir archivo con CORS</span></h3>
               </header>
               <p class="font-body text-body-sm text-on-surface-muted">
-                Publica <code class="font-mono text-mono-xs text-on-surface">/.well-known/b2b-handshake.json</code> vía HTTPS con las cabeceras de acceso abierto requeridas.
+                <span data-lang="en">Publish <code class="font-mono text-mono-xs text-on-surface">/.well-known/b2b-handshake.json</code> over HTTPS with the required open-access headers.</span><span data-lang="es" hidden>Publica <code class="font-mono text-mono-xs text-on-surface">/.well-known/b2b-handshake.json</code> vía HTTPS con las cabeceras de acceso abierto requeridas.</span>
               </p>
               <div class="mt-auto rounded bg-code-surface text-on-code-surface p-3.5 overflow-x-auto">
 <pre class="font-mono text-mono-xs leading-relaxed"><code>Content-Type: application/json
@@ -335,10 +335,10 @@ Cross-Origin-Resource-Policy: cross-origin</code></pre>
             <article class="rounded-md bg-surface-card border border-outline p-6 flex flex-col gap-4 h-full">
               <header class="flex items-center gap-2.5">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-verified text-on-verified font-mono text-mono-xs shrink-0">3</span>
-                <h3 class="font-title text-title-md text-on-surface">Validar y automatizar 90d</h3>
+                <h3 class="font-title text-title-md text-on-surface"><span data-lang="en">Validate and automate the 90-day cycle</span><span data-lang="es" hidden>Validar y automatizar 90d</span></h3>
               </header>
               <p class="font-body text-body-sm text-on-surface-muted">
-                Valida contra el JSON Schema oficial en CI/CD y programa la re-firma automática cada 90 días antes de que venza el TTL.
+                <span data-lang="en">Validate against the official JSON Schema in CI/CD and schedule automatic re-signing every 90 days before the TTL expires.</span><span data-lang="es" hidden>Valida contra el JSON Schema oficial en CI/CD y programa la re-firma automática cada 90 días antes de que venza el TTL.</span>
               </p>
               <div class="mt-auto rounded bg-code-surface text-on-code-surface p-3.5 overflow-x-auto">
 <pre class="font-mono text-mono-xs leading-relaxed"><code>npx ajv validate -s b2b-handshake.schema.json \
@@ -356,7 +356,7 @@ Cross-Origin-Resource-Policy: cross-origin</code></pre>
           <!-- Left Card: Reglas Duras de Cancha Pareja (Clean Light Table) -->
           <article class="lg:col-span-6 rounded-md bg-surface-card border border-outline p-6 flex flex-col gap-5 h-full">
             <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline">
-              <h2 class="font-title text-title-lg text-on-surface">Reglas Duras de Cancha Pareja</h2>
+              <h2 class="font-title text-title-lg text-on-surface"><span data-lang="en">Hard Rules of a Level Playing Field</span><span data-lang="es" hidden>Reglas Duras de Cancha Pareja</span></h2>
               <span class="font-mono text-mono-xs text-on-surface-muted">B2B-HM/0.1</span>
             </header>
 
@@ -364,31 +364,31 @@ Cross-Origin-Resource-Policy: cross-origin</code></pre>
               <table class="w-full text-left border-collapse">
                 <tbody class="divide-y divide-outline font-body text-body-sm">
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Capacidades</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Capabilities</span><span data-lang="es" hidden>Capacidades</span></td>
                     <td class="py-3 font-mono text-mono-xs text-primary tabular-nums">1–5 capabilities</td>
                   </tr>
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Búsquedas activas</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Active needs</span><span data-lang="es" hidden>Búsquedas activas</span></td>
                     <td class="py-3 font-mono text-mono-xs text-on-surface tabular-nums">0–6 needs</td>
                   </tr>
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Límites de texto</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Text limits</span><span data-lang="es" hidden>Límites de texto</span></td>
                     <td class="py-3 font-mono text-mono-xs text-on-surface tabular-nums">280 / 240 chars maxLength</td>
                   </tr>
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Tamaño máximo</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Max size</span><span data-lang="es" hidden>Tamaño máximo</span></td>
                     <td class="py-3 font-mono text-mono-xs text-on-surface tabular-nums">≤ 16 KB (16.384 B)</td>
                   </tr>
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Vigencia (TTL)</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Validity (TTL)</span><span data-lang="es" hidden>Vigencia (TTL)</span></td>
                     <td class="py-3 font-mono text-mono-xs text-verified tabular-nums">90d TTL</td>
                   </tr>
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Estabilidad de llaves</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Key stability</span><span data-lang="es" hidden>Estabilidad de llaves</span></td>
                     <td class="py-3 font-mono text-mono-xs text-on-surface tabular-nums">30d lock-in / 180d cooldown</td>
                   </tr>
                   <tr>
-                    <td class="py-3 pr-4 font-medium text-on-surface">Compromiso de respuesta</td>
+                    <td class="py-3 pr-4 font-medium text-on-surface"><span data-lang="en">Reply commitment</span><span data-lang="es" hidden>Compromiso de respuesta</span></td>
                     <td class="py-3 font-mono text-mono-xs text-verified tabular-nums">1–72h SLA</td>
                   </tr>
                 </tbody>
@@ -399,7 +399,7 @@ Cross-Origin-Resource-Policy: cross-origin</code></pre>
           <!-- Right Card: Notas de Hardening v0.1.1 (Verifier & Emitter Security) -->
           <article class="lg:col-span-6 rounded-md bg-surface-card border border-outline p-6 flex flex-col gap-5 h-full">
             <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline">
-              <h2 class="font-title text-title-lg text-on-surface">Notas de Hardening v0.1.1</h2>
+              <h2 class="font-title text-title-lg text-on-surface"><span data-lang="en">Hardening Notes v0.1.1</span><span data-lang="es" hidden>Notas de Hardening v0.1.1</span></h2>
               <span class="inline-flex items-center gap-1 rounded-full bg-verified-tint text-on-verified-tint border border-verified-border px-2.5 py-0.5 font-mono text-mono-xs">
                 <span class="material-symbols-outlined text-[13px] text-verified" aria-hidden="true">shield</span>
                 Verifier &amp; Emitter
@@ -409,42 +409,42 @@ Cross-Origin-Resource-Policy: cross-origin</code></pre>
             <ul class="flex flex-col gap-3.5">
               <li class="rounded bg-surface border border-outline p-3.5 flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-mono text-mono-xs font-medium text-on-surface">published_at no futuro</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Rechaza timestamps mayores a UTC actual (+5 min de tolerancia).</p>
+                  <h3 class="font-mono text-mono-xs font-medium text-on-surface"><span data-lang="en">No future published_at</span><span data-lang="es" hidden>published_at no futuro</span></h3>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5"><span data-lang="en">Rejects timestamps later than current UTC (+5 min tolerance).</span><span data-lang="es" hidden>Rechaza timestamps mayores a UTC actual (+5 min de tolerancia).</span></p>
                 </div>
-                <span class="shrink-0 rounded-full bg-friction-tint text-on-friction-tint border border-friction-border px-2 py-0.5 font-mono text-mono-xs">Rechazo</span>
+                <span class="shrink-0 rounded-full bg-friction-tint text-on-friction-tint border border-friction-border px-2 py-0.5 font-mono text-mono-xs"><span data-lang="en">Reject</span><span data-lang="es" hidden>Rechazo</span></span>
               </li>
 
               <li class="rounded bg-surface border border-outline p-3.5 flex items-start justify-between gap-3">
                 <div>
                   <h3 class="font-mono text-mono-xs font-medium text-on-surface">additionalProperties: false</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Impide inyección de campos ocultos o metadatos no especificados.</p>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5"><span data-lang="en">Prevents injection of hidden fields or unspecified metadata.</span><span data-lang="es" hidden>Impide inyección de campos ocultos o metadatos no especificados.</span></p>
                 </div>
-                <span class="shrink-0 rounded-full bg-verified-tint text-on-verified-tint border border-verified-border px-2 py-0.5 font-mono text-mono-xs">Estricto</span>
+                <span class="shrink-0 rounded-full bg-verified-tint text-on-verified-tint border border-verified-border px-2 py-0.5 font-mono text-mono-xs"><span data-lang="en">Strict</span><span data-lang="es" hidden>Estricto</span></span>
               </li>
 
               <li class="rounded bg-surface border border-outline p-3.5 flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-mono text-mono-xs font-medium text-on-surface">Origen HTTPS exacto</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">El dominio del manifiesto y las URLs de prueba deben usar TLS válido.</p>
+                  <h3 class="font-mono text-mono-xs font-medium text-on-surface"><span data-lang="en">Exact HTTPS origin</span><span data-lang="es" hidden>Origen HTTPS exacto</span></h3>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5"><span data-lang="en">The manifest domain and proof URLs must use valid TLS.</span><span data-lang="es" hidden>El dominio del manifiesto y las URLs de prueba deben usar TLS válido.</span></p>
                 </div>
                 <span class="shrink-0 rounded-full bg-verified-tint text-on-verified-tint border border-verified-border px-2 py-0.5 font-mono text-mono-xs">TLS</span>
               </li>
 
               <li class="rounded bg-surface border border-outline p-3.5 flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-mono text-mono-xs font-medium text-on-surface">Rotación con 2 TXT</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Publica llave saliente y entrante en paralelo al menos 48h sin corte.</p>
+                  <h3 class="font-mono text-mono-xs font-medium text-on-surface"><span data-lang="en">Rotation with 2 TXT records</span><span data-lang="es" hidden>Rotación con 2 TXT</span></h3>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5"><span data-lang="en">Publish the outgoing and incoming keys in parallel for at least 48h with no gap.</span><span data-lang="es" hidden>Publica llave saliente y entrante en paralelo al menos 48h sin corte.</span></p>
                 </div>
                 <span class="shrink-0 rounded-full bg-verified-tint text-on-verified-tint border border-verified-border px-2 py-0.5 font-mono text-mono-xs">Zero-downtime</span>
               </li>
 
               <li class="rounded bg-surface border border-outline p-3.5 flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-mono text-mono-xs font-medium text-on-surface">Protección anti-SSRF</h3>
-                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Bloquea IPs privadas, loopback y redirecciones abiertas al validar pruebas.</p>
+                  <h3 class="font-mono text-mono-xs font-medium text-on-surface"><span data-lang="en">Anti-SSRF protection</span><span data-lang="es" hidden>Protección anti-SSRF</span></h3>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5"><span data-lang="en">Blocks private IPs, loopback, and open redirects when validating proofs.</span><span data-lang="es" hidden>Bloquea IPs privadas, loopback y redirecciones abiertas al validar pruebas.</span></p>
                 </div>
-                <span class="shrink-0 rounded-full bg-friction-tint text-on-friction-tint border border-friction-border px-2 py-0.5 font-mono text-mono-xs">Aislamiento</span>
+                <span class="shrink-0 rounded-full bg-friction-tint text-on-friction-tint border border-friction-border px-2 py-0.5 font-mono text-mono-xs"><span data-lang="en">Isolation</span><span data-lang="es" hidden>Aislamiento</span></span>
               </li>
             </ul>
           </article>
@@ -456,60 +456,60 @@ Cross-Origin-Resource-Policy: cross-origin</code></pre>
           <div class="flex flex-wrap items-baseline justify-between gap-4">
             <div>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">
-                Notas de Seguridad v0.1.1
+                <span data-lang="en">Security Notes v0.1.1</span><span data-lang="es" hidden>Notas de Seguridad v0.1.1</span>
               </h2>
               <p class="font-body text-body-sm text-on-surface-muted mt-1">
-                Controles obligatorios para validadores, crawlers y agentes que consumen manifiestos B2B-HM.
+                <span data-lang="en">Mandatory controls for validators, crawlers, and agents consuming B2B-HM manifests.</span><span data-lang="es" hidden>Controles obligatorios para validadores, crawlers y agentes que consumen manifiestos B2B-HM.</span>
               </p>
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-verified-tint text-on-verified-tint border border-verified-border px-2.5 py-0.5 font-mono text-mono-xs">
               <span class="material-symbols-outlined text-[14px] text-verified" aria-hidden="true">shield</span>
-              <span>Hardening normativo</span>
+              <span><span data-lang="en">Normative hardening</span><span data-lang="es" hidden>Hardening normativo</span></span>
             </span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             <article class="rounded-md bg-surface-card border border-outline p-5 flex flex-col gap-2 h-full">
-              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm">Rechazo de published_at futuro</h3>
+              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm"><span data-lang="en">Reject future published_at</span><span data-lang="es" hidden>Rechazo de published_at futuro</span></h3>
               <p class="font-body text-body-sm text-on-surface-muted">
-                Todo manifiesto con timestamp superior a la hora UTC actual (+5 min de tolerancia) debe descartarse para evitar TTLs artificiales.
+                <span data-lang="en">Any manifest with a timestamp later than current UTC (+5 min tolerance) must be discarded to prevent artificial TTLs.</span><span data-lang="es" hidden>Todo manifiesto con timestamp superior a la hora UTC actual (+5 min de tolerancia) debe descartarse para evitar TTLs artificiales.</span>
               </p>
             </article>
 
             <article class="rounded-md bg-surface-card border border-outline p-5 flex flex-col gap-2 h-full">
               <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm">additionalProperties: false</h3>
               <p class="font-body text-body-sm text-on-surface-muted">
-                El esquema rechaza campos no declarados para impedir inyección de metadatos ocultos o relleno fuera de contrato.
+                <span data-lang="en">The schema rejects undeclared fields to prevent hidden metadata injection or off-contract padding.</span><span data-lang="es" hidden>El esquema rechaza campos no declarados para impedir inyección de metadatos ocultos o relleno fuera de contrato.</span>
               </p>
             </article>
 
             <article class="rounded-md bg-surface-card border border-outline p-5 flex flex-col gap-2 h-full">
-              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm">Validación de origen HTTPS</h3>
+              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm"><span data-lang="en">HTTPS origin validation</span><span data-lang="es" hidden>Validación de origen HTTPS</span></h3>
               <p class="font-body text-body-sm text-on-surface-muted">
-                El campo <code class="font-mono text-mono-xs">domain</code> y las URLs de prueba deben coincidir con origen TLS válido; se prohíbe HTTP plano.
+                <span data-lang="en">The <code class="font-mono text-mono-xs">domain</code> field and proof URLs must match a valid TLS origin; plain HTTP is forbidden.</span><span data-lang="es" hidden>El campo <code class="font-mono text-mono-xs">domain</code> y las URLs de prueba deben coincidir con origen TLS válido; se prohíbe HTTP plano.</span>
               </p>
             </article>
 
             <article class="rounded-md bg-surface-card border border-outline p-5 flex flex-col gap-2 h-full">
-              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm">Rotación con 2 TXT</h3>
+              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm"><span data-lang="en">Rotation with 2 TXT records</span><span data-lang="es" hidden>Rotación con 2 TXT</span></h3>
               <p class="font-body text-body-sm text-on-surface-muted">
-                Durante la rotación de llaves, mantén simultáneamente la llave saliente y la nueva en DNS TXT por al menos 48h sin corte.
+                <span data-lang="en">During key rotation, keep both the outgoing and the new key in DNS TXT simultaneously for at least 48h with no gap.</span><span data-lang="es" hidden>Durante la rotación de llaves, mantén simultáneamente la llave saliente y la nueva en DNS TXT por al menos 48h sin corte.</span>
               </p>
             </article>
 
             <article class="rounded-md bg-surface-card border border-outline p-5 flex flex-col gap-2 h-full">
-              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm">Protección anti-SSRF</h3>
+              <h3 class="font-title text-title-md text-on-surface font-mono text-mono-sm"><span data-lang="en">Anti-SSRF protection</span><span data-lang="es" hidden>Protección anti-SSRF</span></h3>
               <p class="font-body text-body-sm text-on-surface-muted">
-                Los consumidores deben bloquear IPs privadas, loopback, link-local y redirecciones abiertas al resolver <code class="font-mono text-mono-xs">proof_url</code>.
+                <span data-lang="en">Consumers must block private IPs, loopback, link-local, and open redirects when resolving <code class="font-mono text-mono-xs">proof_url</code>.</span><span data-lang="es" hidden>Los consumidores deben bloquear IPs privadas, loopback, link-local y redirecciones abiertas al resolver <code class="font-mono text-mono-xs">proof_url</code>.</span>
               </p>
             </article>
 
             <!-- Enlaces a documentación -->
             <article class="rounded-md bg-surface-subtle border border-outline p-5 flex flex-col justify-between gap-4 h-full">
               <div>
-                <h3 class="font-title text-title-md text-on-surface">Documentación normativa</h3>
+                <h3 class="font-title text-title-md text-on-surface"><span data-lang="en">Normative documentation</span><span data-lang="es" hidden>Documentación normativa</span></h3>
                 <p class="font-body text-body-sm text-on-surface-muted mt-1">
-                  Archivos fuente y propuestas de evolución del estándar.
+                  <span data-lang="en">Source files and proposals for the standard's evolution.</span><span data-lang="es" hidden>Archivos fuente y propuestas de evolución del estándar.</span>
                 </p>
               </div>
               <nav aria-label="Enlaces técnicos" class="flex flex-col gap-2 font-mono text-mono-xs text-primary">

@@ -10,7 +10,12 @@ const H = location.hash.slice(1).toLowerCase();
 const navLang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
   .map((l) => String(l || '').toLowerCase().split('-')[0])
   .find((l) => LANGS.includes(l));
-let lang = LANGS.includes(H) ? H : (LANGS.includes(g('lang')) ? g('lang') : (navLang || 'en'));
+// Preferencia manual persistida (T-225): sobrevive a enlaces sin ?lang= y
+// tiene precedencia sobre la detección del navegador. Un ?lang= compartido
+// no la sobreescribe (solo el clic explícito en EN|ES la guarda).
+const KEY = 'b2b-hm-lang';
+let saved = ''; try { const v = localStorage.getItem(KEY); if (LANGS.includes(v)) saved = v; } catch {}
+let lang = LANGS.includes(H) ? H : (LANGS.includes(g('lang')) ? g('lang') : (saved || navLang || 'en'));
 let view = VIEWS.includes(g('view')) ? g('view') : (document.body.dataset.page === 'developers' ? 'tech' : 'general');
 const ann = document.getElementById('announcer');
 function say(t) { if (ann) ann.textContent = t; }
@@ -45,20 +50,21 @@ function setView(next, talk) {
   setHero(view === 'tech' ? 'json' : 'human'); sync();
   if (talk) say(viewName());
 }
-function setLang(next, talk) {
+function setLang(next, talk, save) {
   lang = LANGS.includes(next) ? next : 'en';
   document.documentElement.lang = lang;
   const t = lang === 'es' ? document.body.dataset.titleEs : document.body.dataset.titleEn;
   if (t) document.title = t;
   all('[data-lang]').forEach((el) => { el.hidden = el.getAttribute('data-lang') !== lang; });
   all('.lang-btn[data-set-lang]').forEach((b) => press(b, b.dataset.setLang === lang));
+  if (save) try { localStorage.setItem(KEY, lang); } catch {}
   sync();
   if (talk) say((lang === 'es' ? 'Español. ' : 'English. ') + viewName());
 }
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('.lang-btn[data-set-lang],button.view-btn[data-set-view],[data-hero-tab],[data-seal-theme],[data-seal-format]');
   if (btn) {
-    if (btn.dataset.setLang) return setLang(btn.dataset.setLang, true);
+    if (btn.dataset.setLang) return setLang(btn.dataset.setLang, true, true);
     if (btn.dataset.setView) return setView(btn.dataset.setView, true);
     if (btn.dataset.heroTab) return setHero(btn.dataset.heroTab);
     sTheme = btn.dataset.sealTheme || sTheme; sFormat = btn.dataset.sealFormat || sFormat; return setSeal();
@@ -69,7 +75,7 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1).toLowerCase();
-  if (LANGS.includes(h) && h !== lang) setLang(h, false);
+  if (LANGS.includes(h) && h !== lang) setLang(h, false, true);
 });
 setLang(lang, false); setView(view, false); setSeal();
 const timers = new WeakMap();
