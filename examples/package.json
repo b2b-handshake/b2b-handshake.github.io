@@ -1,0 +1,8 @@
+{
+  "name": "b2b-handshake-examples",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "B2B-HM/0.1 adoption examples (zero-dependency verifier, manifest template, MCP agent flow). See the repository README.",
+  "license": "MIT"
+}

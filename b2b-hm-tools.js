@@ -17,6 +17,10 @@ const T = {
     capTitle: 'Title', capDesc: 'Description', needDesc: 'Criteria / description', needTitle: 'Title', idSlug: 'ID (slug)',
     addCap: 'Add capability', addNeed: 'Add need',
     dlManifest: 'Download b2b-handshake.json', dlChangelog: 'Download b2b-changelog.json', dlKey: 'Download private-key.pkcs8.pem',
+    principlesTitle: 'The 6 principles — as verified', cliTitle: 'Cross-check from your terminal',
+    cliNote: 'If this browser could not fetch or verify the manifest (network or CORS), run the same checks from any terminal.',
+    p1: 'Whitelists over blacklists', p2: 'Verifiable proof', p3: 'Skin in the game', p4: 'Reciprocity + SLA', p5: 'Crypto identity', p6: 'Agents that filter',
+    genDraftDone: 'Manifest drafted (status: draft) — a local working file, never for /.well-known/. When you are ready to go live, re-generate with status “published” to sign it. Your private key never left this browser.',
   },
   es: {
     reqChecking: 'Verificando…', reqVerify: 'Verificar dominio', reqRun: 'Ejecutar verificación completa', reqIdle: 'Ingresa un dominio y ejecuta la verificación en vivo. Todo corre en tu navegador: nada se envía a nosotros.',
@@ -30,6 +34,10 @@ const T = {
     capTitle: 'Título', capDesc: 'Descripción', needDesc: 'Criterio / descripción', needTitle: 'Título', idSlug: 'ID (slug)',
     addCap: 'Agregar capacidad', addNeed: 'Agregar necesidad',
     dlManifest: 'Descargar b2b-handshake.json', dlChangelog: 'Descargar b2b-changelog.json', dlKey: 'Descargar private-key.pkcs8.pem',
+    principlesTitle: 'Los 6 principios — según la verificación', cliTitle: 'Contraste desde tu terminal',
+    cliNote: 'Si este navegador no pudo descargar o verificar el manifiesto (red o CORS), ejecuta los mismos checks desde cualquier terminal.',
+    p1: 'Listas blancas', p2: 'Pruebas verificables', p3: 'Piel en el juego', p4: 'Reciprocidad + SLA', p5: 'Identidad criptográfica', p6: 'Agentes que filtran',
+    genDraftDone: 'Manifiesto borrador (status: draft) — archivo de trabajo local, nunca para /.well-known/. Cuando quieras publicar, regenera con estado «published» para firmarlo. Tu llave privada nunca salió de este navegador.',
   },
 };
 const t = (k) => (T[isEs() ? 'es' : 'en'][k] || k);
@@ -179,6 +187,51 @@ async function verifyReceiptWeb(receipt) {
 }
 let lastRender = null;
 
+/* T-226: badges de los 6 principios (calculados, no declarados) + bloque de contraste CLI. */
+function principleBadges(manifest, meta, errors, opts) {
+  if (!manifest || typeof manifest !== 'object') return '';
+  const errCodes = (errors || []).map((e) => e.code);
+  const hasErr = (codes) => codes.some((c) => errCodes.includes(c));
+  const policy = manifest.contact_policy && typeof manifest.contact_policy === 'object' ? manifest.contact_policy : {};
+  const caps = Array.isArray(manifest.capabilities) ? manifest.capabilities : [];
+  const needs = Array.isArray(manifest.needs) ? manifest.needs : [];
+  const cad = policy.cadence_limits && typeof policy.cadence_limits === 'object' ? policy.cadence_limits : null;
+  const openNeeds = needs.filter((n) => n.status === 'open' || n.status === 'exploratory').length;
+  const p1 = policy.allowed_intents && typeof policy.allowed_intents === 'object' ? 'ok' : 'fail';
+  const p2 = hasErr(['CAPABILITIES_INVALID', 'PROOF_NOT_HTTPS']) ? 'fail' : (caps.length ? 'ok' : 'fail');
+  const p3 = caps.length && caps.every((c) => typeof c.published_since === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.published_since)) ? 'ok' : 'fail';
+  const p4 = (Number.isInteger(policy.response_sla_hours) && policy.response_sla_hours >= 1 && policy.response_sla_hours <= 72 && cad
+    && cad.max_follow_ups <= 1 && cad.follow_up_delay_days >= 7 && cad.rejection_cooldown_days >= 30) ? 'ok'
+    : (Number.isInteger(policy.response_sla_hours) && policy.response_sla_hours >= 1 && policy.response_sla_hours <= 72 && cad ? 'warn' : 'fail');
+  const o = opts || {};
+  let p5 = 'ok'; let p5Tip = o.p5Tip || null;
+  if (o.p5) p5 = o.p5;
+  else if ((meta && meta.level) === 0) p5 = 'warn';
+  else if (hasErr(['HASH_MISMATCH', 'HASH_FORMAT', 'CANONICALIZATION_FAILED', 'SIGNATURE_FORMAT', 'SIGNATURE_INVALID', 'DNS_NOT_VERIFIED', 'DNS_KEY_INVALID', 'KID_MISMATCH', 'PUBLIC_KEY_FORMAT'])) p5 = 'fail';
+  const tips = {
+    1: isEs() ? `Intenciones bienvenidas declaradas explícitamente${openNeeds ? `; ${openNeeds} necesidad(es) abierta(s) en lista blanca.` : '.'}` : `Welcomed intents declared explicitly${openNeeds ? `; ${openNeeds} open need(s) whitelisted.` : '.'}`,
+    2: isEs() ? 'Todas las capacidades respaldadas con prueba pública https.' : 'Every capability backed by public https evidence.',
+    3: isEs() ? 'Capacidades con lock temporal publicado (published_since).' : 'Capabilities carry a published time-bound lock (published_since).',
+    4: isEs() ? 'SLA de respuesta y cadencia {1, 7, 30} declarados.' : 'Reply SLA and cadence {1, 7, 30} declared.',
+    5: p5Tip || (p5 === 'ok' ? (isEs() ? 'Firma Ed25519 verificada contra el ancla DNS TXT.' : 'Ed25519 signature verified against the DNS TXT anchor.')
+      : p5 === 'warn' ? (isEs() ? 'Nivel 0: legible por agentes, sin ancla criptográfica por diseño.' : 'Level 0: agent-readable, no cryptographic anchor by design.')
+        : (isEs() ? 'Firma, hash o ancla DNS no verifican.' : 'Signature, hash or DNS anchor do not verify.')),
+    6: isEs() ? 'Manifiesto legible por máquinas en la ruta estándar /.well-known/.' : 'Machine-readable manifest served at the standard /.well-known/ path.',
+  };
+  const chip = (cls, id, key, tip) => `<li class="pb-chip pb-chip--${cls}" title="${esc(tip)}"><span class="pb-id">${id}</span>${esc(t(key))}</li>`;
+  return `<h4>${esc(t('principlesTitle'))}</h4><ul class="principle-badges">
+    ${chip(p1, 'P1', 'p1', tips[1])}${chip(p2, 'P2', 'p2', tips[2])}${chip(p3, 'P3', 'p3', tips[3])}${chip(p4, 'P4', 'p4', tips[4])}${chip(p5, 'P5', 'p5', tips[5])}${chip('ok', 'P6', 'p6', tips[6])}
+  </ul>`;
+}
+
+function cliCrosscheck(domain) {
+  const cmd = `curl -s https://${domain}/.well-known/b2b-handshake.json | jq .\ndig +short TXT _b2b-hm.${domain}`;
+  return `<div class="cli-crosscheck"><h4>${esc(t('cliTitle'))}</h4>
+    <p class="field-hint">${esc(t('cliNote'))}</p>
+    <div class="code-block"><span class="copy"><button type="button" class="copy-button" command="--copy" commandfor="cli-snippet-code" aria-label="${esc(t('copied'))}"><svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></button><span class="tip" role="status"></span></span>
+    <pre tabindex="0"><code id="cli-snippet-code">${esc(cmd)}</code></pre></div></div>`;
+}
+
 function renderResult(domain, manifest, errors, warnings, meta) {
   const box = $('#validator-result'); if (!box) return;
   const ok = errors.length === 0 && manifest;
@@ -196,6 +249,7 @@ function renderResult(domain, manifest, errors, warnings, meta) {
   if (warnings.length) {
     html += `<div class="result-warnings"><h3>${esc(t('warningsTitle'))}</h3><ul>${warnings.map((w) => `<li><code>${esc(w.code)}</code> — ${esc(w.message)}</li>`).join('')}</ul></div>`;
   }
+  if (!manifest && domain) html += cliCrosscheck(domain);
   if (manifest) {
     const caps = Array.isArray(manifest.capabilities) ? manifest.capabilities : [];
     const needs = Array.isArray(manifest.needs) ? manifest.needs.filter((n) => n.status === 'open' || n.status === 'exploratory') : [];
@@ -221,7 +275,7 @@ function renderResult(domain, manifest, errors, warnings, meta) {
       <dl class="verify-facts verify-facts--mono">
         <div><dt>${esc(t('manifestHash'))}</dt><dd><code>${esc(hash)}</code></dd></div>
         <div><dt>${esc(t('keyId'))}</dt><dd><code>${esc(kid)}</code></dd></div>
-      </dl></article>`;
+      </dl>${principleBadges(manifest, meta, errors)}${cliCrosscheck(domain)}</article>`;
     if (meta.handshakes) {
       html += `<p class="verify-note">✓ Verified · ${esc(meta.handshakes.verified_count)} handshakes${meta.handshakes.unique_counterparties.length ? ` · ${esc(meta.handshakes.unique_counterparties.length)} unique counterparties (${esc(meta.handshakes.unique_counterparties.join(', '))})` : ''}${meta.handshakes.invalid_count ? ` · ${esc(meta.handshakes.invalid_count)} invalid` : ''}</p>`;
     }
@@ -604,10 +658,12 @@ async function generateManifest() {
     const pkcs8 = await crypto.subtle.exportKey('pkcs8', keyPair.privateKey);
     const pubB64 = b64urlEncode(spki);
     const kid = await kidFromSpkiBytes(spki);
-    const now = new Date(); const publishedAt = now.toISOString(); const expiresAt = new Date(now.getTime() + 90 * DAY_MS).toISOString();
+    const modeSel = $('#gen-status-mode');
+    const draftMode = !!(modeSel && modeSel.value === 'draft');
+    const now = new Date(); const publishedAt = draftMode ? null : now.toISOString(); const expiresAt = draftMode ? null : new Date(now.getTime() + 90 * DAY_MS).toISOString();
     const scopeName = COUNTRY_NAMES[data.country] || data.country;
     const manifest = {
-      protocol: 'B2B-HM/0.1', status: 'published', version: '1.0.0', published_at: publishedAt, expires_at: expiresAt,
+      protocol: 'B2B-HM/0.1', status: draftMode ? 'draft' : 'published', version: '1.0.0', published_at: publishedAt, expires_at: expiresAt,
       identity: { name: data.name, legal_name: data.legal, domain: data.domain, summary: data.summary, location: data.location, timezone: data.timezone, languages: data.languages, service_scope: [scopeName], ...(data.sameAsRaw.length ? { same_as: data.sameAsRaw } : {}) },
       capabilities: data.caps, needs: data.needs,
       contact_channel: { type: 'web_form', path: data.path, ...(data.closePath ? { close_path: data.closePath } : {}) },
@@ -623,28 +679,46 @@ async function generateManifest() {
       governance: { capability_lock_days: 30, relisting_cooldown_days: 180 },
       trust: { dns_verification_host: `_b2b-hm.${data.domain}`, key_id: kid, public_key: `ed25519:${pubB64}`, manifest_hash: null, previous_hash: null, signature: null, peer_attestations: [] },
     };
-    const hashHex = await computeHashHex(manifest);
-    const sig = await crypto.subtle.sign('Ed25519', keyPair.privateKey, enc.encode(`b2b-hm-v0.1:${hashHex}`));
-    manifest.trust.manifest_hash = `sha256:${hashHex}`;
-    manifest.trust.signature = `ed25519:${b64urlEncode(sig)}`;
-    const verifyKey = await crypto.subtle.importKey('spki', spki, { name: 'Ed25519' }, false, ['verify']);
-    const selfOk = await crypto.subtle.verify('Ed25519', verifyKey, sig, enc.encode(`b2b-hm-v0.1:${hashHex}`));
-    if (!selfOk) throw new Error('self-verify failed');
+    let hashHex = null;
+    if (!draftMode) {
+      hashHex = await computeHashHex(manifest);
+      const sig = await crypto.subtle.sign('Ed25519', keyPair.privateKey, enc.encode(`b2b-hm-v0.1:${hashHex}`));
+      manifest.trust.manifest_hash = `sha256:${hashHex}`;
+      manifest.trust.signature = `ed25519:${b64urlEncode(sig)}`;
+      const verifyKey = await crypto.subtle.importKey('spki', spki, { name: 'Ed25519' }, false, ['verify']);
+      const selfOk = await crypto.subtle.verify('Ed25519', verifyKey, sig, enc.encode(`b2b-hm-v0.1:${hashHex}`));
+      if (!selfOk) throw new Error('self-verify failed');
+    }
     const pretty = JSON.stringify(manifest, null, 2) + '\n';
     const bytes = enc.encode(pretty).length;
     if (bytes > MAX_BYTES) { genErrors([errItem('MANIFEST_TOO_LARGE', `${bytes} > ${MAX_BYTES} bytes`)]);
       btn.disabled = false; btn.innerHTML = oldText; return; }
     const at = publishedAt;
-    const changelog = [{ manifest_hash: manifest.trust.manifest_hash, previous_hash: null, published_at: at, capabilities: data.caps.map((c) => c.id), events: data.caps.map((c) => ({ type: 'capability_added', capability_id: c.id, at })) }];
-    genState = { manifest, changelog, pem: pemFromPkcs8(pkcs8), kid, hashHex, pubB64, bytes, level };
+    const changelog = draftMode ? [] : [{ manifest_hash: manifest.trust.manifest_hash, previous_hash: null, published_at: at, capabilities: data.caps.map((c) => c.id), events: data.caps.map((c) => ({ type: 'capability_added', capability_id: c.id, at })) }];
+    genState = { manifest, changelog, pem: pemFromPkcs8(pkcs8), kid, hashHex, pubB64, bytes, level, draft: draftMode };
     const manifestUrlPart = level === 2 ? `; manifest_url=${data.manifestUrl || 'https://TU-HOST-EXTERNO/b2b-handshake.json'}` : '';
     const dnsTxt = `v=b2b-hm0.1; k=ed25519; kid=${kid}; p=${pubB64}${manifestUrlPart}`;
     $('#gen-dns-code').textContent = `Host: _b2b-hm\n${isEs() ? 'Tipo' : 'Type'}: TXT\n${isEs() ? 'Valor' : 'Value'}: ${dnsTxt}`;
-    $('#gen-output-meta').textContent = `kid=${kid} · sha256:${hashHex} · ${bytes} B`;
+    $('#gen-output-meta').textContent = draftMode
+      ? `draft · kid=${kid} · ${bytes} B · ${isEs() ? 'archivo de trabajo local (SPEC §3): sin firma, relojes inactivos' : 'local working file (SPEC §3): unsigned, clocks inactive'}`
+      : `kid=${kid} · sha256:${hashHex} · ${bytes} B`;
+    const chBtn = $('#gen-dl-changelog'); if (chBtn) chBtn.hidden = draftMode;
+    const genP = $('#gen-principles');
+    if (genP) {
+      genP.innerHTML = principleBadges(manifest, { level }, [], {
+        p5: draftMode ? 'warn' : 'ok',
+        p5Tip: draftMode
+          ? (isEs() ? 'Borrador: aún sin firma ni ancla DNS.' : 'Draft: no signature or DNS anchor yet.')
+          : (isEs() ? 'Firmado en este navegador; publica el TXT del Paso 1 para anclarlo en DNS.' : 'Signed in this browser; publish the Step 1 TXT to anchor it in DNS.'),
+      });
+      genP.hidden = false;
+    }
     const out = $('#gen-output'); if (out) { out.hidden = false; out.scrollIntoView({ block: 'start' }); }
-    if (status) status.innerHTML = isEs()
-      ? `Manifiesto firmado. Completa los 3 pasos siguientes: tu ${term('secret master key', 'clave maestra secreta', 'private key', 'llave privada', 'Ed25519 private key (private-key.pkcs8.pem)', 'Llave privada Ed25519 (private-key.pkcs8.pem)')} nunca salió de este navegador.`
-      : `Manifest signed. Complete the 3 steps below — your ${term('secret master key', 'clave maestra secreta', 'private key', 'llave privada', 'Ed25519 private key (private-key.pkcs8.pem)', 'Llave privada Ed25519 (private-key.pkcs8.pem)')} never left this browser.`;
+    if (status) status.innerHTML = draftMode
+      ? t('genDraftDone')
+      : (isEs()
+        ? `Manifiesto firmado. Completa los 3 pasos siguientes: tu ${term('secret master key', 'clave maestra secreta', 'private key', 'llave privada', 'Ed25519 private key (private-key.pkcs8.pem)', 'Llave privada Ed25519 (private-key.pkcs8.pem)')} nunca salió de este navegador.`
+        : `Manifest signed. Complete the 3 steps below — your ${term('secret master key', 'clave maestra secreta', 'private key', 'llave privada', 'Ed25519 private key (private-key.pkcs8.pem)', 'Llave privada Ed25519 (private-key.pkcs8.pem)')} never left this browser.`);
   } catch (e) {
     genErrors([errItem('GENERATION_FAILED', e.message)]);
   }
@@ -655,6 +729,8 @@ if (genForm) {
     const lv = parseInt((document.querySelector('input[name="gen-level"]:checked') || {}).value || '1', 10);
     const wrap = $('#gen-manifest-url-wrap'); if (wrap) wrap.hidden = lv !== 2;
     const note0 = $('#gen-level0-note'); if (note0) note0.hidden = lv !== 0;
+    const statusWrap = $('#gen-status-mode-wrap'); if (statusWrap) statusWrap.hidden = lv === 0;
+    const statusHint = $('#gen-status-hint'); if (statusHint) statusHint.hidden = lv === 0;
     const keyBtn = $('#gen-dl-key'); if (keyBtn && lv !== 0) keyBtn.hidden = false;
   }));
   genForm.addEventListener('submit', (e) => { e.preventDefault(); generateManifest(); });

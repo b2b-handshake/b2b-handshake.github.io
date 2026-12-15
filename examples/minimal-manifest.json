@@ -1,0 +1,77 @@
+{
+  "protocol": "B2B-HM/0.1",
+  "status": "published",
+  "version": "1.0.0",
+  "published_at": "2026-12-14T12:00:00.000Z",
+  "expires_at": "2027-03-14T12:00:00.000Z",
+  "identity": {
+    "name": "Tu Empresa",
+    "legal_name": "Tu Empresa SpA",
+    "domain": "tu-empresa.cl",
+    "summary": "Estudio de ejemplo que publica su tarjeta de capacidades verificada con B2B-HM: qué hace bien, qué busca y bajo qué reglas acepta contacto B2B.",
+    "location": "Santiago, Chile",
+    "timezone": "America/Santiago",
+    "languages": [
+      "es"
+    ],
+    "service_scope": [
+      "Chile"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "servicio-principal",
+      "title": "Servicio principal con evidencia pública",
+      "description": "Describe en una o dos líneas qué hace tu empresa mejor que nadie, y respáldalo con una prueba pública: página de servicio, caso publicado o repositorio.",
+      "proofs": [
+        {
+          "type": "service_page",
+          "url": "https://tu-empresa.cl/servicios"
+        }
+      ],
+      "published_since": "2026-12-01"
+    }
+  ],
+  "needs": [
+    {
+      "id": "aliado-tecnico",
+      "status": "open",
+      "title": "Aliado técnico para integraciones",
+      "criteria": "Describe qué tipo de socio o cliente quieres atraer: sector, tamaño, país y qué conversaciones bienvenidas quieres recibir."
+    }
+  ],
+  "contact_channel": {
+    "type": "web_form",
+    "path": "/b2b",
+    "close_path": "/b2b/close"
+  },
+  "contact_policy": {
+    "response_sla_hours": 48,
+    "business_hours": "Mon-Fri 09:00-18:00 America/Santiago",
+    "allowed_intents": {
+      "active_need_response": true,
+      "contextual_pitch": true,
+      "partnership_inquiry": true,
+      "newsletters_and_marketing": false
+    },
+    "cadence_limits": {
+      "max_follow_ups": 1,
+      "follow_up_delay_days": 7,
+      "rejection_cooldown_days": 30
+    },
+    "reciprocity_pact": "Respondemos toda solicitud válida dentro de 48 horas hábiles. Pedimos confirmar el cierre mediante el enlace firmado."
+  },
+  "governance": {
+    "capability_lock_days": 30,
+    "relisting_cooldown_days": 180
+  },
+  "trust": {
+    "dns_verification_host": "_b2b-hm.tu-empresa.cl",
+    "key_id": "fe8bd92bc5ce9598",
+    "public_key": "ed25519:MCowBQYDK2VwAyEA61I93r0ba7QtLhwLnsCbHUjTCDF6opU78g7n17818aM",
+    "manifest_hash": "sha256:c3b0d51f7954fe4d4a7da0388e0c35448bd7a2557e47231f65a7c6d2a12222f1",
+    "previous_hash": null,
+    "signature": "ed25519:Rtrih2FXeOCWXJT6KL_-H_2lGbLoNd__R7NcE3-BqATjObxBZUVp25VNxOXcDJJXMtPmotZedMGPrJ8qYS8bAg",
+    "peer_attestations": []
+  }
+}

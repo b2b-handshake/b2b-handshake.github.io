@@ -689,6 +689,9 @@
           </div>
           <p class="field-hint" id="gen-level0-note" hidden><span data-lang="en">Level 0 generates an unsigned snippet to paste into your CMS head/footer. Agents can read your capabilities and needs, but Level 0 cannot issue receipts.</span><span data-lang="es" hidden>El Nivel 0 genera un snippet sin firma para pegar en el head/footer de tu CMS. Los agentes podrán leer tus capacidades y necesidades, pero el Nivel 0 no habilita recibos.</span></p>
           <label class="field" id="gen-manifest-url-wrap" hidden><span data-lang="en">External manifest URL (Level 2): where you will host the signed JSON</span><span data-lang="es" hidden>URL externa del manifiesto (Nivel 2): dónde alojarás el JSON firmado</span><input id="gen-manifest-url" type="url" inputmode="url" spellcheck="false" placeholder="https://TU-HOST/b2b-handshake.json"></label>
+          <label class="field" id="gen-status-mode-wrap"><span data-lang="en">Manifest status</span><span data-lang="es" hidden>Estado del manifiesto</span>
+            <select id="gen-status-mode"><option value="published" selected>published</option><option value="draft">draft</option></select></label>
+          <p class="field-hint" id="gen-status-hint"><span data-lang="en"><code>published</code> — sign now and host at <code>/.well-known/</code> (90-day TTL). <code>draft</code> — local working file: no signature, clocks inactive (SPEC §3); regenerate as <code>published</code> when ready.</span><span data-lang="es" hidden><code>published</code> — firma ahora y publícalo en <code>/.well-known/</code> (TTL 90 días). <code>draft</code> — archivo de trabajo local: sin firma y relojes inactivos (SPEC §3); regenera como <code>published</code> cuando estés listo.</span></p>
         </fieldset>
         <fieldset class="tool-fieldset">
           <legend><span data-lang="en">1 · Identity</span><span data-lang="es" hidden>1 · Identidad</span></legend>
@@ -745,6 +748,7 @@
       </form>
 
       <div id="gen-output" class="gen-output" hidden>
+        <div id="gen-principles" class="principle-badges-wrap" hidden></div>
         <ol class="gen-steps">
           <li class="gen-step">
             <h3><span class="human-term"><span data-lang="en">Step 1 · <span class="tech-hint" data-lang="en" tabindex="0" data-tech-tooltip="DNS TXT record (_b2b-hm)" title="DNS TXT record (_b2b-hm)">domain verification code</span> — paste this at your provider</span><span data-lang="es" hidden>Paso 1 · <span class="tech-hint" data-lang="es" hidden tabindex="0" data-tech-tooltip="Registro DNS TXT (_b2b-hm)" title="Registro DNS TXT (_b2b-hm)">código de verificación en tu dominio</span>: pégalo en el panel de tu dominio</span></span><span class="tech-term" hidden><span data-lang="en">Step 1 · DNS — paste this TXT record</span><span data-lang="es" hidden>Paso 1 · DNS: pega este registro TXT</span></span></h3>
